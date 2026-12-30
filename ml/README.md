@@ -7,7 +7,7 @@ This folder contains an optional MobileNetV3-Small training pipeline. The reposi
 - Source: https://data.mendeley.com/datasets/67nmx3mhwh/2
 - DOI: 10.17632/67nmx3mhwh.2
 - Licence: CC BY 4.0 (checked from the public Mendeley dataset metadata)
-- Size: 4,800 fish-eye images, 3,200? No: exactly 1,600 images per class.
+- Size: 4,800 fish-eye images, exactly 1,600 images per class.
 - Classes: Highly Fresh, Fresh, Not Fresh.
 - Scope: **close-up fish-eye assessment only**. This dataset does not train a model to judge a full fish-body photograph.
 
