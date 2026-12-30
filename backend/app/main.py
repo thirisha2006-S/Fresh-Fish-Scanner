@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import json
+import io
 import secrets
 import sqlite3
 from pathlib import Path
@@ -9,6 +9,8 @@ from typing import Any
 import cv2
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.responses import StreamingResponse
+import qrcode
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
