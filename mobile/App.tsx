@@ -208,7 +208,7 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <StatusBar barStyle="dark-content" backgroundColor="#f4f8f7" />
+      <StatusBar barStyle="dark-content" />
       <View style={styles.topbar}>
         <View style={styles.brandLine}>
           <View style={styles.brandIcon}><Text style={styles.brandEmoji}>🐟</Text></View>
