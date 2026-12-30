@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: fishfresh-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: FISHFRESH_DB_PATH
+        value: /var/data/fishfresh.db
+      - key: FISHFRESH_CORS_ORIGINS
+        value: "*"
+    disk:
+      name: fishfresh-data
+      mountPath: /var/data
+      sizeGB: 1
