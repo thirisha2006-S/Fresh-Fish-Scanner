@@ -6,15 +6,24 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "plugins": [
-      ["expo-camera", {"cameraPermission": "Allow FishFresh to scan batch QR codes."}],
-      ["expo-image-picker", {
-        "cameraPermission": "Allow FishFresh to take fish photos for image checks.",
-        "photosPermission": "Allow FishFresh to select fish photos for image checks."
-      }]
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow FishFresh to scan batch QR codes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow FishFresh to take fish photos for image checks.",
+          "photosPermission": "Allow FishFresh to select fish photos for image checks."
+        }
+      ]
     ],
     "android": {
       "package": "com.thirisha.fishfresh",
-      "versionCode": 2
+      "versionCode": 2,
+      "usesCleartextTraffic": true
     }
   }
 }
