@@ -6,7 +6,7 @@ import {
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as ImagePicker from "expo-image-picker";
 
-const API_URL = "http://YOUR_COMPUTER_LAN_IP:8000"; // Replace with your computer's LAN IP.
+const API_URL = "http://192.168.1.83:8000"; // Local testing only: phone and computer must be on the same Wi-Fi.
 
 export default function App() {
   const [permission, requestPermission] = useCameraPermissions();
