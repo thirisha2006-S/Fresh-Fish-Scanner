@@ -121,7 +121,7 @@ with register_tab:
             species = st.text_input("Fish species *", placeholder="Indian mackerel")
             supplier = st.text_input("Supplier name *", placeholder="Supplier or landing centre")
         with c2:
-            landing_date = st.date_input("Landing date", value=None)
+            landing_date = st.text_input("Landing date (YYYY-MM-DD)", placeholder="2026-12-30")
             source_location = st.text_input("Source location", placeholder="Harbour / town")
         notes = st.text_area("Notes", placeholder="Optional batch notes")
         submitted = st.form_submit_button("Register batch and create QR", type="primary")
@@ -132,7 +132,7 @@ with register_tab:
             payload = {
                 "species": species.strip(),
                 "supplier": supplier.strip(),
-                "landing_date": landing_date.isoformat() if landing_date else None,
+                "landing_date": landing_date.strip() or None,
                 "source_location": source_location.strip() or None,
                 "notes": notes.strip() or None,
             }
