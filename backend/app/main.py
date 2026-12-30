@@ -1,46 +1,54 @@
 from __future__ import annotations
 
 import io
+import os
 import secrets
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
 import cv2
 import numpy as np
-from fastapi import FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import StreamingResponse
 import qrcode
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field, field_validator
 
-ROOT = Path(__file__).resolve().parent
-DB_PATH = ROOT / "fishfresh.db"
+DEFAULT_DB = Path(__file__).resolve().parent / "fishfresh.db"
+DB_PATH = Path(os.getenv("FISHFRESH_DB_PATH", str(DEFAULT_DB)))
+MAX_IMAGE_BYTES = int(os.getenv("FISHFRESH_MAX_IMAGE_BYTES", str(10 * 1024 * 1024)))
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
-MAX_IMAGE_BYTES = 10 * 1024 * 1024
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv("FISHFRESH_CORS_ORIGINS", "*").split(",")
+    if origin.strip()
+]
 
 app = FastAPI(
     title="FishFresh API",
-    version="0.1.0",
-    description="Image quality checks and fish-batch traceability prototype.",
+    version="1.0.0",
+    description="Fish image-quality checks and batch traceability prototype.",
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Restrict to your app domains before production.
+    allow_origins=cors_origins or ["*"],
     allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 
 def connect_db() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_PATH)
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH, timeout=15)
     conn.row_factory = sqlite3.Row
     return conn
 
 
 def init_db() -> None:
-    with connect_db() as conn:
+    with closing(connect_db()) as conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS batches (
                 token TEXT PRIMARY KEY,
@@ -52,6 +60,7 @@ def init_db() -> None:
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
         """)
+        conn.commit()
 
 
 @app.on_event("startup")
@@ -62,25 +71,48 @@ def startup() -> None:
 class BatchCreate(BaseModel):
     species: str = Field(min_length=2, max_length=80)
     supplier: str = Field(min_length=2, max_length=120)
-    landing_date: str | None = None
-    source_location: str | None = None
-    notes: str | None = None
+    landing_date: str | None = Field(default=None, max_length=30)
+    source_location: str | None = Field(default=None, max_length=160)
+    notes: str | None = Field(default=None, max_length=1000)
+
+    @field_validator("species", "supplier")
+    @classmethod
+    def trim_required_text(cls, value: str) -> str:
+        cleaned = value.strip()
+        if len(cleaned) < 2:
+            raise ValueError("Must contain at least two non-space characters.")
+        return cleaned
+
+    @field_validator("landing_date", "source_location", "notes")
+    @classmethod
+    def trim_optional_text(cls, value: str | None) -> str | None:
+        return value.strip() or None if value is not None else None
+
+
+@app.get("/")
+def root() -> dict[str, str]:
+    return {"service": "FishFresh API", "docs": "/docs", "health": "/health"}
 
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "service": "FishFresh API"}
+    try:
+        with closing(connect_db()) as conn:
+            conn.execute("SELECT 1").fetchone()
+    except sqlite3.Error as exc:
+        raise HTTPException(503, "Database is unavailable.") from exc
+    return {"status": "ok", "service": "FishFresh API", "database": "ok"}
 
 
 @app.post("/api/scan/image")
 async def scan_image(image: UploadFile = File(...)) -> dict[str, Any]:
-    """Check whether an image is usable; this endpoint does NOT classify freshness."""
+    """Check technical image quality; this endpoint does not classify fish freshness."""
     if image.content_type not in ALLOWED_TYPES:
         raise HTTPException(415, "Upload a JPEG, PNG, or WebP image.")
 
     raw = await image.read(MAX_IMAGE_BYTES + 1)
     if len(raw) > MAX_IMAGE_BYTES:
-        raise HTTPException(413, "Image must be 10 MB or smaller.")
+        raise HTTPException(413, f"Image must be {MAX_IMAGE_BYTES // (1024 * 1024)} MB or smaller.")
     if not raw:
         raise HTTPException(400, "The uploaded image is empty.")
 
@@ -113,8 +145,7 @@ async def scan_image(image: UploadFile = File(...)) -> dict[str, Any]:
         "visual_assessment": None,
         "message": (
             "Image quality checks passed. No freshness prediction was made."
-            if usable
-            else "Please retake the image. No freshness prediction was made."
+            if usable else "Please retake the image. No freshness prediction was made."
         ),
         "disclaimer": (
             "Image quality checks are not a food-safety test. This prototype does not "
@@ -126,26 +157,38 @@ async def scan_image(image: UploadFile = File(...)) -> dict[str, Any]:
 @app.post("/api/batches", status_code=201)
 def create_batch(batch: BatchCreate) -> dict[str, Any]:
     token = secrets.token_urlsafe(24)
-    with connect_db() as conn:
-        conn.execute(
-            """INSERT INTO batches
-               (token, species, supplier, landing_date, source_location, notes)
-               VALUES (?, ?, ?, ?, ?, ?)""",
-            (
-                token, batch.species, batch.supplier, batch.landing_date,
-                batch.source_location, batch.notes,
-            ),
-        )
-    return {"token": token, "lookup_path": f"/api/batches/{token}", "status": "registered"}
+    with closing(connect_db()) as conn:
+        try:
+            conn.execute(
+                """INSERT INTO batches
+                   (token, species, supplier, landing_date, source_location, notes)
+                   VALUES (?, ?, ?, ?, ?, ?)""",
+                (
+                    token, batch.species, batch.supplier, batch.landing_date,
+                    batch.source_location, batch.notes,
+                ),
+            )
+            conn.commit()
+        except sqlite3.Error as exc:
+            raise HTTPException(500, "Could not save the batch record.") from exc
+    return {
+        "token": token,
+        "status": "registered",
+        "lookup_path": f"/api/batches/{token}",
+        "qr_path": f"/api/batches/{token}/qr",
+    }
 
 
 @app.get("/api/batches/{token}/qr")
 def get_batch_qr(token: str) -> StreamingResponse:
-    with connect_db() as conn:
+    with closing(connect_db()) as conn:
         row = conn.execute("SELECT token FROM batches WHERE token = ?", (token,)).fetchone()
     if row is None:
         raise HTTPException(404, "Batch not found.")
-    image = qrcode.make(token)
+    qr = qrcode.QRCode(box_size=8, border=4)
+    qr.add_data(token)
+    qr.make(fit=True)
+    image = qr.make_image(fill_color="black", back_color="white")
     buffer = io.BytesIO()
     image.save(buffer, format="PNG")
     buffer.seek(0)
@@ -154,7 +197,7 @@ def get_batch_qr(token: str) -> StreamingResponse:
 
 @app.get("/api/batches/{token}")
 def get_batch(token: str) -> dict[str, Any]:
-    with connect_db() as conn:
+    with closing(connect_db()) as conn:
         row = conn.execute("SELECT * FROM batches WHERE token = ?", (token,)).fetchone()
     if row is None:
         raise HTTPException(404, "Batch not found.")
