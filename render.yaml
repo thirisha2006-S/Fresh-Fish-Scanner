@@ -8,10 +8,6 @@ services:
     healthCheckPath: /health
     envVars:
       - key: FISHFRESH_DB_PATH
-        value: /var/data/fishfresh.db
+        value: /tmp/fishfresh.db
       - key: FISHFRESH_CORS_ORIGINS
         value: "*"
-    disk:
-      name: fishfresh-data
-      mountPath: /var/data
-      sizeGB: 1
