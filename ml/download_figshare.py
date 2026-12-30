@@ -51,7 +51,7 @@ def main() -> None:
         print(f" - {item['name']} ({size / (1024 * 1024):.1f} MiB)")
     print(f"Total download: {total_bytes / (1024 * 1024):.1f} MiB")
 
-    if "CC BY 4.0" not in license_name.upper() and "CC BY" not in license_name.upper():
+    if "CC BY 4.0" not in license_name.upper():
         raise RuntimeError(
             "The article metadata does not clearly confirm a Creative Commons Attribution license. "
             "Review the dataset license manually before downloading or using it."
