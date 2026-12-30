@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "FishFresh",
+    "slug": "fishfresh",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      ["expo-camera", { "cameraPermission": "Allow FishFresh to scan batch QR codes." }],
+      ["expo-image-picker", { "photosPermission": "Allow FishFresh to select fish photos for image checks." }]
+    ]
+  }
+}
