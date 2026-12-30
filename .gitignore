@@ -23,6 +23,4 @@ web-build/
 
 # Dataset and generated model artifacts
 data/
-ml/artifacts/
-*.onnx
-*.pth
+ml/artifacts/*.pth
