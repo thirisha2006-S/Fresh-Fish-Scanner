@@ -80,3 +80,32 @@ def test_image_quality_endpoint_returns_no_freshness_prediction(client):
     assert payload["model_status"] == "not_configured"
     assert payload["visual_assessment"] is None
     assert "food-safety" in payload["disclaimer"]
+
+
+def test_rejects_invalid_landing_date(client):
+    response = client.post(
+        "/api/batches",
+        json={
+            "species": "Indian mackerel",
+            "supplier": "Harbour Supplier",
+            "landing_date": "30-12-2026",
+        },
+    )
+    assert response.status_code == 422
+
+
+def test_normalizes_optional_batch_fields(client):
+    response = client.post(
+        "/api/batches",
+        json={
+            "species": "Indian mackerel",
+            "supplier": "Harbour Supplier",
+            "landing_date": "2026-12-30",
+            "source_location": "  Chennai harbour  ",
+            "notes": "  Morning landing  ",
+        },
+    )
+    assert response.status_code == 201
+    record = client.get(f"/api/batches/{response.json()['token']}").json()
+    assert record["source_location"] == "Chennai harbour"
+    assert record["notes"] == "Morning landing"
