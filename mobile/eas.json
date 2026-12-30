@@ -4,11 +4,17 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "FISHFRESH_ALLOW_CLEARTEXT": "true"
       }
     },
     "production": {
       "android": {
         "buildType": "app-bundle"
+      },
+      "env": {
+        "FISHFRESH_ALLOW_CLEARTEXT": "false"
       }
     }
   }
