@@ -1,7 +1,16 @@
+const allowCleartext = process.env.FISHFRESH_ALLOW_CLEARTEXT === "true";
+
 export default ({ config }) => ({
   ...config,
-  android: {
-    ...config.android,
-    usesCleartextTraffic: process.env.FISHFRESH_ALLOW_CLEARTEXT === "true",
-  },
+  plugins: [
+    ...(config.plugins ?? []),
+    [
+      "expo-build-properties",
+      {
+        android: {
+          usesCleartextTraffic: allowCleartext,
+        },
+      },
+    ],
+  ],
 });
