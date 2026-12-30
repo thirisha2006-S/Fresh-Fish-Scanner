@@ -1,9 +1,17 @@
 import io
+import sys
+from pathlib import Path
 
 import cv2
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
+
+# Make the backend directory importable whether pytest is launched from the
+# repository root or from backend/.
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
 
 from app import main
 
