@@ -1,71 +1,70 @@
 # FishFresh Android app
 
-## Build a standalone Android APK (Expo Go is not required)
+## Features
 
-### 1. Prerequisites
+- Choose a fish photo and request basic image-quality checks.
+- Register a fish batch from the app.
+- Generate and display a QR code for the registered batch.
+- Scan a QR code or enter a token to retrieve the batch record.
+- Build a standalone Android APK; Expo Go is not required.
 
-- Node.js LTS and npm
-- An Expo account
-- The FishFresh FastAPI backend running and reachable by the Android phone
-
-### 2. Install the app dependencies
-
-From the repository root:
+## Install dependencies
 
 ```bash
 cd mobile
 npm install
 ```
 
-### 3. Configure the backend address
+## Configure the backend address
 
-The app reads `EXPO_PUBLIC_API_URL`. For local Wi-Fi testing, the fallback in `App.tsx` is currently:
+The app reads `EXPO_PUBLIC_API_URL`. The development fallback is currently:
 
 ```text
 http://192.168.1.83:8000
 ```
 
-If your computer's LAN IP changes, create a `.env` file inside `mobile` with:
+If your computer's LAN IP changes, create a `.env` file inside `mobile`:
 
 ```env
 EXPO_PUBLIC_API_URL=http://YOUR_COMPUTER_LAN_IP:8000
 ```
 
-Keep the backend running on port 8000. The Android phone and computer must be on the same Wi-Fi network. Do not use `localhost` in the phone app; on a phone, that points to the phone itself.
+Start the backend on port 8000 and keep the phone and computer on the same Wi-Fi network. Do not use `localhost` in the phone app; on a phone, that points to the phone itself.
 
-For an APK that works outside your local Wi-Fi, deploy the backend and set `EXPO_PUBLIC_API_URL` to its public HTTPS address before building. The current HTTP/LAN configuration is for development only.
+For an APK that works outside your local Wi-Fi, deploy the backend and set `EXPO_PUBLIC_API_URL` to its public HTTPS address before building. Never ship a public APK with a private LAN address.
 
-### 4. Build the APK
-
-Install EAS CLI and sign in:
-
-```bash
-npm install --global eas-cli
-eas login
-```
-
-Build the standalone APK:
-
-```bash
-npm run build:apk
-```
-
-The `preview` profile in `eas.json` sets `android.buildType` to `apk`. EAS builds in the cloud and prints a build page/link when the build is complete. Download the APK to the Android phone and install it. Expo Go is not needed.
-
-### 5. Troubleshooting before building
-
-Run these checks from the `mobile` folder:
+## Check dependencies
 
 ```bash
 npx expo-doctor
 npx expo install --check
 ```
 
-Resolve reported dependency mismatches before starting the cloud build. If the app cannot connect after installation, verify the backend URL, backend process, Wi-Fi network, and firewall rules on the computer.
+Resolve dependency errors before building.
 
-## App capabilities and limitations
+## Build a standalone APK
 
-- Choose a fish photo from the phone gallery and send it to the backend for basic image-quality checks.
-- Scan a batch QR code or enter a token to retrieve its traceability record.
-- A trained fish-freshness AI model is not configured. Image-quality checks are not freshness or food-safety tests.
-- A QR lookup returns a stored record; it does not independently prove that the fish matches the record.
+Install EAS CLI and sign in to your Expo account:
+
+```bash
+npm install --global eas-cli
+eas login
+```
+
+Then build:
+
+```bash
+npm run build:apk
+```
+
+The `preview` profile in `eas.json` is configured with `android.buildType: apk`. EAS builds in the cloud and provides a build page when complete. Download the APK on Android and install it. Expo Go is not required.
+
+For a Play Store Android App Bundle:
+
+```bash
+npm run build:aab
+```
+
+## Limitations
+
+The current backend does not contain a trained fish-freshness model. Image checks are not freshness or food-safety tests. QR lookup returns a stored record but cannot independently verify that the physical fish matches it.
