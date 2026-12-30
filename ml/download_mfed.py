@@ -8,7 +8,8 @@ from pathlib import Path
 
 import requests
 
-# Public MFED source; version 2 is CC BY 4.0 according to Mendeley metadata.\nDATASET_ID = "67nmx3mhwh"
+# Public MFED source; version 2 is CC BY 4.0 according to Mendeley metadata.
+DATASET_ID = "67nmx3mhwh"
 DATASET_VERSION = 2
 API_ROOT = "https://api.data.mendeley.com"
 MAX_ARCHIVE_BYTES = 5 * 1024 * 1024 * 1024
@@ -107,7 +108,7 @@ def main() -> None:
                             raise RuntimeError("Download exceeded the configured archive-size limit.")
                         output.write(chunk)
                         digest.update(chunk)
-                        print(f"Downloaded {total / (1024**3):.2f} GiB", end="\\r", flush=True)
+                        print(f"Downloaded {total / (1024**3):.2f} GiB", end="\r", flush=True)
             print()
             expected_hash = archive_info.get("sha256_hash")
             actual_hash = digest.hexdigest()
