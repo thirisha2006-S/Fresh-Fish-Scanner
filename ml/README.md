@@ -14,7 +14,17 @@ Another research dataset:
 
 Read the source record, download terms, citation and original annotation documentation before using any dataset. A public licence does not establish that its labels are expert-grade or that a model generalizes to every species, market, camera or storage condition.
 
-## Download the Figshare source files\n\nAfter reviewing the source record and license, run:\n\n```bash\npython ml/download_figshare.py\n```\n\nThe script reads the public Figshare metadata, checks that the API reports CC BY 4.0, asks before downloading, streams the original files, verifies their MD5 checksums and stores the metadata. It does not guess the archive's internal structure or automatically relabel/split the images; inspect the downloaded files before preparing the training folders.\n\n## Expected folder layout
+## Download the Figshare source files
+
+After reviewing the source record and license, run:
+
+```bash
+python ml/download_figshare.py
+```
+
+The script reads the public Figshare metadata, checks that the API reports CC BY 4.0, asks before downloading, streams the original files, verifies their MD5 checksums and stores the metadata. It does not guess the archive's internal structure or automatically relabel/split the images; inspect the downloaded files before preparing the training folders.
+
+## Expected folder layout
 
 Prepare a split at the **fish/specimen level**, not by randomly splitting near-duplicate images of the same fish:
 
