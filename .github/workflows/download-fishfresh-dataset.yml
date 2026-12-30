@@ -2,6 +2,9 @@ name: Download FishFresh training dataset
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/download-fishfresh-dataset.yml'
 
 permissions:
   contents: read
