@@ -16,13 +16,22 @@ Read the source record, download terms, citation and original annotation documen
 
 ## Download the Figshare source files
 
-After reviewing the source record and license, run:
+You can download locally after reviewing the source record:
 
 ```bash
 python ml/download_figshare.py
 ```
 
-The script reads the public Figshare metadata, checks that the API reports CC BY 4.0, asks before downloading, streams the original files, verifies their MD5 checksums and stores the metadata. It does not guess the archive's internal structure or automatically relabel/split the images; inspect the downloaded files before preparing the training folders.
+The script reads public Figshare metadata, checks that the API reports CC BY 4.0, asks before downloading, streams the original files, verifies MD5 checksums and stores metadata. It does not guess the archive's internal structure or automatically relabel/split images.
+
+Alternatively, use the repository's GitHub Actions workflow:
+1. Open **Actions → Download FishFresh dataset**.
+2. Select **Run workflow** on the default branch.
+3. Wait for the workflow to finish.
+4. Download the **fishfresh-figshare-dataset** artifact from that run. The artifact expires after seven days.
+5. Inspect the archive and its `inventory.json`; then prepare the class folders below.
+
+The workflow downloads public source files only. It does not train a model or claim that the dataset's labels have been independently validated.
 
 ## Expected folder layout
 
