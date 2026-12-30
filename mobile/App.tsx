@@ -15,7 +15,7 @@ type Batch = {
 type ScanResult = {
   image_quality: string; width: number; height: number; sharpness_score: number;
   mean_brightness: number; issues: string[]; model_status: string;
-  visual_assessment: null; message: string; disclaimer: string;
+  visual_assessment: null | { label: string; top_class: string; confidence: number; class_probabilities: Record<string, number>; interpretation: string }; message: string; disclaimer: string;
 };
 
 async function responseData(response: Response) {
@@ -244,7 +244,15 @@ export default function App() {
               <Text style={styles.metric}>Resolution: {scanResult.width} × {scanResult.height}</Text>
               {!!scanResult.issues?.length && scanResult.issues.map((issue, index) => <Text key={index} style={styles.issue}>• {issue}</Text>)}
               <Text style={styles.disclaimer}>{scanResult.disclaimer}</Text>
-              <Text style={styles.tiny}>Freshness AI model: {scanResult.model_status}</Text>
+              <Text style={styles.tiny}>Visual model status: {scanResult.model_status}</Text>
+              {scanResult.visual_assessment && <View style={styles.modelPanel}>
+                <Text style={styles.resultTitle}>Experimental visual estimate: {scanResult.visual_assessment.label.replace("_", " ")}</Text>
+                <Text style={styles.metric}>Top class confidence: {(scanResult.visual_assessment.confidence * 100).toFixed(1)}%</Text>
+                {Object.entries(scanResult.visual_assessment.class_probabilities).map(([name, probability]) =>
+                  <Text key={name} style={styles.tiny}>{name.replace("_", " ")}: {(probability * 100).toFixed(1)}%</Text>
+                )}
+                <Text style={styles.disclaimer}>{scanResult.visual_assessment.interpretation}</Text>
+              </View>}
             </View>}
           </View>
           <SectionTitle eyebrow="02 / TRACE" title="Track a fish batch" detail="Every registered batch gets a unique QR token." />
@@ -359,7 +367,7 @@ const styles = StyleSheet.create({
   actionText: { color: "#ffffff", fontWeight: "800", fontSize: 12 },
   secondaryText: { color: "#17635d" },
   disabled: { opacity: 0.45 },
-  resultPanel: { backgroundColor: "#eff7f4", borderRadius: 12, padding: 13, gap: 8 },
+  resultPanel: { backgroundColor: "#eff7f4", borderRadius: 12, padding: 13, gap: 8 },\n  modelPanel: { backgroundColor: "#e3f0ed", borderRadius: 10, padding: 10, gap: 5 },
   resultTitle: { color: "#17584f", fontWeight: "800", fontSize: 15 },
   metric: { color: "#3b6c63", fontSize: 11, fontWeight: "700" },
   issue: { color: "#895d2d", fontSize: 12, lineHeight: 18 },
