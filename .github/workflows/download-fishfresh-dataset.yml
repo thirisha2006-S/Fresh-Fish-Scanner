@@ -1,4 +1,4 @@
-name: Download FishFresh dataset
+name: Download FishFresh training dataset
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ permissions:
 jobs:
   download:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 180
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -22,8 +22,8 @@ jobs:
       - name: Install downloader dependency
         run: python -m pip install requests==2.32.3
 
-      - name: Download dataset and verify checksums
-        run: python ml/download_figshare.py --yes --output data/raw/figshare
+      - name: Download licensed MFED archive and verify SHA-256
+        run: python ml/download_mfed.py --yes --output data/raw/mfed --max-gib 5
 
       - name: Create archive inventory
         run: |
@@ -32,7 +32,7 @@ jobs:
           import json
           from pathlib import Path
 
-          root = Path("data/raw/figshare")
+          root = Path("data/raw/mfed")
           files = []
           for path in sorted(root.rglob("*")):
               if path.is_file():
@@ -54,7 +54,7 @@ jobs:
       - name: Upload dataset archive for local inspection
         uses: actions/upload-artifact@v4
         with:
-          name: fishfresh-figshare-dataset
-          path: data/raw/figshare/
+          name: fishfresh-mfed-dataset
+          path: data/raw/mfed/
           if-no-files-found: error
           retention-days: 7
