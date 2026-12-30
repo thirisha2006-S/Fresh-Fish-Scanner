@@ -17,6 +17,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
+from .freshness import model_available, predict_visual_indicators
+
 DEFAULT_DB = Path(__file__).resolve().parent / "fishfresh.db"
 DB_PATH = Path(os.getenv("FISHFRESH_DB_PATH", str(DEFAULT_DB)))
 MAX_IMAGE_BYTES = int(os.getenv("FISHFRESH_MAX_IMAGE_BYTES", str(10 * 1024 * 1024)))
@@ -147,6 +149,15 @@ async def scan_image(image: UploadFile = File(...)) -> dict[str, Any]:
         issues.append("Lighting may be too dark or too bright; retake in even lighting.")
 
     usable = not issues
+    assessment = None
+    if usable and model_available():
+        try:
+            assessment = predict_visual_indicators(decoded)
+        except Exception as exc:
+            raise HTTPException(
+                503, "The visual model is installed but could not run; no estimate was produced."
+            ) from exc
+
     return {
         "image_quality": "usable" if usable else "retake_recommended",
         "width": width,
@@ -154,11 +165,14 @@ async def scan_image(image: UploadFile = File(...)) -> dict[str, Any]:
         "sharpness_score": round(sharpness, 2),
         "mean_brightness": round(brightness, 2),
         "issues": issues,
-        "model_status": "not_configured",
-        "visual_assessment": None,
+        "model_status": "ready" if model_available() else "not_configured",
+        "visual_assessment": assessment,
         "message": (
-            "Image quality checks passed. No freshness prediction was made."
-            if usable else "Please retake the image. No freshness prediction was made."
+            (
+                "Image quality checks passed. An experimental visual estimate is available."
+                if assessment is not None else "Image quality checks passed. No visual model estimate was made."
+            )
+            if usable else "Please retake the image. No visual model estimate was made."
         ),
         "disclaimer": (
             "Image quality checks are not a food-safety test. This prototype does not "
