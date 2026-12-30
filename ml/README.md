@@ -1,63 +1,55 @@
 # FishFresh visual model training
 
-This folder contains an optional training pipeline. The repository does **not** include a trained model or claim that image classification proves food safety.
+This folder contains an optional MobileNetV3-Small training pipeline. The repository does **not** include a trained model or claim that image classification proves food safety.
 
-## Dataset source to review
+## Selected fallback dataset: Multistage Fish Eye Dataset (MFED)
 
-Potential three-class source:
-- Fish Freshness Detection Dataset on Figshare: https://doi.org/10.6084/m9.figshare.33087308
-- Listed as CC BY 4.0 and described as 6,000+ images with Fresh, Medium Fresh and Spoiled labels.
+- Source: https://data.mendeley.com/datasets/67nmx3mhwh/2
+- DOI: 10.17632/67nmx3mhwh.2
+- Licence: CC BY 4.0 (checked from the public Mendeley dataset metadata)
+- Size: 4,800 fish-eye images, 3,200? No: exactly 1,600 images per class.
+- Classes: Highly Fresh, Fresh, Not Fresh.
+- Scope: **close-up fish-eye assessment only**. This dataset does not train a model to judge a full fish-body photograph.
 
-Another research dataset:
-- DaFiF: https://data.mendeley.com/datasets/vx4ptwk3pb/1
-- Contains fish images plus sensor and organoleptic examination data for mackerel, tilapia and tuna.
+The three stages are defined by the dataset authors using storage time and eye appearance: Highly Fresh (up to 2 days), Fresh (more than 2 and up to 4 days), and Not Fresh (more than 4 days). This is dataset-specific labeling, not a universal food-safety threshold. Read the source description and cite the dataset in any public use.
 
-Read the source record, download terms, citation and original annotation documentation before using any dataset. A public licence does not establish that its labels are expert-grade or that a model generalizes to every species, market, camera or storage condition.
+## Download
 
-## Download the Figshare source files
-
-You can download locally after reviewing the source record:
+Local download:
 
 ```bash
-python ml/download_figshare.py
+python -m pip install requests==2.32.3
+python ml/download_mfed.py
 ```
 
-The script reads public Figshare metadata, checks that the API reports CC BY 4.0, asks before downloading, streams the original files, verifies MD5 checksums and stores metadata. It does not guess the archive's internal structure or automatically relabel/split images.
+Or use **Actions → Download FishFresh training dataset → Run workflow**. The workflow checks the dataset's CC BY 4.0 metadata, waits for Mendeley's ZIP archive to be ready, downloads it, verifies SHA-256 when the source supplies a hash, and uploads the archive as a seven-day artifact. The configured download limit is 5 GiB. The expected archive is about 3.46 GiB.
 
-Alternatively, use the repository's GitHub Actions workflow:
-1. Open **Actions → Download FishFresh dataset**.
-2. Select **Run workflow** on the default branch.
-3. Wait for the workflow to finish.
-4. Download the **fishfresh-figshare-dataset** artifact from that run. The artifact expires after seven days.
-5. Inspect the archive and its `inventory.json`; then prepare the class folders below.
+The previous Figshare source is no longer used by the workflow: its API metadata omitted the licence and its archive was about 11.2 GiB, which made the old workflow unsuitable.
 
-The workflow downloads public source files only. It does not train a model or claim that the dataset's labels have been independently validated.
+## Prepare the images before training
 
-## Expected folder layout
+Inspect the downloaded ZIP first. Do not assume that its internal folder names or file naming scheme are stable. Prepare the images into the following folders, using this mapping:
 
-Prepare a split at the **fish/specimen level**, not by randomly splitting near-duplicate images of the same fish:
+| MFED source class | FishFresh training folder | Meaning |
+|---|---|---|
+| Highly Fresh | fresh | Highest-freshness stage in MFED |
+| Fresh | medium_fresh | Intermediate stage in MFED |
+| Not Fresh | spoiled | Lowest-freshness stage in MFED |
+
+Expected training layout:
 
 ```text
 data/fishfresh/
-├── train/
-│   ├── fresh/
-│   ├── medium_fresh/
-│   └── spoiled/
-├── val/
-│   ├── fresh/
-│   ├── medium_fresh/
-│   └── spoiled/
-└── test/
-    ├── fresh/
-    ├── medium_fresh/
-    └── spoiled/
+├── train/{fresh,medium_fresh,spoiled}/
+├── val/{fresh,medium_fresh,spoiled}/
+└── test/{fresh,medium_fresh,spoiled}/
 ```
 
-All three class folders must exist in every split. Keep images from one physical specimen in only one split. If specimen IDs are unavailable, disclose that limitation in the report and do not describe the test score as independent specimen-level validation.
+**Critical split rule:** all images from the same physical fish/specimen must stay in exactly one split. MFED contains multiple views and repeated capture conditions, so a random image-level split can leak nearly identical specimen views between train and test and inflate accuracy. Use specimen identifiers from the archive's documentation/filenames to group the split. If specimen identity cannot be recovered, do not claim independent specimen-level validation.
 
 ## Train
 
-Use Python 3.11 or 3.12 and install the training dependencies:
+Use Python 3.11 or 3.12:
 
 ```bash
 python -m venv .venv
@@ -67,23 +59,19 @@ pip install -r ml/requirements.txt
 python ml/train.py --data data/fishfresh --output ml/artifacts --epochs 12
 ```
 
-The first run downloads pretrained MobileNetV3-Small weights. Training may take a while on CPU. Outputs:
+The first run downloads pretrained MobileNetV3-Small weights. Outputs:
 - `ml/artifacts/fishfresh.onnx`
 - `ml/artifacts/fishfresh_mobilenet_v3_small.pth`
 - `ml/artifacts/metrics.json`
 
-Review the per-class precision/recall, confusion matrix and test-set design before enabling predictions.
+Review per-class precision/recall, confusion matrix, specimen-level split design and failure cases before enabling predictions.
 
 ## Enable backend inference
 
-Install backend requirements (which include ONNX Runtime), then copy the ONNX file to:
+Copy `ml/artifacts/fishfresh.onnx` to `backend/app/models/fishfresh.onnx`, then restart the backend. The backend returns an experimental three-stage visual estimate only when a model file is present.
 
-```text
-backend/app/models/fishfresh.onnx
-```
-
-Set `FISHFRESH_MODEL_PATH` if you store it elsewhere. Restart the backend. The API will report a visual estimate only when a model file is present. If it is absent, the API safely returns `model_status: not_configured`.
+**Important integration constraint:** this trained model is based on close-up fish-eye images. The current mobile scan flow accepts a generic fish photo and does not yet enforce eye cropping or guide the camera to capture the eye. Do not enable the model for general whole-fish photos until that capture workflow is changed and tested.
 
 ## Critical limitation
 
-A model trained on public images estimates visual patterns represented in its training data. It cannot test odor, temperature history, microbial load, toxins or handling conditions and must never be used as a food-safety certificate or sole basis for consuming/selling fish. Obtain expert-labelled local validation data before operational use.
+A visual model cannot test odor, temperature history, microbial load, toxins or handling conditions. It is not a food-safety certificate and must never be the sole basis for consuming or selling fish. Validate with qualified experts and local species/market data before operational use.
