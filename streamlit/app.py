@@ -1,6 +1,8 @@
 import os
+from io import BytesIO
 
 import requests
+from PIL import Image
 import streamlit as st
 
 API_URL = os.getenv("FISHFRESH_API_URL", "http://127.0.0.1:8000")
@@ -56,7 +58,10 @@ if submitted:
                 result = response.json()
                 st.success("Batch registered.")
                 st.code(result["token"])
-                st.info("Use this token in the lookup section below. A QR label generator can be added next.")
+                qr_response = requests.get(f"{API_URL}/api/batches/{result['token']}/qr", timeout=15)
+                if qr_response.ok:
+                    st.image(Image.open(BytesIO(qr_response.content)), caption="Batch QR code", width=220)
+                st.info("Scan this QR code in the FishFresh mobile app to retrieve the saved batch record.")
             else:
                 st.error(response.text)
         except requests.RequestException as exc:
