@@ -20,3 +20,9 @@ web-build/
 # Build outputs
 *.apk
 *.aab
+
+# Dataset and generated model artifacts
+data/
+ml/artifacts/
+*.onnx
+*.pth
