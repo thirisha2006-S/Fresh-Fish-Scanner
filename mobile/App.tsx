@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   ActivityIndicator, Alert, Button, Image, SafeAreaView, ScrollView,
   StyleSheet, Text, TextInput, View
@@ -6,7 +6,18 @@ import {
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as ImagePicker from "expo-image-picker";
 
-const API_URL = "http://192.168.1.83:8000"; // Local testing only: phone and computer must be on the same Wi-Fi.
+// Override this with EXPO_PUBLIC_API_URL when building for another backend.
+// The fallback is only for testing while the phone and computer share Wi-Fi.
+const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "http://192.168.1.83:8000").replace(/\/$/, "");
+
+async function readResponse(response: Response) {
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const message = typeof data.detail === "string" ? data.detail : `Request failed (${response.status})`;
+    throw new Error(message);
+  }
+  return data;
+}
 
 export default function App() {
   const [permission, requestPermission] = useCameraPermissions();
@@ -16,6 +27,7 @@ export default function App() {
   const [batch, setBatch] = useState<any>(null);
   const [busy, setBusy] = useState(false);
   const [scanning, setScanning] = useState(false);
+  const scanHandled = useRef(false);
 
   async function choosePhoto() {
     const picked = await ImagePicker.launchImageLibraryAsync({
@@ -28,7 +40,7 @@ export default function App() {
   }
 
   async function checkPhoto() {
-    if (!photo) return;
+    if (!photo || busy) return;
     setBusy(true);
     try {
       const body = new FormData();
@@ -40,30 +52,36 @@ export default function App() {
       const response = await fetch(`${API_URL}/api/scan/image`, {
         method: "POST", body
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.detail ?? "Image check failed");
-      setResult(data);
+      setResult(await readResponse(response));
     } catch (error) {
-      Alert.alert("Connection error", String(error));
+      Alert.alert("Cannot check image", `${String(error)}\n\nCheck that the backend is running and the phone can reach ${API_URL}.`);
     } finally {
       setBusy(false);
     }
   }
 
   async function lookupBatch(value = token) {
-    if (!value.trim()) return;
+    const cleanToken = value.trim();
+    if (!cleanToken || busy) return;
     setBusy(true);
+    setBatch(null);
     try {
-      const response = await fetch(`${API_URL}/api/batches/${encodeURIComponent(value.trim())}`);
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.detail ?? "Batch lookup failed");
-      setBatch(data);
+      const response = await fetch(`${API_URL}/api/batches/${encodeURIComponent(cleanToken)}`);
+      setBatch(await readResponse(response));
       setScanning(false);
     } catch (error) {
-      Alert.alert("Batch lookup", String(error));
+      Alert.alert("Batch lookup failed", `${String(error)}\n\nCheck the QR token and backend connection.`);
     } finally {
       setBusy(false);
     }
+  }
+
+  function handleBarcode(data: string) {
+    if (scanHandled.current) return;
+    scanHandled.current = true;
+    setScanning(false);
+    setToken(data);
+    void lookupBatch(data);
   }
 
   if (scanning) {
@@ -71,16 +89,15 @@ export default function App() {
       <SafeAreaView style={styles.container}>
         <Text style={styles.title}>Scan batch QR</Text>
         {!permission?.granted ? (
-          <Button title="Allow camera" onPress={requestPermission} />
+          <View style={styles.permissionBox}>
+            <Text style={styles.bodyText}>Camera access is needed to scan a batch QR code.</Text>
+            <Button title="Allow camera" onPress={requestPermission} />
+          </View>
         ) : (
           <CameraView
             style={styles.camera}
             barcodeScannerSettings={{ barcodeTypes: ["qr"] }}
-            onBarcodeScanned={({ data }) => {
-              setScanning(false);
-              setToken(data);
-              lookupBatch(data);
-            }}
+            onBarcodeScanned={({ data }) => handleBarcode(data)}
           />
         )}
         <Button title="Cancel" onPress={() => setScanning(false)} />
@@ -98,33 +115,47 @@ export default function App() {
           <Text style={styles.heading}>1. Fish image check</Text>
           <Button title="Choose fish photo" onPress={choosePhoto} />
           {photo && <Image source={{ uri: photo.uri }} style={styles.preview} />}
-          {photo && <Button title="Check image quality" onPress={checkPhoto} />}
+          {photo && <Button title="Check image quality" onPress={checkPhoto} disabled={busy} />}
           {result && (
             <View style={styles.result}>
               <Text style={styles.heading}>{result.image_quality}</Text>
-              <Text>{result.message}</Text>
-              <Text>{result.disclaimer}</Text>
+              <Text style={styles.bodyText}>{result.message}</Text>
+              <Text style={styles.bodyText}>{result.disclaimer}</Text>
+              <Text style={styles.smallText}>AI model status: {result.model_status ?? "not available"}</Text>
             </View>
           )}
         </View>
 
         <View style={styles.card}>
           <Text style={styles.heading}>2. QR batch lookup</Text>
-          <Button title="Scan QR code" onPress={() => setScanning(true)} />
+          <Button title="Scan QR code" onPress={() => {
+            scanHandled.current = false;
+            setScanning(true);
+          }} disabled={busy} />
           <TextInput
             style={styles.input}
             placeholder="Or enter batch token"
             autoCapitalize="none"
+            autoCorrect={false}
             value={token}
             onChangeText={setToken}
           />
-          <Button title="Look up batch" onPress={() => lookupBatch()} />
-          {batch && <Text style={styles.result}>{JSON.stringify(batch, null, 2)}</Text>}
+          <Button title="Look up batch" onPress={() => lookupBatch()} disabled={busy || !token.trim()} />
+          {batch && (
+            <View style={styles.result}>
+              <Text style={styles.heading}>Batch record</Text>
+              {Object.entries(batch).map(([key, value]) => (
+                <Text style={styles.bodyText} key={key}>{key}: {String(value ?? "—")}</Text>
+              ))}
+            </View>
+          )}
         </View>
 
         {busy && <ActivityIndicator size="large" />}
+        <Text style={styles.smallText}>Backend: {API_URL}</Text>
         <Text style={styles.disclaimer}>
           Prototype only. Image quality is not a freshness test and cannot prove food safety.
+          A QR code retrieves a stored record; it does not independently verify the fish.
         </Text>
       </ScrollView>
     </SafeAreaView>
@@ -138,9 +169,12 @@ const styles = StyleSheet.create({
   subtitle: { color: "#52666b", marginBottom: 8 },
   card: { backgroundColor: "white", padding: 16, borderRadius: 14, gap: 12 },
   heading: { fontSize: 18, fontWeight: "700", color: "#153f48" },
+  bodyText: { color: "#26383c", lineHeight: 20 },
   preview: { width: "100%", height: 220, borderRadius: 10, resizeMode: "cover" },
   result: { backgroundColor: "#edf4f4", padding: 12, borderRadius: 8, gap: 8 },
   input: { backgroundColor: "white", borderColor: "#b8c9cc", borderWidth: 1, padding: 12, borderRadius: 8 },
   camera: { width: "100%", height: 440 },
+  permissionBox: { padding: 16, gap: 12 },
+  smallText: { color: "#647579", fontSize: 11 },
   disclaimer: { color: "#8a4a20", fontSize: 12, lineHeight: 18 }
 });
