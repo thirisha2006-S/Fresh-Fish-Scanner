@@ -78,35 +78,29 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The console checks API health, runs image-quality checks, registers batches, displays and downloads QR images, and looks up records. Set `FISHFRESH_API_URL` to change the default backend URL.
+The console checks API health, runs image-quality checks, registers batches, displays and downloads QR codes, and looks up records. Set `FISHFRESH_API_URL` to change the default URL.
 
 ## 5. Optional fish visual-model training
 
-The repository now includes a MobileNetV3-Small training pipeline under `ml/`.
+The selected fallback is the [Multistage Fish Eye Dataset (MFED)](https://data.mendeley.com/datasets/67nmx3mhwh/2), DOI `10.17632/67nmx3mhwh.2`, licensed CC BY 4.0. It contains 4,800 close-up fish-eye images across Highly Fresh, Fresh and Not Fresh stages. It is **not** a whole-fish image dataset.
 
-Potential dataset sources to review:
-- Figshare Fish Freshness Detection Dataset (three labels; listed CC BY 4.0): https://doi.org/10.6084/m9.figshare.33087308
-- DaFiF dataset (images, sensor readings and organoleptic examination): https://data.mendeley.com/datasets/vx4ptwk3pb/1
+Download it with:
 
-Read each source record and annotation notes before use. To fetch the Figshare files after confirming the metadata, run `python ml/download_figshare.py`; the script checks the licence and file checksums. Prepare the dataset into `train/`, `val/` and `test/` folders with `fresh/`, `medium_fresh/` and `spoiled/` class folders. Keep all images from a physical specimen in only one split. See [ml/README.md](ml/README.md) for exact instructions.
+```bash
+python -m pip install requests==2.32.3
+python ml/download_mfed.py
+```
+
+Or use **Actions → Download FishFresh training dataset**. The downloader checks the licence from Mendeley's public metadata and verifies the archive SHA-256 when supplied. See [ml/README.md](ml/README.md) for class mapping, specimen-level splitting and training instructions.
 
 ```bash
 pip install -r ml/requirements.txt
 python ml/train.py --data data/fishfresh --output ml/artifacts --epochs 12
 ```
 
-The script exports an ONNX model and test metrics. Copy `ml/artifacts/fishfresh.onnx` to `backend/app/models/fishfresh.onnx`, then restart the backend. Until that file is installed, the API explicitly reports `model_status: not_configured`.
+The script exports an ONNX model and test metrics. Copy `ml/artifacts/fishfresh.onnx` to `backend/app/models/fishfresh.onnx`, then restart the backend. Until that file is installed, the API reports `model_status: not_configured`.
 
-Do not call a trained image classifier a food-safety detector. It only estimates visual patterns from its training data. It cannot detect bacteria, toxins, odor or cold-chain failures.
-
-## 6. Test the backend
-
-```bash
-cd backend
-pytest -q
-```
-
-GitHub Actions runs backend tests and mobile TypeScript checks on relevant changes.
+**Do not enable the eye-trained model on arbitrary full-fish photos.** The mobile camera flow still needs a fish-eye capture guide/crop step and real-device testing before that model is used. Image classification cannot detect bacteria, toxins, odor or cold-chain failures and is not a food-safety certificate.
 
 ## Deployment and data persistence
 
@@ -114,7 +108,8 @@ The current Render Blueprint is a free prototype configuration using SQLite unde
 
 ## Production readiness limitations
 
-- No trained ONNX model is committed. The training pipeline is present, but a real model requires the dataset to be downloaded, organized, trained and evaluated.
+- No trained ONNX model is committed. The dataset download workflow is prepared, but images still need to be inspected, grouped by specimen, split, trained and evaluated.
+- The selected fallback dataset is fish-eye close-ups; whole-fish scan support is not established by this dataset.
 - Image classification is not a food-safety test or certification.
 - QR lookup retrieves a stored record; it does not independently authenticate the physical fish or supplier.
 - Authentication, role-based access, rate limiting, audit logs and supplier verification are not implemented yet.
