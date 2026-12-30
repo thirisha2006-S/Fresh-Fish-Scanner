@@ -29,6 +29,8 @@ jobs:
         run: |
           npm audit --json > audit.json || true
           node -e "const a=require('./audit.json'); console.log(JSON.stringify(a.vulnerabilities || {}, null, 2))"
+      - name: Enforce clean dependency audit
+        run: npm audit --audit-level=low
       - name: Expo dependency compatibility
         run: npx expo install --check
       - name: Expo project diagnostics
