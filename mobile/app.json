@@ -22,8 +22,7 @@
     ],
     "android": {
       "package": "com.thirisha.fishfresh",
-      "versionCode": 2,
-      "usesCleartextTraffic": true
+      "versionCode": 2
     }
   }
 }
