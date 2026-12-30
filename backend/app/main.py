@@ -4,6 +4,7 @@ import io
 import os
 import secrets
 import sqlite3
+from datetime import date
 from contextlib import closing
 from pathlib import Path
 from typing import Any
@@ -83,7 +84,19 @@ class BatchCreate(BaseModel):
             raise ValueError("Must contain at least two non-space characters.")
         return cleaned
 
-    @field_validator("landing_date", "source_location", "notes")
+    @field_validator("landing_date")
+    @classmethod
+    def validate_landing_date(cls, value: str | None) -> str | None:
+        if value is None or not value.strip():
+            return None
+        cleaned = value.strip()
+        try:
+            date.fromisoformat(cleaned)
+        except ValueError as exc:
+            raise ValueError("Landing date must use YYYY-MM-DD format.") from exc
+        return cleaned
+
+    @field_validator("source_location", "notes")
     @classmethod
     def trim_optional_text(cls, value: str | None) -> str | None:
         return value.strip() or None if value is not None else None
