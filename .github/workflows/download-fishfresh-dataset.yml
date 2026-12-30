@@ -2,10 +2,6 @@ name: Download FishFresh training dataset
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/download-fishfresh-dataset.yml'
-      - 'ml/download_mfed.py'
 
 permissions:
   contents: read
