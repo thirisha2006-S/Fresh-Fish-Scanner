@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - '.github/workflows/download-fishfresh-dataset.yml'
+      - 'ml/download_mfed.py'
 
 permissions:
   contents: read
