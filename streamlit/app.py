@@ -110,7 +110,15 @@ with image_tab:
                         st.warning(issue)
                     st.info(result["message"])
                     st.error(result["disclaimer"])
-                    st.caption(f'Model status: {result["model_status"]} — no freshness prediction is available.')
+                    st.caption(f'Model status: {result["model_status"]}')
+                    if result.get("visual_assessment"):
+                        assessment = result["visual_assessment"]
+                        st.subheader(f'Experimental visual estimate: {assessment["label"].replace("_", " ")}')
+                        st.metric("Top class confidence", f'{assessment["confidence"] * 100:.1f}%')
+                        st.json(assessment["class_probabilities"])
+                        st.warning(assessment["interpretation"])
+                    else:
+                        st.info("No visual model estimate was produced. Install a trained model to enable experimental visual estimates.")
 
 with register_tab:
     st.subheader("Register a new fish batch")
