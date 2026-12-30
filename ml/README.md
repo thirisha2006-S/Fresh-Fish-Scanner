@@ -1,42 +1,34 @@
 # FishFresh visual model training
 
-This folder contains an optional MobileNetV3-Small training pipeline. The repository does **not** include a trained model or claim that image classification proves food safety.
+This folder contains an optional MobileNetV3-Small training pipeline. **No trained model is currently included.** The backend reports `model_status: not_configured` until a valid ONNX file is installed.
 
-## Selected fallback dataset: Multistage Fish Eye Dataset (MFED)
+## Intended fallback dataset: Multistage Fish Eye Dataset (MFED)
 
 - Source: https://data.mendeley.com/datasets/67nmx3mhwh/2
 - DOI: 10.17632/67nmx3mhwh.2
-- Licence: CC BY 4.0 (checked from the public Mendeley dataset metadata)
-- Size: 4,800 fish-eye images, exactly 1,600 images per class.
-- Classes: Highly Fresh, Fresh, Not Fresh.
-- Scope: **close-up fish-eye assessment only**. This dataset does not train a model to judge a full fish-body photograph.
+- Reported licence: CC BY 4.0
+- Dataset description: 4,800 fish-eye images across Highly Fresh, Fresh and Not Fresh stages.
+- Scope: **close-up fish-eye assessment only**. This dataset does not establish performance on whole-fish photographs.
 
-The three stages are defined by the dataset authors using storage time and eye appearance: Highly Fresh (up to 2 days), Fresh (more than 2 and up to 4 days), and Not Fresh (more than 4 days). This is dataset-specific labeling, not a universal food-safety threshold. Read the source description and cite the dataset in any public use.
+### Download status
 
-## Download
+The automated downloader was attempted in GitHub Actions and failed with HTTP 401 Unauthorized at Mendeley's dataset metadata API. Mendeley's current API documentation describes OAuth/OIDC authentication. The repository's automated download workflow was removed rather than leaving a known-failing workflow in the project.
 
-Local download:
+Use the dataset landing page above and its browser download option if access is available. Keep the original archive unchanged and retain its citation/licence information. Do not upload the multi-gigabyte archive to Git.
 
-```bash
-python -m pip install requests==2.32.3
-python ml/download_mfed.py
-```
+## Prepare images before training
 
-Or use **Actions → Download FishFresh training dataset → Run workflow**. The workflow checks the dataset's CC BY 4.0 metadata, waits for Mendeley's ZIP archive to be ready, downloads it, verifies SHA-256 when the source supplies a hash, and uploads the archive as a seven-day artifact. The configured download limit is 5 GiB. The expected archive is about 3.46 GiB.
+Inspect the downloaded archive and dataset documentation before writing an extraction/splitting script. Do not assume folder names or file naming are stable.
 
-The previous Figshare source is no longer used by the workflow: its API metadata omitted the licence and its archive was about 11.2 GiB, which made the old workflow unsuitable.
+Map source classes as follows (this is a project mapping, not a universal food-safety standard):
 
-## Prepare the images before training
+| MFED source class | FishFresh training folder |
+|---|---|
+| Highly Fresh | fresh |
+| Fresh | medium_fresh |
+| Not Fresh | spoiled |
 
-Inspect the downloaded ZIP first. Do not assume that its internal folder names or file naming scheme are stable. Prepare the images into the following folders, using this mapping:
-
-| MFED source class | FishFresh training folder | Meaning |
-|---|---|---|
-| Highly Fresh | fresh | Highest-freshness stage in MFED |
-| Fresh | medium_fresh | Intermediate stage in MFED |
-| Not Fresh | spoiled | Lowest-freshness stage in MFED |
-
-Expected training layout:
+Expected layout:
 
 ```text
 data/fishfresh/
@@ -45,11 +37,11 @@ data/fishfresh/
 └── test/{fresh,medium_fresh,spoiled}/
 ```
 
-**Critical split rule:** all images from the same physical fish/specimen must stay in exactly one split. MFED contains multiple views and repeated capture conditions, so a random image-level split can leak nearly identical specimen views between train and test and inflate accuracy. Use specimen identifiers from the archive's documentation/filenames to group the split. If specimen identity cannot be recovered, do not claim independent specimen-level validation.
+**Critical split rule:** images from the same physical fish/specimen must stay in one split. A random image-level split can leak near-identical specimen views into train and test and inflate metrics. Use specimen identifiers from the archive documentation/filenames. If identity cannot be recovered, explicitly disclose that limitation and do not claim independent specimen-level validation.
 
 ## Train
 
-Use Python 3.11 or 3.12:
+Use Python 3.11 or 3.12 after the dataset has been correctly organized:
 
 ```bash
 python -m venv .venv
@@ -59,18 +51,18 @@ pip install -r ml/requirements.txt
 python ml/train.py --data data/fishfresh --output ml/artifacts --epochs 12
 ```
 
-The first run downloads pretrained MobileNetV3-Small weights. Outputs:
+Expected outputs:
 - `ml/artifacts/fishfresh.onnx`
 - `ml/artifacts/fishfresh_mobilenet_v3_small.pth`
 - `ml/artifacts/metrics.json`
 
-Review per-class precision/recall, confusion matrix, specimen-level split design and failure cases before enabling predictions.
+Review per-class precision/recall, confusion matrix, split design and failure cases before enabling predictions.
 
 ## Enable backend inference
 
-Copy `ml/artifacts/fishfresh.onnx` to `backend/app/models/fishfresh.onnx`, then restart the backend. The backend returns an experimental three-stage visual estimate only when a model file is present.
+Copy `ml/artifacts/fishfresh.onnx` to `backend/app/models/fishfresh.onnx`, then restart the backend.
 
-**Important integration constraint:** this trained model is based on close-up fish-eye images. The current mobile scan flow accepts a generic fish photo and does not yet enforce eye cropping or guide the camera to capture the eye. Do not enable the model for general whole-fish photos until that capture workflow is changed and tested.
+**Integration constraint:** this model would be trained on close-up fish-eye images. The current mobile scan flow accepts a generic fish photo and does not enforce eye cropping or guide capture toward the eye. Do not enable it for arbitrary full-fish photos until capture guidance/cropping is implemented and tested.
 
 ## Critical limitation
 
