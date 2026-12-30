@@ -139,6 +139,19 @@ def create_batch(batch: BatchCreate) -> dict[str, Any]:
     return {"token": token, "lookup_path": f"/api/batches/{token}", "status": "registered"}
 
 
+@app.get("/api/batches/{token}/qr")
+def get_batch_qr(token: str) -> StreamingResponse:
+    with connect_db() as conn:
+        row = conn.execute("SELECT token FROM batches WHERE token = ?", (token,)).fetchone()
+    if row is None:
+        raise HTTPException(404, "Batch not found.")
+    image = qrcode.make(token)
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG")
+    buffer.seek(0)
+    return StreamingResponse(buffer, media_type="image/png")
+
+
 @app.get("/api/batches/{token}")
 def get_batch(token: str) -> dict[str, Any]:
     with connect_db() as conn:
