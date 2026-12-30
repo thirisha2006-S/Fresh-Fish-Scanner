@@ -8,7 +8,7 @@ from pathlib import Path
 
 import requests
 
-DATASET_ID = "67nmx3mhwh"
+# Public MFED source; version 2 is CC BY 4.0 according to Mendeley metadata.\nDATASET_ID = "67nmx3mhwh"
 DATASET_VERSION = 2
 API_ROOT = "https://api.data.mendeley.com"
 MAX_ARCHIVE_BYTES = 5 * 1024 * 1024 * 1024
