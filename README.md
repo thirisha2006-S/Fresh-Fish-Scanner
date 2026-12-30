@@ -88,7 +88,7 @@ Potential dataset sources to review:
 - Figshare Fish Freshness Detection Dataset (three labels; listed CC BY 4.0): https://doi.org/10.6084/m9.figshare.33087308
 - DaFiF dataset (images, sensor readings and organoleptic examination): https://data.mendeley.com/datasets/vx4ptwk3pb/1
 
-Read each source record and annotation notes before use. Prepare the dataset into `train/`, `val/` and `test/` folders with `fresh/`, `medium_fresh/` and `spoiled/` class folders. Keep all images from a physical specimen in only one split. See [ml/README.md](ml/README.md) for exact instructions.
+Read each source record and annotation notes before use. To fetch the Figshare files after confirming the metadata, run `python ml/download_figshare.py`; the script checks the licence and file checksums. Prepare the dataset into `train/`, `val/` and `test/` folders with `fresh/`, `medium_fresh/` and `spoiled/` class folders. Keep all images from a physical specimen in only one split. See [ml/README.md](ml/README.md) for exact instructions.
 
 ```bash
 pip install -r ml/requirements.txt
