@@ -3,7 +3,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlparse
 
 import requests
 
@@ -11,18 +12,47 @@ ARTICLE_ID = "33087308"
 API_URL = f"https://api.figshare.com/v2/articles/{ARTICLE_ID}"
 
 
-def download_file(url: str, destination: Path, expected_md5: str | None) -> None:
+def file_md5(path: Path) -> str:
     digest = hashlib.md5()
-    with requests.get(url, stream=True, timeout=(20, 120)) as response:
-        response.raise_for_status()
-        with destination.open("wb") as output:
-            for chunk in response.iter_content(chunk_size=1024 * 1024):
-                if chunk:
-                    output.write(chunk)
-                    digest.update(chunk)
-    if expected_md5 and digest.hexdigest().lower() != expected_md5.lower():
-        destination.unlink(missing_ok=True)
-        raise RuntimeError(f"MD5 verification failed for {destination.name}")
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def safe_destination(root: Path, filename: str) -> Path:
+    relative = PurePosixPath(filename)
+    if relative.is_absolute() or not relative.parts or any(
+        part in {"", ".", ".."} for part in relative.parts
+    ):
+        raise ValueError(f"Unsafe Figshare filename: {filename!r}")
+    destination = root.joinpath(*relative.parts)
+    if not destination.resolve().is_relative_to(root.resolve()):
+        raise ValueError(f"Figshare filename escapes the output directory: {filename!r}")
+    return destination
+
+
+def download_file(url: str, destination: Path, expected_md5: str | None) -> None:
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise ValueError("Figshare download URLs must use HTTPS.")
+
+    temporary = destination.with_name(destination.name + ".part")
+    digest = hashlib.md5()
+    try:
+        with requests.get(url, stream=True, timeout=(20, 120)) as response:
+            response.raise_for_status()
+            with temporary.open("wb") as output:
+                for chunk in response.iter_content(chunk_size=1024 * 1024):
+                    if chunk:
+                        output.write(chunk)
+                        digest.update(chunk)
+        actual_md5 = digest.hexdigest().lower()
+        if expected_md5 and actual_md5 != expected_md5.lower():
+            raise RuntimeError(f"MD5 verification failed for {destination.name}")
+        temporary.replace(destination)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def main() -> None:
@@ -61,16 +91,24 @@ def main() -> None:
         return
 
     args.output.mkdir(parents=True, exist_ok=True)
+    output_root = args.output.resolve()
     for item in files:
-        destination = args.output / Path(item["name"]).name
-        if destination.exists():
-            print(f"Skipping existing file: {destination}")
-            continue
+        destination = safe_destination(output_root, item["name"])
+        expected_md5 = item.get("md5")
+        if destination.is_file() and expected_md5:
+            if file_md5(destination).lower() == expected_md5.lower():
+                print(f"Already downloaded and verified: {destination}")
+                continue
+            print(f"Existing file failed checksum; downloading again: {destination}")
+        destination.parent.mkdir(parents=True, exist_ok=True)
         print(f"Downloading {item['name']} ...")
-        download_file(item["download_url"], destination, item.get("md5"))
-        print(f"Saved and verified: {destination}")
+        download_file(item["download_url"], destination, expected_md5)
+        if expected_md5:
+            print(f"Saved and MD5-verified: {destination}")
+        else:
+            print(f"Saved (source did not provide an MD5 checksum): {destination}")
 
-    metadata_path = args.output / "figshare-metadata.json"
+    metadata_path = output_root / "figshare-metadata.json"
     metadata_path.write_text(json.dumps(article, indent=2), encoding="utf-8")
     print(f"Metadata saved to {metadata_path}")
     print("Next: inspect the downloaded archive and organize images into the train/val/test structure in ml/README.md.")
