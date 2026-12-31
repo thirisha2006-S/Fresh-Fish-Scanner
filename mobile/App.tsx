@@ -15,7 +15,9 @@ type Batch = {
 type ScanResult = {
   image_quality: string; width: number; height: number; sharpness_score: number;
   mean_brightness: number; issues: string[]; model_status: string;
-  visual_assessment: null | { label: string; top_class: string; confidence: number; class_probabilities: Record<string, number>; interpretation: string }; message: string; disclaimer: string;
+  visual_assessment: null | { label: string; top_class: string; confidence: number; class_probabilities: Record<string, number>; interpretation: string };
+  freshness_prediction: null | { label: string; confidence: number; probabilities: Record<string, number> };
+  message: string; disclaimer: string;
 };
 
 async function responseData(response: Response) {
@@ -252,6 +254,13 @@ export default function App() {
                   <Text key={name} style={styles.tiny}>{name.replace("_", " ")}: {(probability * 100).toFixed(1)}%</Text>
                 )}
                 <Text style={styles.disclaimer}>{scanResult.visual_assessment.interpretation}</Text>
+              </View>}
+              {scanResult.freshness_prediction && <View style={styles.modelPanel}>
+                <Text style={styles.resultTitle}>Visual freshness estimate: {scanResult.freshness_prediction.label}</Text>
+                <Text style={styles.metric}>Confidence: {(scanResult.freshness_prediction.confidence * 100).toFixed(1)}%</Text>
+                {Object.entries(scanResult.freshness_prediction.probabilities).map(([name, probability]) =>
+                  <Text key={name} style={styles.tiny}>{name}: {(probability * 100).toFixed(1)}%</Text>
+                )}
               </View>}
             </View>}
           </View>
