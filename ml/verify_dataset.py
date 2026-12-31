@@ -62,8 +62,8 @@ def load_remote_manifest(path: Path) -> dict[str, str]:
         digest = str(item.get("sha256") or "").lower()
         if name and digest:
             class_name = str(item.get("class") or "").strip()
-        key = f"{class_name}/{Path(name).name}" if class_name else Path(name).name
-        result[key] = digest
+            key = f"{class_name}/{Path(name).name}" if class_name else Path(name).name
+            result[key] = digest
     return result
 
 
