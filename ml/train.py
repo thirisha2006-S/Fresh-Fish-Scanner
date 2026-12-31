@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import hashlib
 import json
 import random
 from pathlib import Path
@@ -55,9 +57,72 @@ def build_datasets(root: Path):
     return result
 
 
+def validate_training_inputs(data_root: Path, verification_path: Path, split_manifest_path: Path) -> None:
+    if not verification_path.is_file():
+        raise FileNotFoundError(f"Dataset verification report not found: {verification_path}")
+    verification = json.loads(verification_path.read_text(encoding="utf-8"))
+    remote = verification.get("remote_manifest_comparison") or {}
+    if verification.get("passed") is not True or remote.get("passed") is not True:
+        raise ValueError(
+            "Training blocked: verification must pass, including local-vs-GitHub SHA-256 comparison."
+        )
+
+    if not split_manifest_path.is_file():
+        raise FileNotFoundError(f"Specimen split manifest not found: {split_manifest_path}")
+    with split_manifest_path.open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream)
+        required = {"relative_path", "specimen_id", "split"}
+        if not required.issubset(set(reader.fieldnames or [])):
+            raise ValueError(f"Split manifest must contain columns: {sorted(required)}")
+        entries = list(reader)
+
+    path_to_specimen: dict[str, str] = {}
+    specimen_to_split: dict[str, str] = {}
+    for row in entries:
+        rel = Path(row["relative_path"]).as_posix()
+        specimen = row["specimen_id"].strip()
+        split = row["split"].strip()
+        if not specimen or split not in {"train", "val", "test"}:
+            raise ValueError(f"Invalid specimen_id or split in manifest row: {row}")
+        if rel in path_to_specimen:
+            raise ValueError(f"Duplicate path in specimen split manifest: {rel}")
+        path_to_specimen[rel] = specimen
+        previous = specimen_to_split.setdefault(specimen, split)
+        if previous != split:
+            raise ValueError(
+                f"Specimen leakage: {specimen} appears in both {previous} and {split}."
+            )
+
+    expected_paths = {
+        path.relative_to(data_root).as_posix()
+        for split in ("train", "val", "test")
+        for class_name in CLASSES
+        for path in (data_root / split / class_name).glob("*")
+        if path.is_file()
+    }
+    if expected_paths != set(path_to_specimen):
+        missing = sorted(expected_paths - set(path_to_specimen))
+        extra = sorted(set(path_to_specimen) - expected_paths)
+        raise ValueError(f"Split manifest does not match dataset files. Missing={missing[:10]}, extra={extra[:10]}")
+
+    hashes_by_split: dict[str, set[str]] = {"train": set(), "val": set(), "test": set()}
+    for rel, specimen in path_to_specimen.items():
+        path = data_root / rel
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        split = rel.split("/", 1)[0]
+        if digest in hashes_by_split[split]:
+            continue
+        for other_split, hashes in hashes_by_split.items():
+            if other_split != split and digest in hashes:
+                raise ValueError(f"Exact duplicate image crosses {other_split}/{split}: {rel}")
+        hashes_by_split[split].add(digest)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Train a FishFresh visual-indicator model.")
     parser.add_argument("--data", type=Path, required=True, help="Root containing train/val/test class folders.")
+    parser.add_argument("--verification", type=Path, required=True, help="Passing verification.json including remote SHA-256 comparison.")
+    parser.add_argument("--split-manifest", type=Path, required=True, help="CSV with relative_path,specimen_id,split.")
     parser.add_argument("--output", type=Path, default=Path("artifacts"))
     parser.add_argument("--epochs", type=int, default=12)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -67,6 +132,7 @@ def main():
 
     if args.epochs < 1 or args.batch_size < 1:
         raise ValueError("epochs and batch-size must be positive integers.")
+    validate_training_inputs(args.data, args.verification, args.split_manifest)
     seed_everything(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     datasets_by_split = build_datasets(args.data)
