@@ -120,3 +120,17 @@ test/spoiled/image_103.jpg,FISH_103,test
 ```
 
 Use genuine specimen identifiers from the dataset documentation or reliable source metadata. Do not invent IDs from arbitrary filenames. If specimen identity cannot be established, stop and document that limitation instead of claiming specimen-independent test results.
+
+### Export the authoritative GitHub release manifest
+
+The release API exposes a SHA-256 digest for each uploaded asset. Export the paginated release assets from both v1/v2 releases for all three classes:
+
+```bash
+python ml/export_release_manifest.py --output reports/remote-release-manifest.json
+python ml/verify_dataset.py --data data/raw/fish \
+  --compare-manifest reports/remote-release-manifest.json \
+  --output reports/dataset
+```
+
+Set `GITHUB_TOKEN` in your shell if you have one to avoid the lower unauthenticated GitHub API rate limit. The exporter combines v1 and v2, rejects same-class/same-filename assets with different digests, and uses class-plus-filename identity because source filenames can repeat between classes. The verifier compares those remote digests with local file SHA-256 hashes.
+
