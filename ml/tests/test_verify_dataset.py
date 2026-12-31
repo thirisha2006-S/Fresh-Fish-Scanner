@@ -44,3 +44,17 @@ def test_verifier_writes_manifest_and_flags_corrupt_file(tmp_path, monkeypatch):
     assert manifest["class_counts"]["fresh"] == 1
     assert manifest["class_counts"]["medium_fresh"] == 1
     assert (output / "manifest.csv").is_file()
+
+
+def test_remote_manifest_uses_class_and_filename_identity(tmp_path):
+    import json
+
+    path = tmp_path / "remote.json"
+    path.write_text(json.dumps({
+        "images": [
+            {"class": "fresh", "filename": "1.png", "sha256": "a" * 64},
+            {"class": "spoiled", "filename": "1.png", "sha256": "b" * 64},
+        ]
+    }), encoding="utf-8")
+    remote = verify_dataset.load_remote_manifest(path)
+    assert remote == {"fresh/1.png": "a" * 64, "spoiled/1.png": "b" * 64}
