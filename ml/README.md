@@ -67,3 +67,32 @@ Copy `ml/artifacts/fishfresh.onnx` to `backend/app/models/fishfresh.onnx`, then 
 ## Critical limitation
 
 A visual model cannot test odor, temperature history, microbial load, toxins or handling conditions. It is not a food-safety certificate and must never be the sole basis for consuming or selling fish. Validate with qualified experts and local species/market data before operational use.
+
+## Dataset verification (run before any training)
+
+After the three class download/resume jobs have completed, place their images in three source folders:
+
+```text
+data/raw/fish/
+├── Fresh/
+├── Highly Fresh/
+└── Not Fresh/
+```
+
+The verifier maps **Highly Fresh → fresh**, **Fresh → medium_fresh**, and **Not Fresh → spoiled**. It checks that files can be opened, records dimensions and SHA-256 hashes, flags repeated filenames and exact duplicates, and identifies near-duplicate candidates using a perceptual difference hash.
+
+```bash
+pip install Pillow
+python ml/verify_dataset.py --data data/raw/fish --output reports/dataset
+```
+
+The command writes `manifest.json`, `manifest.csv`, and `verification.json`. Exit code 0 means the automatic checks passed; exit code 2 means a check failed or near-duplicate review is required. Review every near-duplicate candidate before accepting the dataset.
+
+For local-vs-remote identity checking, first export a remote JSON manifest containing image entries with `filename` and `sha256`, then run:
+
+```bash
+python ml/verify_dataset.py --data data/raw/fish --compare-manifest reports/remote-release-manifest.json --output reports/dataset
+```
+
+The comparison is filename-based and SHA-256 exact. The remote manifest must represent the actual release assets; API asset counts alone are not a dataset manifest. This verifier deliberately does not train a model or create splits.
+
