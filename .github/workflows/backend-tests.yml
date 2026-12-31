@@ -32,4 +32,4 @@ jobs:
         run: python -m compileall -q backend/app backend/tests ml streamlit
       - name: Run API tests
         working-directory: backend
-        run: pytest -q
+        run: pytest -q backend/tests ml/tests
