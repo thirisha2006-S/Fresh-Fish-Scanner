@@ -48,7 +48,10 @@ python -m venv .venv
 # Windows PowerShell: .venv\\Scripts\\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 pip install -r ml/requirements.txt
-python ml/train.py --data data/fishfresh --output ml/artifacts --epochs 12
+python ml/train.py --data data/fishfresh \
+  --verification reports/dataset/verification.json \
+  --split-manifest reports/specimen-splits.csv \
+  --output ml/artifacts --epochs 12
 ```
 
 Expected outputs:
@@ -96,3 +99,24 @@ python ml/verify_dataset.py --data data/raw/fish --compare-manifest reports/remo
 
 The comparison is filename-based and SHA-256 exact. The remote manifest must represent the actual release assets; API asset counts alone are not a dataset manifest. This verifier deliberately does not train a model or create splits.
 
+
+
+### Training safety gate
+
+Training now refuses to start unless all of the following are supplied and pass:
+
+- `verification.json` reports `passed: true`.
+- The report includes a successful local-vs-remote SHA-256 comparison.
+- `specimen-splits.csv` contains `relative_path,specimen_id,split` for every image under the train/val/test folders.
+- Every specimen ID belongs to exactly one split; the script also rejects exact image hashes crossing splits.
+
+Example split-manifest rows:
+
+```csv
+relative_path,specimen_id,split
+train/fresh/image_001.jpg,FISH_001,train
+val/medium_fresh/image_042.jpg,FISH_042,val
+test/spoiled/image_103.jpg,FISH_103,test
+```
+
+Use genuine specimen identifiers from the dataset documentation or reliable source metadata. Do not invent IDs from arbitrary filenames. If specimen identity cannot be established, stop and document that limitation instead of claiming specimen-independent test results.
