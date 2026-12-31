@@ -61,7 +61,9 @@ def load_remote_manifest(path: Path) -> dict[str, str]:
         name = str(item.get("filename") or item.get("path") or "")
         digest = str(item.get("sha256") or "").lower()
         if name and digest:
-            result[Path(name).name] = digest
+            class_name = str(item.get("class") or "").strip()
+        key = f"{class_name}/{Path(name).name}" if class_name else Path(name).name
+        result[key] = digest
     return result
 
 
@@ -108,10 +110,11 @@ def main() -> int:
                 "dhash": None,
                 "status": "ok",
             }
-            if path.name in seen_names:
-                errors.append(f"Duplicate filename across dataset: {path.name} ({seen_names[path.name]} and {rel})")
+            name_key = f"{canonical}/{path.name}"
+            if name_key in seen_names:
+                errors.append(f"Duplicate filename within class: {name_key} ({seen_names[name_key]} and {rel})")
             else:
-                seen_names[path.name] = rel
+                seen_names[name_key] = rel
             try:
                 row["sha256"] = sha256_file(path)
                 with Image.open(path) as image:
@@ -153,7 +156,10 @@ def main() -> int:
     remote_comparison: dict[str, Any] | None = None
     if args.compare_manifest:
         remote = load_remote_manifest(args.compare_manifest)
-        local_by_name = {row["filename"]: row["sha256"] for row in rows if row["sha256"]}
+        local_by_name = {
+            f"{row['class']}/{row['filename']}": row["sha256"]
+            for row in rows if row["sha256"]
+        }
         missing_remote = sorted(set(remote) - set(local_by_name))
         missing_local = sorted(set(local_by_name) - set(remote))
         mismatched = sorted(name for name in set(remote) & set(local_by_name) if remote[name] != local_by_name[name])
