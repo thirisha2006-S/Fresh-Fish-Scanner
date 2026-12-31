@@ -14,7 +14,7 @@ from PIL import Image, ImageOps
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
 CLASS_ALIASES = {
-    "fresh": "fresh",
+    "fresh": "medium_fresh",
     "highly fresh": "fresh",
     "highly_fresh": "fresh",
     "medium fresh": "medium_fresh",
