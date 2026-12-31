@@ -97,8 +97,8 @@ def validate_training_inputs(data_root: Path, verification_path: Path, split_man
         path.relative_to(data_root).as_posix()
         for split in ("train", "val", "test")
         for class_name in CLASSES
-        for path in (data_root / split / class_name).glob("*")
-        if path.is_file()
+        for path in (data_root / split / class_name).rglob("*")
+        if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
     }
     if expected_paths != set(path_to_specimen):
         missing = sorted(expected_paths - set(path_to_specimen))
