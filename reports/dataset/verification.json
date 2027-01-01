@@ -1,0 +1,716 @@
+{
+  "passed": false,
+  "image_count": 4800,
+  "usable_image_count": 4800,
+  "corrupt_image_count": 0,
+  "class_counts": {
+    "medium_fresh": 1600,
+    "fresh": 1600,
+    "spoiled": 1600
+  },
+  "class_imbalance_ratio": 1.0,
+  "max_allowed_imbalance_ratio": 1.5,
+  "class_balance_passed": true,
+  "exact_duplicate_groups": [],
+  "near_duplicate_pairs_review_required": [
+    {
+      "left": "Fresh/1016.png",
+      "right": "Fresh/1018.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/1023.png",
+      "right": "Fresh/1024.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1033.png",
+      "right": "Fresh/1034.png",
+      "distance": 4
+    },
+    {
+      "left": "Fresh/1097.png",
+      "right": "Fresh/1098.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/1110.png",
+      "right": "Fresh/1115.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1111.png",
+      "right": "Fresh/1114.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/1113.png",
+      "right": "Fresh/1115.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/1116.png",
+      "right": "Fresh/1117.png",
+      "distance": 3
+    },
+    {
+      "left": "Fresh/1116.png",
+      "right": "Fresh/1118.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1119.png",
+      "right": "Fresh/1120.png",
+      "distance": 2
+    },
+    {
+      "left": "Fresh/1121.png",
+      "right": "Fresh/1124.png",
+      "distance": 4
+    },
+    {
+      "left": "Fresh/1126.png",
+      "right": "Fresh/1131.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/1127.png",
+      "right": "Fresh/1131.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1194.png",
+      "right": "Fresh/1195.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/123.png",
+      "right": "Fresh/125.png",
+      "distance": 2
+    },
+    {
+      "left": "Fresh/1318.png",
+      "right": "Fresh/1320.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1368.png",
+      "right": "Fresh/1370.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1388.png",
+      "right": "Fresh/1390.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1410.png",
+      "right": "Fresh/1428.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1428.png",
+      "right": "Fresh/1429.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1469.png",
+      "right": "Fresh/1470.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1474.png",
+      "right": "Fresh/1475.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/1486.png",
+      "right": "Not Fresh/1045.png",
+      "distance": 4
+    },
+    {
+      "left": "Fresh/1516.png",
+      "right": "Fresh/1519.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1530.png",
+      "right": "Not Fresh/1129.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1583.png",
+      "right": "Fresh/1584.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/1596.png",
+      "right": "Fresh/1598.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/215.png",
+      "right": "Fresh/216.png",
+      "distance": 4
+    },
+    {
+      "left": "Fresh/238.png",
+      "right": "Not Fresh/93.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/257.png",
+      "right": "Fresh/258.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/363.png",
+      "right": "Fresh/364.png",
+      "distance": 4
+    },
+    {
+      "left": "Fresh/364.png",
+      "right": "Fresh/365.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/373.png",
+      "right": "Fresh/375.png",
+      "distance": 4
+    },
+    {
+      "left": "Fresh/40.png",
+      "right": "Not Fresh/565.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/50.png",
+      "right": "Fresh/51.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/519.png",
+      "right": "Fresh/520.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/565.png",
+      "right": "Highly Fresh/789.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/607.png",
+      "right": "Fresh/610.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/65.png",
+      "right": "Fresh/66.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/69.png",
+      "right": "Highly Fresh/538.png",
+      "distance": 4
+    },
+    {
+      "left": "Fresh/697.png",
+      "right": "Fresh/699.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/719.png",
+      "right": "Fresh/720.png",
+      "distance": 2
+    },
+    {
+      "left": "Fresh/722.png",
+      "right": "Fresh/723.png",
+      "distance": 4
+    },
+    {
+      "left": "Fresh/738.png",
+      "right": "Fresh/739.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/741.png",
+      "right": "Fresh/742.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/743.png",
+      "right": "Fresh/744.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/744.png",
+      "right": "Fresh/745.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/821.png",
+      "right": "Fresh/824.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/846.png",
+      "right": "Fresh/847.png",
+      "distance": 4
+    },
+    {
+      "left": "Fresh/846.png",
+      "right": "Fresh/850.png",
+      "distance": 2
+    },
+    {
+      "left": "Fresh/847.png",
+      "right": "Fresh/848.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/847.png",
+      "right": "Fresh/850.png",
+      "distance": 6
+    },
+    {
+      "left": "Fresh/849.png",
+      "right": "Fresh/850.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/857.png",
+      "right": "Fresh/858.png",
+      "distance": 5
+    },
+    {
+      "left": "Fresh/939.png",
+      "right": "Fresh/940.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/1083.png",
+      "right": "Highly Fresh/1187.png",
+      "distance": 4
+    },
+    {
+      "left": "Highly Fresh/1131.png",
+      "right": "Not Fresh/878.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/1166.png",
+      "right": "Highly Fresh/1167.png",
+      "distance": 4
+    },
+    {
+      "left": "Highly Fresh/119.png",
+      "right": "Highly Fresh/120.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/1272.png",
+      "right": "Highly Fresh/1274.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/1272.png",
+      "right": "Highly Fresh/1277.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/1273.png",
+      "right": "Highly Fresh/1278.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/1274.png",
+      "right": "Highly Fresh/1277.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/1291.png",
+      "right": "Highly Fresh/1294.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/1291.png",
+      "right": "Highly Fresh/1296.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/1313.png",
+      "right": "Highly Fresh/1314.png",
+      "distance": 3
+    },
+    {
+      "left": "Highly Fresh/1313.png",
+      "right": "Highly Fresh/1315.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/1313.png",
+      "right": "Highly Fresh/1316.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/1314.png",
+      "right": "Highly Fresh/1316.png",
+      "distance": 4
+    },
+    {
+      "left": "Highly Fresh/1317.png",
+      "right": "Highly Fresh/928.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/1328.png",
+      "right": "Highly Fresh/1330.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/1356.png",
+      "right": "Highly Fresh/1360.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/1371.png",
+      "right": "Highly Fresh/1379.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/1388.png",
+      "right": "Highly Fresh/1390.png",
+      "distance": 1
+    },
+    {
+      "left": "Highly Fresh/1393.png",
+      "right": "Highly Fresh/1399.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/1406.png",
+      "right": "Highly Fresh/1407.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/1457.png",
+      "right": "Highly Fresh/1466.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/1458.png",
+      "right": "Highly Fresh/1468.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/1526.png",
+      "right": "Not Fresh/1153.png",
+      "distance": 4
+    },
+    {
+      "left": "Highly Fresh/1583.png",
+      "right": "Highly Fresh/1584.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/171.png",
+      "right": "Highly Fresh/268.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/218.png",
+      "right": "Highly Fresh/679.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/256.png",
+      "right": "Highly Fresh/257.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/403.png",
+      "right": "Highly Fresh/409.png",
+      "distance": 2
+    },
+    {
+      "left": "Highly Fresh/411.png",
+      "right": "Highly Fresh/415.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/432.png",
+      "right": "Highly Fresh/433.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/433.png",
+      "right": "Highly Fresh/434.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/498.png",
+      "right": "Not Fresh/144.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/536.png",
+      "right": "Highly Fresh/537.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/55.png",
+      "right": "Highly Fresh/60.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/554.png",
+      "right": "Highly Fresh/555.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/556.png",
+      "right": "Highly Fresh/557.png",
+      "distance": 4
+    },
+    {
+      "left": "Highly Fresh/690.png",
+      "right": "Not Fresh/167.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/731.png",
+      "right": "Highly Fresh/732.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/801.png",
+      "right": "Highly Fresh/810.png",
+      "distance": 4
+    },
+    {
+      "left": "Highly Fresh/803.png",
+      "right": "Highly Fresh/807.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/806.png",
+      "right": "Highly Fresh/816.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/811.png",
+      "right": "Highly Fresh/816.png",
+      "distance": 5
+    },
+    {
+      "left": "Highly Fresh/814.png",
+      "right": "Highly Fresh/819.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/815.png",
+      "right": "Highly Fresh/820.png",
+      "distance": 4
+    },
+    {
+      "left": "Highly Fresh/862.png",
+      "right": "Highly Fresh/876.png",
+      "distance": 3
+    },
+    {
+      "left": "Highly Fresh/862.png",
+      "right": "Highly Fresh/884.png",
+      "distance": 4
+    },
+    {
+      "left": "Highly Fresh/891.png",
+      "right": "Highly Fresh/896.png",
+      "distance": 4
+    },
+    {
+      "left": "Highly Fresh/896.png",
+      "right": "Highly Fresh/900.png",
+      "distance": 6
+    },
+    {
+      "left": "Highly Fresh/921.png",
+      "right": "Highly Fresh/924.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/102.png",
+      "right": "Not Fresh/82.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/1022.png",
+      "right": "Not Fresh/1023.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/1022.png",
+      "right": "Not Fresh/1024.png",
+      "distance": 3
+    },
+    {
+      "left": "Not Fresh/1023.png",
+      "right": "Not Fresh/1024.png",
+      "distance": 5
+    },
+    {
+      "left": "Not Fresh/1036.png",
+      "right": "Not Fresh/1037.png",
+      "distance": 5
+    },
+    {
+      "left": "Not Fresh/1036.png",
+      "right": "Not Fresh/1038.png",
+      "distance": 3
+    },
+    {
+      "left": "Not Fresh/1037.png",
+      "right": "Not Fresh/1038.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/107.png",
+      "right": "Not Fresh/169.png",
+      "distance": 5
+    },
+    {
+      "left": "Not Fresh/1116.png",
+      "right": "Not Fresh/1120.png",
+      "distance": 3
+    },
+    {
+      "left": "Not Fresh/1122.png",
+      "right": "Not Fresh/1123.png",
+      "distance": 4
+    },
+    {
+      "left": "Not Fresh/1134.png",
+      "right": "Not Fresh/1135.png",
+      "distance": 4
+    },
+    {
+      "left": "Not Fresh/1181.png",
+      "right": "Not Fresh/1184.png",
+      "distance": 5
+    },
+    {
+      "left": "Not Fresh/1209.png",
+      "right": "Not Fresh/1210.png",
+      "distance": 3
+    },
+    {
+      "left": "Not Fresh/1372.png",
+      "right": "Not Fresh/851.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/1391.png",
+      "right": "Not Fresh/1392.png",
+      "distance": 3
+    },
+    {
+      "left": "Not Fresh/1404.png",
+      "right": "Not Fresh/1449.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/1441.png",
+      "right": "Not Fresh/1445.png",
+      "distance": 3
+    },
+    {
+      "left": "Not Fresh/1446.png",
+      "right": "Not Fresh/1447.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/1446.png",
+      "right": "Not Fresh/1449.png",
+      "distance": 5
+    },
+    {
+      "left": "Not Fresh/1461.png",
+      "right": "Not Fresh/1463.png",
+      "distance": 4
+    },
+    {
+      "left": "Not Fresh/1491.png",
+      "right": "Not Fresh/1492.png",
+      "distance": 5
+    },
+    {
+      "left": "Not Fresh/1507.png",
+      "right": "Not Fresh/1508.png",
+      "distance": 4
+    },
+    {
+      "left": "Not Fresh/1509.png",
+      "right": "Not Fresh/1563.png",
+      "distance": 5
+    },
+    {
+      "left": "Not Fresh/1529.png",
+      "right": "Not Fresh/1530.png",
+      "distance": 5
+    },
+    {
+      "left": "Not Fresh/1584.png",
+      "right": "Not Fresh/1585.png",
+      "distance": 5
+    },
+    {
+      "left": "Not Fresh/169.png",
+      "right": "Not Fresh/172.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/176.png",
+      "right": "Not Fresh/180.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/205.png",
+      "right": "Not Fresh/376.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/264.png",
+      "right": "Not Fresh/333.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/304.png",
+      "right": "Not Fresh/308.png",
+      "distance": 4
+    },
+    {
+      "left": "Not Fresh/394.png",
+      "right": "Not Fresh/395.png",
+      "distance": 3
+    },
+    {
+      "left": "Not Fresh/796.png",
+      "right": "Not Fresh/800.png",
+      "distance": 6
+    },
+    {
+      "left": "Not Fresh/852.png",
+      "right": "Not Fresh/855.png",
+      "distance": 1
+    },
+    {
+      "left": "Not Fresh/903.png",
+      "right": "Not Fresh/916.png",
+      "distance": 5
+    }
+  ],
+  "remote_manifest_comparison": null,
+  "errors": [],
+  "training_started": false,
+  "note": "Near-duplicate pairs require human review. This verifier does not create train/validation/test splits."
+}

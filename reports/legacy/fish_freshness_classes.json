@@ -1,0 +1,12 @@
+{
+  "class_names": [
+    "Fresh",
+    "Highly Fresh",
+    "Not Fresh"
+  ],
+  "class_to_index": {
+    "Fresh": 0,
+    "Highly Fresh": 1,
+    "Not Fresh": 2
+  }
+}
