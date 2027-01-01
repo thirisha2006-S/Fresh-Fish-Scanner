@@ -12,10 +12,13 @@ from typing import Any
 import cv2
 import numpy as np
 import qrcode
+from PIL import Image
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
+import torch
+from torchvision import models, transforms
 
 from .freshness import model_available, predict_visual_indicators
 
@@ -23,6 +26,8 @@ DEFAULT_DB = Path(__file__).resolve().parent / "fishfresh.db"
 DB_PATH = Path(os.getenv("FISHFRESH_DB_PATH", str(DEFAULT_DB)))
 MAX_IMAGE_BYTES = int(os.getenv("FISHFRESH_MAX_IMAGE_BYTES", str(10 * 1024 * 1024)))
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
+MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "fish_freshness_mobilenet_v3.pt"
+CLASS_NAMES = ["Fresh", "Highly Fresh", "Not Fresh"]
 cors_origins = [
     origin.strip()
     for origin in os.getenv("FISHFRESH_CORS_ORIGINS", "*").split(",")
@@ -66,9 +71,52 @@ def init_db() -> None:
         conn.commit()
 
 
+class FreshnessPredictor:
+    def __init__(self, model_path: Path) -> None:
+        if not model_path.exists():
+            raise FileNotFoundError(f"Freshness model not found: {model_path}")
+        checkpoint = torch.load(model_path, map_location="cpu", weights_only=True)
+        if checkpoint.get("class_names") != CLASS_NAMES:
+            raise ValueError(f"Unexpected model classes: {checkpoint.get('class_names')}")
+        model = models.mobilenet_v3_small(weights=None)
+        model.classifier[-1] = torch.nn.Linear(model.classifier[-1].in_features, len(CLASS_NAMES))
+        model.load_state_dict(checkpoint["model_state_dict"])
+        model.eval()
+        self.model = model
+        self.transform = transforms.Compose([
+            transforms.Resize((224, 224)),
+            transforms.ToTensor(),
+            transforms.Normalize(
+                mean=[0.485, 0.456, 0.406],
+                std=[0.229, 0.224, 0.225],
+            ),
+        ])
+
+    def predict(self, raw: bytes) -> dict[str, Any]:
+        image = Image.open(io.BytesIO(raw)).convert("RGB")
+        tensor = self.transform(image).unsqueeze(0)
+        with torch.inference_mode():
+            probabilities = torch.softmax(self.model(tensor), dim=1)[0]
+        values = probabilities.tolist()
+        best_index = int(probabilities.argmax().item())
+        return {
+            "label": CLASS_NAMES[best_index],
+            "confidence": round(values[best_index], 4),
+            "probabilities": {
+                name: round(value, 4)
+                for name, value in zip(CLASS_NAMES, values)
+            },
+        }
+
+
+freshness_predictor: FreshnessPredictor | None = None
+
+
 @app.on_event("startup")
 def startup() -> None:
+    global freshness_predictor
     init_db()
+    freshness_predictor = FreshnessPredictor(MODEL_PATH)
 
 
 class BatchCreate(BaseModel):
@@ -150,7 +198,17 @@ async def scan_image(image: UploadFile = File(...)) -> dict[str, Any]:
 
     usable = not issues
     assessment = None
-    if usable and model_available():
+    freshness_prediction = None
+    if usable and freshness_predictor is not None:
+        freshness_prediction = freshness_predictor.predict(raw)
+        assessment = {
+            "label": freshness_prediction["label"],
+            "top_class": freshness_prediction["label"],
+            "confidence": freshness_prediction["confidence"],
+            "class_probabilities": freshness_prediction["probabilities"],
+            "interpretation": "Experimental visual indicator estimate.",
+        }
+    elif usable and model_available():
         try:
             assessment = predict_visual_indicators(decoded)
         except Exception as exc:
@@ -165,12 +223,21 @@ async def scan_image(image: UploadFile = File(...)) -> dict[str, Any]:
         "sharpness_score": round(sharpness, 2),
         "mean_brightness": round(brightness, 2),
         "issues": issues,
-        "model_status": "ready" if model_available() else "not_configured",
+        "model_status": (
+            "configured" if freshness_predictor is not None
+            else "ready" if model_available() else "not_configured"
+        ),
         "visual_assessment": assessment,
+        "freshness_prediction": freshness_prediction,
         "message": (
             (
-                "Image quality checks passed. An experimental visual estimate is available."
-                if assessment is not None else "Image quality checks passed. No visual model estimate was made."
+                (
+                    "Image quality checks passed. A visual freshness estimate was generated."
+                    if freshness_prediction is not None
+                    else "Image quality checks passed. An experimental visual estimate is available."
+                )
+                if assessment is not None
+                else "Image quality checks passed. No visual model estimate was made."
             )
             if usable else "Please retake the image. No visual model estimate was made."
         ),
