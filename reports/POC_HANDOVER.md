@@ -112,12 +112,14 @@ Evidence: `reports/evaluation/metrics.json`, `reports/evaluation/test_prediction
 - The validated API runs on port 8001; port 8000 is not used.
 
 ## 11. Validation Status (read before sharing)
-- Backend tests: green on `82bf5b4` (#53263548748); 14 tests pass locally, covering both model-configured and model-disabled scenarios.
-- Mobile frontend checks: green on `a02e115` (#53258897220); path-filtered to `mobile/**`, so it did not run on `82bf5b4` or on the handover-only refresh commits. On-demand dispatch was not added (the token lacks workflow scope), so no mobile run exists for the latest commit.
-- Dataset: verification remains `passed: false` (human-review gate). 0 cross-split pairs at <= 6; 139 same-split review pairs (10 cross-class, all excluded images); 361 residual cross-split pairs at 7-10. Remote SHA-256 manifest comparison is blocked by missing upstream digests.
-- API: 11/11 smoke checks; full test-set 430 usable, 376 correct, 87.44% on usable images, 79.49% across all 473.
-- ONNX: 12/12 label agreements, max logit diff 1.56e-5.
-- No production-readiness claim. This is an experimental visual estimate, not a food-safety test.
+- Backend tests: green on `82bf5b4` (#53263548748), `048d423` (#53265790037), `abd684b` (#53274752934), and `aab90c3` (#53274767489); 16 tests pass locally (12 backend + 4 ml), covering model-configured/no-model paths, canonical mapping, and the confidence threshold.
+- Mobile frontend checks: green on `a02e115` (#53258897220); path-filtered to `mobile/**`, so it did not run on `82bf5b4`, the handover-only refresh commits, or the threshold/review-queue commits. On-demand dispatch was not added (the token lacks workflow scope), so no mobile run exists for the latest commit.
+- Threshold: `FISHFRESH_CONFIDENCE_THRESHOLD` (default `0.60`) now applies to both the torch and ONNX paths. Below the threshold the label is `uncertain` while `top_class` retains the highest-scoring class; the backend README is updated. The torch path previously returned argmax unconditionally.
+- Client demo: 8/8 checks against the updated API on port 8002; `fresh` 1.0000, `medium_fresh` 0.9975, `spoiled` 0.9999, the blurry sample returns `retake_recommended`, and batch create/lookup/QR decode succeeds. Pack: `reports/client_api_demo.py`, `reports/client_demo/` (README, feedback sheet, samples, results).
+- Dataset: verification remains `passed: false` (human-review gate). 0 cross-split pairs at <= 6; 139 same-split review pairs (10 cross-class, all excluded images); 361 residual cross-split pairs at 7-10; 119 cross-class pairs total. `reports/dataset/near_duplicate_review_queue.csv` contains 139 pending review rows and 361 documented residual rows. Remote SHA-256 manifest comparison is blocked: release assets lack upstream digests and the export script refuses an incomplete manifest; no remote manifest exists.
+- API: 11/11 smoke checks; full test-set 430 usable, 376 correct, 87.44% on usable images, 79.49% across all 473. Client demo 8/8 against the updated API.
+- ONNX: 12/12 label agreements, max logit diff 1.56e-5, class-balanced 4 per class with canonical labels.
+- No production-readiness claim. This is an experimental visual estimate, not a food-safety test. The client demo pack is evidence for review, not a production launch.
 
 ## 12. Client Test Guide
 1. Start the backend on port 8001 (see section 3).
@@ -130,6 +132,8 @@ Evidence: `reports/evaluation/metrics.json`, `reports/evaluation/test_prediction
 ## 13. Evidence Files
 - `reports/dataset/verification.json`
 - `reports/dataset/near_duplicate_review.json`
+- `reports/dataset/near_duplicate_review_queue.csv`
+- `ml/build_review_queue.py`
 - `reports/dataset/split_manifest.csv`
 - `reports/dataset/split_summary.json`
 - `reports/evaluation/metrics.json`
@@ -137,5 +141,11 @@ Evidence: `reports/evaluation/metrics.json`, `reports/evaluation/test_prediction
 - `reports/evaluation/onnx_comparison.json`
 - `reports/poc/api_smoke_test.json`
 - `reports/poc/api_test_set_eval.json`
+- `reports/client_api_demo.py`
+- `reports/client_demo/README.md`
+- `reports/client_demo/api_demo_results.json`
+- `reports/client_demo/feedback_sheet.md`
+- `reports/client_demo/feedback_sheet.csv`
+- `reports/client_demo/samples/`
 - `ml/analyze_leakage.py`
 - `reports/leakage_scan.py`
