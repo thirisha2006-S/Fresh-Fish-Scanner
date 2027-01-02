@@ -6,7 +6,8 @@ FishFresh is a prototype that combines a 4,800-image fish-eye freshness dataset,
 This is a **visual indicator prototype only**. It does not detect bacteria, toxins, or prove that fish is safe to eat.
 
 ## 2. Repository and Git State
-- Validated baseline: `82bf5b4` ("Fix canonical class mapping and API sharpness threshold; add full test-set API evaluation"), pushed to `origin/main`.
+- Validated baseline: `82bf5b4` ("Fix canonical class mapping and API sharpness threshold; add full test-set API evaluation"), pushed to `origin/main`; backend tests success #53263548748.
+- Refresh commit: `048d423` (handover + near-duplicate review); backend tests success #53265790037. Mobile checks not triggered (path-filtered).
 - Backend tests workflow: success on `82bf5b4` (run #53263548748); 14 tests pass locally.
 - Mobile frontend checks: success on the last mobile-touching commit `a02e115` (run #53258897220). That workflow is path-filtered to `mobile/**`, so it does not run on backend-only commits. The current GitHub token cannot modify workflow files, so on-demand dispatch was not added; mobile checks can be re-run by pushing a `mobile/**` change or by an admin with workflow scope.
 - Backup branches preserved: `backup-main-before-integration`, `dataset-lfs`, `model-push`, `integrated`.
