@@ -59,7 +59,7 @@ Tests cover health, registration, lookup, QR generation, invalid batch dates, un
 
 - `FISHFRESH_DB_PATH`: SQLite database file path. Defaults to `backend/app/fishfresh.db`.
 - `FISHFRESH_MAX_IMAGE_BYTES`: upload limit; defaults to 10 MiB.
-- `FISHFRESH_CORS_ORIGINS`: comma-separated allowed origins; defaults to `*` for local prototype use.\n- `FISHFRESH_MODEL_PATH`: optional ONNX model path; defaults to `backend/app/models/fishfresh.onnx`.\n- `FISHFRESH_CONFIDENCE_THRESHOLD`: optional threshold for returning a class label; defaults to `0.60`.
+- `FISHFRESH_CORS_ORIGINS`: comma-separated allowed origins; defaults to `*` for local prototype use.\n- `FISHFRESH_MODEL_PATH`: optional ONNX model path; defaults to `backend/app/models/fishfresh.onnx`.\n- `FISHFRESH_CONFIDENCE_THRESHOLD`: optional threshold for returning a class label; defaults to `0.60`. Below the threshold the label is `uncertain` while `top_class` keeps the highest-scoring class.
 
 ## Important limitations
 

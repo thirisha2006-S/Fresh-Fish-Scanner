@@ -158,6 +158,31 @@ def test_predictor_maps_indices_to_canonical_labels():
     assert sum(result["probabilities"].values()) == pytest.approx(1.0, abs=0.01)
 
 
+def test_resolve_prediction_applies_threshold():
+    assert freshness.resolve_prediction(1, 0.95) == ("fresh", "fresh")
+    assert freshness.resolve_prediction(1, 0.50) == ("uncertain", "fresh")
+
+
+def test_predictor_marks_low_confidence_uncertain(monkeypatch):
+    monkeypatch.setattr(freshness, "CONFIDENCE_THRESHOLD", 0.60)
+    predictor = main.FreshnessPredictor(REAL_MODEL_PATH)
+
+    class FixedModel(torch.nn.Module):
+        def forward(self, tensor):
+            logits = tensor.new_zeros((tensor.shape[0], 3))
+            logits[:, 1] = 0.1
+            return logits
+
+    predictor.model = FixedModel()
+    ok, encoded = cv2.imencode(".png", _usable_image())
+    assert ok
+    result = predictor.predict(encoded.tobytes())
+    assert result["label"] == "uncertain"
+    assert result["top_class"] == "fresh"
+    assert result["confidence"] == pytest.approx(0.356, abs=0.001)
+    assert set(result["probabilities"]) == set(freshness.CANONICAL_CLASSES_BY_INDEX)
+
+
 def test_rejects_invalid_landing_date(client):
     response = client.post(
         "/api/batches",

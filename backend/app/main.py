@@ -22,11 +22,11 @@ import torch
 from torchvision import models, transforms
 
 from .freshness import (
-    CANONICAL_CLASSES_BY_INDEX,
     SOURCE_CLASS_NAMES,
     canonical_probabilities,
     model_available,
     predict_visual_indicators,
+    resolve_prediction,
 )
 
 DEFAULT_DB = Path(__file__).resolve().parent / "fishfresh.db"
@@ -107,11 +107,12 @@ class FreshnessPredictor:
             probabilities = torch.softmax(self.model(tensor), dim=1)[0]
         values = probabilities.tolist()
         best_index = int(probabilities.argmax().item())
-        label = CANONICAL_CLASSES_BY_INDEX[best_index]
+        confidence = float(values[best_index])
+        label, top_class = resolve_prediction(best_index, confidence)
         return {
             "label": label,
-            "top_class": label,
-            "confidence": round(values[best_index], 4),
+            "top_class": top_class,
+            "confidence": round(confidence, 4),
             "probabilities": canonical_probabilities(values),
         }
 

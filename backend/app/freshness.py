@@ -26,6 +26,12 @@ def canonical_probabilities(values) -> dict[str, float]:
     }
 
 
+def resolve_prediction(index: int, confidence: float) -> tuple[str, str]:
+    top_class = CANONICAL_CLASSES_BY_INDEX[index]
+    label = "uncertain" if confidence < CONFIDENCE_THRESHOLD else top_class
+    return label, top_class
+
+
 def model_available() -> bool:
     return MODEL_PATH.is_file()
 
@@ -55,14 +61,11 @@ def predict_visual_indicators(image_bgr: np.ndarray) -> dict[str, Any] | None:
     index = int(np.argmax(probabilities))
     confidence = float(probabilities[index])
 
-    if confidence < CONFIDENCE_THRESHOLD:
-        label = "uncertain"
-    else:
-        label = CLASSES[index]
+    label, top_class = resolve_prediction(index, confidence)
 
     return {
         "label": label,
-        "top_class": CLASSES[index],
+        "top_class": top_class,
         "confidence": round(confidence, 4),
         "class_probabilities": canonical_probabilities(probabilities),
         "interpretation": "Experimental image-only visual estimate; not a food-safety result.",
