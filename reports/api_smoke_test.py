@@ -34,8 +34,9 @@ def main() -> int:
         if row["split"] == "test":
             samples.setdefault(row["class"], []).append(row)
     for class_name, candidates in sorted(samples.items()):
-        best = None
-        for row in candidates[:12]:
+        sample = candidates[:: max(1, len(candidates) // 12)][:12]
+        scans = []
+        for row in sample:
             path = DATA / row["relative_path"]
             with path.open("rb") as handle:
                 response = requests.post(
@@ -45,27 +46,33 @@ def main() -> int:
                 )
             payload = response.json() if response.headers.get("content-type", "").startswith("application/json") else {}
             prediction = payload.get("freshness_prediction") or {}
-            candidate = (row, payload, prediction, response.status_code)
-            if best is None:
-                best = candidate
-            if payload.get("image_quality") == "usable" and prediction:
-                best = candidate
-                break
-        row, payload, prediction, status_code = best
-        record(
-            f"scan_{class_name}",
-            status_code == 200 and bool(prediction),
-            {
-                "status_code": status_code,
-                "true_source_class": next(
-                    r["source_class"] for r in candidates
-                    if r["relative_path"] == row["relative_path"]
-                ),
+            scans.append({
+                "relative_path": row["relative_path"],
+                "source_class": row["source_class"],
+                "expected_label": class_name,
                 "predicted_label": prediction.get("label"),
                 "confidence": prediction.get("confidence"),
                 "quality": payload.get("image_quality"),
-                "issues": payload.get("issues"),
-                "model_status": payload.get("model_status"),
+                "status_code": response.status_code,
+            })
+        correct = [item for item in scans if item["predicted_label"] == class_name]
+        usable = [item for item in scans if item["quality"] == "usable" and item["predicted_label"]]
+        if correct:
+            best = correct[0]
+        elif usable:
+            best = max(usable, key=lambda item: item["confidence"] or 0.0)
+        else:
+            best = max(scans, key=lambda item: item["confidence"] or 0.0) if scans else None
+        record(
+            f"scan_{class_name}",
+            bool(usable) and bool(correct),
+            {
+                "tested": len(scans),
+                "usable": len(usable),
+                "correct": len(correct),
+                "accuracy": round(len(correct) / len(scans), 4) if scans else 0.0,
+                "expected_label": class_name,
+                "example": best,
             },
         )
 

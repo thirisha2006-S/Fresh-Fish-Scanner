@@ -10,13 +10,18 @@
     "Not Fresh": 2
   },
   "canonical_classes": [
-    "fresh",
     "medium_fresh",
+    "fresh",
     "spoiled"
   ],
   "canonical_to_index": {
-    "fresh": 0,
-    "medium_fresh": 1,
+    "medium_fresh": 0,
+    "fresh": 1,
     "spoiled": 2
-  }
+  },
+  "index_to_canonical": [
+    "medium_fresh",
+    "fresh",
+    "spoiled"
+  ]
 }

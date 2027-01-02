@@ -5,6 +5,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import pytest
+import torch
 from fastapi.testclient import TestClient
 
 # Make the backend directory importable whether pytest is launched from the
@@ -118,14 +119,43 @@ def test_scan_image_with_configured_model_returns_prediction(client):
 
     prediction = payload["freshness_prediction"]
     assert prediction is not None
-    assert prediction["label"] in {"Fresh", "Highly Fresh", "Not Fresh"}
+    assert prediction["label"] in set(freshness.CANONICAL_CLASSES_BY_INDEX)
     assert 0 < prediction["confidence"] <= 1
-    assert set(prediction["probabilities"]) == {"Fresh", "Highly Fresh", "Not Fresh"}
+    assert set(prediction["probabilities"]) == set(freshness.CANONICAL_CLASSES_BY_INDEX)
     assert sum(prediction["probabilities"].values()) == pytest.approx(1.0, abs=0.01)
 
     assessment = payload["visual_assessment"]
     assert assessment["label"] == prediction["label"]
     assert assessment["confidence"] == prediction["confidence"]
+    assert set(assessment["class_probabilities"]) == set(freshness.CANONICAL_CLASSES_BY_INDEX)
+
+
+def test_canonical_probabilities_map_model_indices():
+    assert freshness.CANONICAL_CLASSES_BY_INDEX == ("medium_fresh", "fresh", "spoiled")
+    assert freshness.canonical_probabilities([0.7, 0.2, 0.1]) == {
+        "medium_fresh": 0.7,
+        "fresh": 0.2,
+        "spoiled": 0.1,
+    }
+
+
+def test_predictor_maps_indices_to_canonical_labels():
+    predictor = main.FreshnessPredictor(REAL_MODEL_PATH)
+
+    class FixedModel(torch.nn.Module):
+        def forward(self, tensor):
+            logits = tensor.new_zeros((tensor.shape[0], 3))
+            logits[:, 1] = 10.0
+            return logits
+
+    predictor.model = FixedModel()
+    ok, encoded = cv2.imencode(".png", _usable_image())
+    assert ok
+    result = predictor.predict(encoded.tobytes())
+    assert result["label"] == "fresh"
+    assert result["top_class"] == "fresh"
+    assert set(result["probabilities"]) == set(freshness.CANONICAL_CLASSES_BY_INDEX)
+    assert sum(result["probabilities"].values()) == pytest.approx(1.0, abs=0.01)
 
 
 def test_rejects_invalid_landing_date(client):

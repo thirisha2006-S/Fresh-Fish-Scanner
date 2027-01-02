@@ -14,6 +14,11 @@ from torchvision import datasets, models, transforms
 
 CLASS_FOLDER_NAMES = ["Fresh", "Highly Fresh", "Not Fresh"]
 CANONICAL_CLASSES = ["fresh", "medium_fresh", "spoiled"]
+CANONICAL_BY_SOURCE_INDEX = {
+    "Fresh": "medium_fresh",
+    "Highly Fresh": "fresh",
+    "Not Fresh": "spoiled",
+}
 IMAGE_SIZE = 224
 MEAN = (0.485, 0.456, 0.406)
 STD = (0.229, 0.224, 0.225)
@@ -144,10 +149,16 @@ def main() -> None:
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     metrics = {
-        "checkpoint": str(args.checkpoint),
+        "checkpoint": args.checkpoint.as_posix(),
         "checkpoint_class_names": class_names,
         "checkpoint_best_validation_accuracy": checkpoint.get("best_validation_accuracy"),
-        "split_manifest": str(args.split_manifest),
+        "split_manifest": args.split_manifest.as_posix(),
+        "class_mapping": {
+            "index_to_canonical": [
+                CANONICAL_BY_SOURCE_INDEX[name] for name in CLASS_FOLDER_NAMES
+            ],
+            "source_to_canonical": CANONICAL_BY_SOURCE_INDEX,
+        },
         "clean_evaluation": True,
         "note": "Val/test use the deterministic eval transform (no augmentation). Metrics apply only to this dataset and grouped split.",
         "val": results["val"],

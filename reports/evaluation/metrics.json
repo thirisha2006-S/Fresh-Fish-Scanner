@@ -1,12 +1,24 @@
 {
-  "checkpoint": "backend\\models_run8b\\fish_freshness_mobilenet_v3.pt",
+  "checkpoint": "backend/models/fish_freshness_mobilenet_v3.pt",
   "checkpoint_class_names": [
     "Fresh",
     "Highly Fresh",
     "Not Fresh"
   ],
   "checkpoint_best_validation_accuracy": 0.8625792811839323,
-  "split_manifest": "reports\\dataset\\split_manifest.csv",
+  "split_manifest": "reports/dataset/split_manifest.csv",
+  "class_mapping": {
+    "index_to_canonical": [
+      "medium_fresh",
+      "fresh",
+      "spoiled"
+    ],
+    "source_to_canonical": {
+      "Fresh": "medium_fresh",
+      "Highly Fresh": "fresh",
+      "Not Fresh": "spoiled"
+    }
+  },
   "clean_evaluation": true,
   "note": "Val/test use the deterministic eval transform (no augmentation). Metrics apply only to this dataset and grouped split.",
   "val": {

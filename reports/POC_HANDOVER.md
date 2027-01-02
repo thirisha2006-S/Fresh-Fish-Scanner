@@ -48,6 +48,7 @@ Evidence: `reports/dataset/manifest.json`, `reports/dataset/verification.json`, 
 ## 6. Model
 - Architecture: MobileNetV3-Small, ImageNet pretrained, transfer learning.
 - Classes: `Fresh`, `Highly Fresh`, `Not Fresh` (mapped to `fresh`, `medium_fresh`, `spoiled`).
+- Inference index mapping: index 0 (`Fresh` folder) → `medium_fresh`, index 1 (`Highly Fresh`) → `fresh`, index 2 (`Not Fresh`) → `spoiled`. The API returns canonical labels; `fish_freshness_classes.json` records this mapping.
 - Training: 4 epochs, AdamW, learning rate 1e-4, weight decay 1e-4, class-weighted cross entropy, seed 42.
 - Best validation accuracy: 0.8626 (validation loss 0.3126).
 - Clean test accuracy: 0.8732, mean confidence 0.8781.
@@ -63,20 +64,23 @@ Evidence: `reports/evaluation/metrics.json`, `reports/evaluation/test_prediction
 
 ## 7. ONNX Export
 - Exported with opset 17 and dynamic batch dimension.
-- PyTorch vs ONNX maximum absolute logit difference: 2.96e-5 (tolerance 1e-4).
+- PyTorch vs ONNX maximum absolute logit difference: 1.56e-5 (tolerance 1e-4) across 12 class-balanced test images.
+- PyTorch and ONNX predicted labels agree on all 12 samples.
 - Output: `backend/models/fishfresh.onnx`.
 - Evidence: `reports/evaluation/onnx_comparison.json`.
 
 ## 8. API
 - Endpoints: `/health`, `/`, `/api/scan/image`, `/api/batches`, `/api/batches/{token}`, `/api/batches/{token}/qr`.
 - `/api/scan/image` checks image quality (resolution, sharpness, brightness) and returns a freshness estimate when the model is loaded.
-- Final smoke test: 11/11 passed on port 8001.
-  - All three classes predicted correctly on usable test images.
+- Final smoke test: 11/11 passed on port 8001, using a stratified 12-image sample per class.
+  - Each class has correct predictions in the stratified sample (`fresh` 9/12, `medium_fresh` 9/12, `spoiled` 11/12).
   - Blurry image returns `retake_recommended` with a sharpness issue.
   - Invalid content type returns 415; empty file returns 400.
   - Batch creation, lookup, and QR generation/decode succeed; QR decodes to the batch token.
   - Unknown token returns 404.
-- Evidence: `reports/api_smoke_test.json`.
+- Full test-set API evaluation: 430/473 images usable (90.9%), 376 correct, 87.44% accuracy on usable images, matching the offline 87.32% test accuracy. The 43 rejected images are extremely low-sharpness (Laplacian variance < 10) and correctly return `retake_recommended` instead of a prediction.
+- Sharpness threshold defaults to 10 (configurable with `FISHFRESH_MIN_SHARPNESS`), down from 35, because the dataset contains valid low-sharpness images that the model classifies accurately.
+- Evidence: `reports/poc/api_smoke_test.json`, `reports/poc/api_test_set_eval.json`, `reports/api_smoke_test.py`, `reports/api_test_set_eval.py`.
 
 ## 9. Mobile and QR
 - Expo SDK 58 app in `mobile/`.
@@ -97,6 +101,7 @@ Evidence: `reports/evaluation/metrics.json`, `reports/evaluation/test_prediction
 - Residual near-duplicate leakage risk for images with dHash distance 7-10 across splits (see section 4).
 - 4 training epochs only; accuracy may improve with more epochs.
 - The model is not calibrated and is specific to this dataset.
+- The API rejects images with Laplacian sharpness below 10 as `retake_recommended`; 43/473 clean test images fall in that range.
 - Domain shift (lighting, camera, fish species) is not validated.
 - The backend port is 8001 because port 8000 has a stale listener.
 

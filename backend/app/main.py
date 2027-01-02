@@ -21,14 +21,21 @@ from pydantic import BaseModel, Field, field_validator
 import torch
 from torchvision import models, transforms
 
-from .freshness import model_available, predict_visual_indicators
+from .freshness import (
+    CANONICAL_CLASSES_BY_INDEX,
+    SOURCE_CLASS_NAMES,
+    canonical_probabilities,
+    model_available,
+    predict_visual_indicators,
+)
 
 DEFAULT_DB = Path(__file__).resolve().parent / "fishfresh.db"
 DB_PATH = Path(os.getenv("FISHFRESH_DB_PATH", str(DEFAULT_DB)))
 MAX_IMAGE_BYTES = int(os.getenv("FISHFRESH_MAX_IMAGE_BYTES", str(10 * 1024 * 1024)))
+MIN_SHARPNESS = float(os.getenv("FISHFRESH_MIN_SHARPNESS", "10"))
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 MODEL_PATH = Path(__file__).resolve().parent.parent / "models" / "fish_freshness_mobilenet_v3.pt"
-CLASS_NAMES = ["Fresh", "Highly Fresh", "Not Fresh"]
+CLASS_NAMES = list(SOURCE_CLASS_NAMES)
 cors_origins = [
     origin.strip()
     for origin in os.getenv("FISHFRESH_CORS_ORIGINS", "*").split(",")
@@ -100,13 +107,12 @@ class FreshnessPredictor:
             probabilities = torch.softmax(self.model(tensor), dim=1)[0]
         values = probabilities.tolist()
         best_index = int(probabilities.argmax().item())
+        label = CANONICAL_CLASSES_BY_INDEX[best_index]
         return {
-            "label": CLASS_NAMES[best_index],
+            "label": label,
+            "top_class": label,
             "confidence": round(values[best_index], 4),
-            "probabilities": {
-                name: round(value, 4)
-                for name, value in zip(CLASS_NAMES, values)
-            },
+            "probabilities": canonical_probabilities(values),
         }
 
 
@@ -198,7 +204,7 @@ async def scan_image(image: UploadFile = File(...)) -> dict[str, Any]:
     issues: list[str] = []
     if min(width, height) < 256:
         issues.append("Use a higher-resolution image (at least 256 px on each side).")
-    if sharpness < 35:
+    if sharpness < MIN_SHARPNESS:
         issues.append("Image may be blurry; hold the camera steady and retake it.")
     if brightness < 35 or brightness > 225:
         issues.append("Lighting may be too dark or too bright; retake in even lighting.")

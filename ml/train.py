@@ -19,6 +19,11 @@ from torchvision import datasets, models, transforms
 
 CLASSES = ["fresh", "medium_fresh", "spoiled"]
 CLASS_FOLDER_NAMES = ["Fresh", "Highly Fresh", "Not Fresh"]
+CANONICAL_BY_SOURCE_INDEX = {
+    "Fresh": "medium_fresh",
+    "Highly Fresh": "fresh",
+    "Not Fresh": "spoiled",
+}
 IMAGE_SIZE = 224
 MEAN = (0.485, 0.456, 0.406)
 STD = (0.229, 0.224, 0.225)
@@ -253,6 +258,11 @@ def main() -> None:
         if row["split"] == "excluded":
             continue
         path = Path(row["relative_path"]).as_posix()
+        if row["class"] != CANONICAL_BY_SOURCE_INDEX[row["source_class"]]:
+            raise ValueError(
+                f"Canonical class mismatch for {path}: "
+                f"manifest={row['class']} expected={CANONICAL_BY_SOURCE_INDEX[row['source_class']]}"
+            )
         expected_class = CLASS_FOLDER_NAMES.index(row["source_class"])
         actual_class = full_dataset.targets[index_by_path[path]]
         if actual_class != expected_class:
@@ -366,8 +376,14 @@ def main() -> None:
             {
                 "class_names": CLASS_FOLDER_NAMES,
                 "class_to_idx": {name: index for index, name in enumerate(CLASS_FOLDER_NAMES)},
-                "canonical_classes": CLASSES,
-                "canonical_to_index": {"fresh": 0, "medium_fresh": 1, "spoiled": 2},
+                "canonical_classes": [CANONICAL_BY_SOURCE_INDEX[name] for name in CLASS_FOLDER_NAMES],
+                "canonical_to_index": {
+                    CANONICAL_BY_SOURCE_INDEX[name]: index
+                    for index, name in enumerate(CLASS_FOLDER_NAMES)
+                },
+                "index_to_canonical": [
+                    CANONICAL_BY_SOURCE_INDEX[name] for name in CLASS_FOLDER_NAMES
+                ],
             },
             indent=2,
         ),

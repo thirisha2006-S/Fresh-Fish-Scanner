@@ -1,5 +1,5 @@
 {
-  "base_url": "http://192.168.1.83:8001",
+  "base_url": "http://127.0.0.1:8001",
   "passed": 11,
   "total": 11,
   "results": [
@@ -12,39 +12,60 @@
       "check": "scan_fresh",
       "passed": true,
       "detail": {
-        "status_code": 200,
-        "true_source_class": "Highly Fresh",
-        "predicted_label": "Highly Fresh",
-        "confidence": 0.9605,
-        "quality": "usable",
-        "issues": [],
-        "model_status": "configured"
+        "tested": 12,
+        "usable": 11,
+        "correct": 9,
+        "accuracy": 0.75,
+        "expected_label": "fresh",
+        "example": {
+          "relative_path": "Highly Fresh/546.png",
+          "source_class": "Highly Fresh",
+          "expected_label": "fresh",
+          "predicted_label": "fresh",
+          "confidence": 0.9142,
+          "quality": "usable",
+          "status_code": 200
+        }
       }
     },
     {
       "check": "scan_medium_fresh",
       "passed": true,
       "detail": {
-        "status_code": 200,
-        "true_source_class": "Fresh",
-        "predicted_label": "Fresh",
-        "confidence": 0.6739,
-        "quality": "usable",
-        "issues": [],
-        "model_status": "configured"
+        "tested": 12,
+        "usable": 11,
+        "correct": 9,
+        "accuracy": 0.75,
+        "expected_label": "medium_fresh",
+        "example": {
+          "relative_path": "Fresh/547.png",
+          "source_class": "Fresh",
+          "expected_label": "medium_fresh",
+          "predicted_label": "medium_fresh",
+          "confidence": 0.8913,
+          "quality": "usable",
+          "status_code": 200
+        }
       }
     },
     {
       "check": "scan_spoiled",
       "passed": true,
       "detail": {
-        "status_code": 200,
-        "true_source_class": "Not Fresh",
-        "predicted_label": "Not Fresh",
-        "confidence": 0.9327,
-        "quality": "usable",
-        "issues": [],
-        "model_status": "configured"
+        "tested": 12,
+        "usable": 11,
+        "correct": 11,
+        "accuracy": 0.9167,
+        "expected_label": "spoiled",
+        "example": {
+          "relative_path": "Not Fresh/567.png",
+          "source_class": "Not Fresh",
+          "expected_label": "spoiled",
+          "predicted_label": "spoiled",
+          "confidence": 0.9327,
+          "quality": "usable",
+          "status_code": 200
+        }
       }
     },
     {
@@ -79,7 +100,7 @@
       "passed": true,
       "detail": {
         "status_code": 201,
-        "body": "{\"token\":\"q2elgGC4nLLHMqBMaEyHFMlp3c5-5q2t\",\"status\":\"registered\",\"lookup_path\":\"/api/batches/q2elgGC4nLLHMqBMaEyHFMlp3c5-5q2t\",\"qr_path\":\"/api/batches/q2elgGC4nLLHMqBMaEyHFMlp3c5-5q2t/qr\"}"
+        "body": "{\"token\":\"HkMUtcy3AymE7nSk59d99SYMEEAXhThH\",\"status\":\"registered\",\"lookup_path\":\"/api/batches/HkMUtcy3AymE7nSk59d99SYMEEAXhThH\",\"qr_path\":\"/api/batches/HkMUtcy3AymE7nSk59d99SYMEEAXhThH/qr\"}"
       }
     },
     {

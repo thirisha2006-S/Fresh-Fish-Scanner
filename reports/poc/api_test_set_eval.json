@@ -1,0 +1,4760 @@
+{
+  "base_url": "http://127.0.0.1:8001",
+  "split": "test",
+  "total_images": 473,
+  "usable_images": 430,
+  "unusable_images": 43,
+  "correct_predictions": 376,
+  "accuracy_all": 0.794926,
+  "accuracy_usable": 0.874419,
+  "per_class": {
+    "fresh": {
+      "total": 158,
+      "usable": 140,
+      "correct": 123
+    },
+    "medium_fresh": {
+      "total": 158,
+      "usable": 146,
+      "correct": 115
+    },
+    "spoiled": {
+      "total": 157,
+      "usable": 144,
+      "correct": 138
+    }
+  },
+  "note": "API-level inference on the clean grouped test split. accuracy_usable compares only images the API accepted for prediction.",
+  "results": [
+    {
+      "relative_path": "Highly Fresh/546.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9142,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/549.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/552.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9605,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/559.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8296,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/561.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.4934,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/564.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.5531,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/567.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9427,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/57.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9994,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/572.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8206,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/575.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9219,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/578.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8348,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/580.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6268,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/583.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.669,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/586.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8766,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/589.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9285,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/591.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6171,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/594.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7847,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/597.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9103,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/6.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9891,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/602.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8061,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/605.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6117,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/608.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/610.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.639,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/613.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8181,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/616.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7641,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/619.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/621.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6622,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/624.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9796,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/627.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7647,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/63.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9966,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/632.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7684,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/635.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/638.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9339,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/640.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9573,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/643.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.5839,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/646.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.5347,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/649.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/651.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/654.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/657.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/66.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9953,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/662.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/665.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/668.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.522,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/670.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8437,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/673.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8415,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/676.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.843,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/68.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9366,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/682.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/685.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9994,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/688.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9262,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/691.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9972,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/694.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9948,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/697.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.902,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/7.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8542,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/701.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9951,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/704.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/707.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8386,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/71.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9977,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/712.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8924,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/715.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9944,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/718.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9708,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/720.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8366,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/723.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6964,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/726.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.968,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/729.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9591,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/733.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9744,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/736.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8755,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/739.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9576,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/741.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6608,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/744.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.5619,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/747.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9083,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/75.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9979,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/752.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6271,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/755.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7671,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/758.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8374,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/760.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8365,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/763.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/766.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6458,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/769.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6788,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/771.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7175,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/774.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7976,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/777.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6861,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/78.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9935,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/782.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6114,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/785.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6626,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/788.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.869,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/791.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6997,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/794.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8489,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/797.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6587,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/8.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8418,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/802.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9997,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/808.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 1.0,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/812.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 1.0,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/818.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/822.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/825.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9608,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/828.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8351,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/830.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9962,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/833.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9113,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/836.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9993,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/839.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9925,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/841.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9903,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/844.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9682,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/847.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9055,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/85.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9993,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/852.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8056,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/855.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/858.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9846,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/860.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9379,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/864.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9998,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/867.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/87.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9987,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/872.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/875.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9994,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/879.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9998,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/881.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/885.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/888.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9859,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/890.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9991,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/894.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9987,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/898.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/90.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9961,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/903.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/906.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9922,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/909.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9967,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/911.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9935,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/914.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9755,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/917.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9947,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/92.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/923.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9998,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/927.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9954,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/930.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/933.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/936.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9935,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/939.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9495,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/941.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9964,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/944.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9975,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/947.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9626,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/95.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9994,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/952.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.5203,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/955.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/958.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.994,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/960.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9995,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/963.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/966.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9998,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/969.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9995,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/971.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 1.0,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/974.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 1.0,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/977.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9829,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/98.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Highly Fresh/982.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9998,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/985.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9998,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/988.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9969,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/990.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 1.0,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/993.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/996.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 1.0,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Highly Fresh/999.png",
+      "source_class": "Highly Fresh",
+      "expected_label": "fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9996,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/547.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8913,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/55.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6225,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/552.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6739,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/555.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9056,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/558.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "spoiled",
+      "confidence": 0.5495,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/560.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6297,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/563.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9408,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/567.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8305,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/57.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9914,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/572.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7554,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/575.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9779,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/578.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8041,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/580.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.947,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/583.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7952,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/586.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9414,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/589.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8634,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/591.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.5256,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/594.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/597.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9049,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/6.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.727,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/601.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7933,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/604.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6764,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/608.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9917,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/611.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9874,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/614.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7147,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/617.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.551,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/62.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9894,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/622.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8905,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/625.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9237,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/628.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/630.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7285,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/633.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.373,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/636.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "spoiled",
+      "confidence": 0.3968,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/639.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.5344,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/641.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9798,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/644.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.5269,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/647.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "spoiled",
+      "confidence": 0.973,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/650.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6691,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/653.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9862,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/656.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9811,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/659.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9665,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/662.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7861,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/665.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7654,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/668.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.733,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/670.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.552,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/673.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/676.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/679.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9907,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/681.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6104,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/684.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "spoiled",
+      "confidence": 0.6784,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/687.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8746,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/690.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "spoiled",
+      "confidence": 0.8874,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/693.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7248,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/696.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9914,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/70.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7404,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/702.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6398,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/705.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "spoiled",
+      "confidence": 0.8125,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/708.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9975,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/710.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/713.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9017,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/716.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9134,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/72.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9501,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/725.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8562,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/728.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9849,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/730.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9524,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/733.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.9068,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/736.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9773,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/740.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.925,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/748.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.8073,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/750.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7001,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/753.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6962,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/756.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9725,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/759.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9288,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/761.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9764,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/764.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/767.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/77.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8452,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/772.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/775.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/778.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/780.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/783.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8645,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/786.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9873,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/789.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9848,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/791.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6673,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/794.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.535,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/797.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7363,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/8.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9499,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/801.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9823,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/804.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9811,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/807.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9623,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/81.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6529,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/812.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8978,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/815.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9185,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/818.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9502,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/820.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8763,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/825.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6581,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/828.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9001,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/830.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.5995,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/833.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8169,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/836.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.5654,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/839.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9011,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/841.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9891,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/844.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9887,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/851.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7438,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/854.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8955,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/859.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9961,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/861.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9913,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/864.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.5569,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/867.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9944,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/87.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7407,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/872.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9605,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/875.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9858,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/878.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9835,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/880.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.979,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/883.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.403,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/886.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/889.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.645,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/891.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "spoiled",
+      "confidence": 0.4458,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/894.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.5699,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/897.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "spoiled",
+      "confidence": 0.4017,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/9.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8803,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/901.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.6617,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/904.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "spoiled",
+      "confidence": 0.4077,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/907.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "spoiled",
+      "confidence": 0.8762,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/91.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.5661,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/912.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7107,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/915.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8094,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/918.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.867,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/920.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9707,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/923.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9631,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/926.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.863,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/929.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9363,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/931.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.937,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/934.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6235,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/937.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7171,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/941.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.989,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/944.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7874,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/947.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.598,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/95.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9696,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/952.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9288,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/955.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9928,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/958.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9951,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/960.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.7443,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/963.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9923,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/966.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9852,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/969.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9744,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/971.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "spoiled",
+      "confidence": 0.9534,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/974.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6192,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/977.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8388,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/98.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8832,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/982.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.8032,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/985.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9707,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/988.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9798,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/990.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.569,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/993.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "fresh",
+      "confidence": 0.7099,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Fresh/996.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9313,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Fresh/999.png",
+      "source_class": "Fresh",
+      "expected_label": "medium_fresh",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.9047,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/567.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9327,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/57.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9744,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/572.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9954,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/575.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.5378,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/578.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9821,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/580.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9937,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/583.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9983,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/586.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9882,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/589.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9543,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/591.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9998,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/594.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/597.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9905,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/6.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9906,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/601.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9891,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/604.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9429,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/607.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9915,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/61.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/612.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.5968,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/615.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.6362,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/618.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9994,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/620.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.6981,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/623.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9824,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/626.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.8467,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/629.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.6682,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/631.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9935,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/634.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9913,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/637.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9797,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/64.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9563,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/642.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9962,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/645.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9433,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/648.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9967,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/650.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9993,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/653.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9998,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/656.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9181,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/659.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9418,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/661.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9809,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/664.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9866,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/667.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9541,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/67.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9943,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/672.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9983,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/675.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9613,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/678.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9995,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/680.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6864,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/683.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.998,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/686.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.5331,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/689.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.956,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/691.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9919,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/694.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/697.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.972,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/7.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9931,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/701.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.8506,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/704.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.8645,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/707.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.8771,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/71.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9959,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/712.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9989,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/715.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9788,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/718.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9903,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/720.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9932,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/723.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9913,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/726.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.809,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/729.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.5858,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/731.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9974,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/734.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9967,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/737.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9897,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/74.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9984,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/742.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.999,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/745.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/748.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9987,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/750.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9988,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/753.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9982,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/756.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9899,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/759.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.987,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/761.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9979,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/764.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9845,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/767.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9751,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/77.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9877,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/772.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9936,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/775.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9759,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/778.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9975,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/780.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/783.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.98,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/786.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9608,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/789.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.981,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/791.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.8807,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/794.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/798.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9077,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/80.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9725,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/803.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9949,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/806.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9769,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/809.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9964,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/811.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9522,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/814.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.987,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/817.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.988,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/820.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9958,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/823.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9763,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/826.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9884,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/829.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9972,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/831.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9989,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/834.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9998,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/837.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.8856,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/84.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9978,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/842.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9629,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/845.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.8675,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/848.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9376,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/850.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9943,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/856.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9816,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/859.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/861.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9782,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/864.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9953,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/867.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9985,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/87.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/872.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9913,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/875.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.7815,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/879.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.6729,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/881.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9971,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/884.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/887.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/89.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/892.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.998,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/895.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "fresh",
+      "confidence": 0.5048,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/898.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/90.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9971,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/902.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9974,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/906.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9876,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/909.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.8104,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/911.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.8671,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/914.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9773,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/918.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9993,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/920.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9994,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/923.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9817,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/926.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9985,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/929.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9928,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/932.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9914,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/935.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9859,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/938.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9912,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/940.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9625,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/943.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.7702,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/946.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9919,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/949.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9984,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/951.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/954.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9525,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/957.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9898,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/96.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9823,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/962.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9962,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/965.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9733,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/968.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.979,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/970.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9791,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/973.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9495,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/976.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.7135,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/979.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9713,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/981.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "medium_fresh",
+      "confidence": 0.6941,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/984.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.718,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/987.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9467,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/99.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": null,
+      "confidence": null,
+      "quality": "retake_recommended",
+      "status_code": 200,
+      "correct": false
+    },
+    {
+      "relative_path": "Not Fresh/992.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9821,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/995.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9948,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    },
+    {
+      "relative_path": "Not Fresh/998.png",
+      "source_class": "Not Fresh",
+      "expected_label": "spoiled",
+      "predicted_label": "spoiled",
+      "confidence": 0.9701,
+      "quality": "usable",
+      "status_code": 200,
+      "correct": true
+    }
+  ]
+}

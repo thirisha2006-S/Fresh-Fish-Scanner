@@ -10,11 +10,20 @@ import numpy as np
 MODEL_PATH = Path(
     os.getenv("FISHFRESH_MODEL_PATH", str(Path(__file__).resolve().parent / "models" / "fishfresh.onnx"))
 )
-CLASSES = ("fresh", "medium_fresh", "spoiled")
+SOURCE_CLASS_NAMES = ("Fresh", "Highly Fresh", "Not Fresh")
+CANONICAL_CLASSES_BY_INDEX = ("medium_fresh", "fresh", "spoiled")
+CLASSES = CANONICAL_CLASSES_BY_INDEX
 MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 CONFIDENCE_THRESHOLD = float(os.getenv("FISHFRESH_CONFIDENCE_THRESHOLD", "0.60"))
 _session = None
+
+
+def canonical_probabilities(values) -> dict[str, float]:
+    return {
+        name: round(float(value), 4)
+        for name, value in zip(CANONICAL_CLASSES_BY_INDEX, values)
+    }
 
 
 def model_available() -> bool:
@@ -55,9 +64,6 @@ def predict_visual_indicators(image_bgr: np.ndarray) -> dict[str, Any] | None:
         "label": label,
         "top_class": CLASSES[index],
         "confidence": round(confidence, 4),
-        "class_probabilities": {
-            class_name: round(float(probabilities[i]), 4)
-            for i, class_name in enumerate(CLASSES)
-        },
+        "class_probabilities": canonical_probabilities(probabilities),
         "interpretation": "Experimental image-only visual estimate; not a food-safety result.",
     }

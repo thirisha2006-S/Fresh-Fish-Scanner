@@ -1,63 +1,148 @@
 {
-  "checkpoint": "backend\\models\\fish_freshness_mobilenet_v3.pt",
-  "onnx": "backend\\models\\fishfresh.onnx",
+  "checkpoint": "backend/models/fish_freshness_mobilenet_v3.pt",
+  "onnx": "backend/models/fishfresh.onnx",
   "opset": 17,
   "input_name": "image",
   "dynamic_batch": true,
   "sample_count": 12,
-  "max_abs_logit_diff": 2.956390380859375e-05,
-  "mean_abs_logit_diff": 1.0883590827385584e-05,
+  "max_abs_logit_diff": 1.5616416931152344e-05,
+  "mean_abs_logit_diff": 6.139278411865234e-06,
   "agreement_tolerance": 0.0001,
+  "labels_agree": true,
   "pytorch_onnx_agree": true,
   "comparisons": [
     {
+      "relative_path": "Fresh/547.png",
+      "source_class": "Fresh",
+      "true_canonical": "medium_fresh",
+      "max_abs_logit_diff": 2.0265579223632812e-06,
+      "pytorch_index": 0,
+      "onnx_index": 0,
+      "pytorch_label": "medium_fresh",
+      "onnx_label": "medium_fresh",
+      "labels_agree": true
+    },
+    {
+      "relative_path": "Fresh/55.png",
+      "source_class": "Fresh",
+      "true_canonical": "medium_fresh",
+      "max_abs_logit_diff": 1.5616416931152344e-05,
+      "pytorch_index": 0,
+      "onnx_index": 0,
+      "pytorch_label": "medium_fresh",
+      "onnx_label": "medium_fresh",
+      "labels_agree": true
+    },
+    {
+      "relative_path": "Fresh/552.png",
+      "source_class": "Fresh",
+      "true_canonical": "medium_fresh",
+      "max_abs_logit_diff": 4.410743713378906e-06,
+      "pytorch_index": 0,
+      "onnx_index": 0,
+      "pytorch_label": "medium_fresh",
+      "onnx_label": "medium_fresh",
+      "labels_agree": true
+    },
+    {
+      "relative_path": "Fresh/555.png",
+      "source_class": "Fresh",
+      "true_canonical": "medium_fresh",
+      "max_abs_logit_diff": 8.344650268554688e-06,
+      "pytorch_index": 0,
+      "onnx_index": 0,
+      "pytorch_label": "medium_fresh",
+      "onnx_label": "medium_fresh",
+      "labels_agree": true
+    },
+    {
       "relative_path": "Highly Fresh/546.png",
-      "max_abs_logit_diff": 5.125999450683594e-06
+      "source_class": "Highly Fresh",
+      "true_canonical": "fresh",
+      "max_abs_logit_diff": 5.125999450683594e-06,
+      "pytorch_index": 1,
+      "onnx_index": 1,
+      "pytorch_label": "fresh",
+      "onnx_label": "fresh",
+      "labels_agree": true
     },
     {
       "relative_path": "Highly Fresh/549.png",
-      "max_abs_logit_diff": 5.125999450683594e-06
+      "source_class": "Highly Fresh",
+      "true_canonical": "fresh",
+      "max_abs_logit_diff": 5.125999450683594e-06,
+      "pytorch_index": 1,
+      "onnx_index": 1,
+      "pytorch_label": "fresh",
+      "onnx_label": "fresh",
+      "labels_agree": true
     },
     {
       "relative_path": "Highly Fresh/552.png",
-      "max_abs_logit_diff": 3.337860107421875e-06
+      "source_class": "Highly Fresh",
+      "true_canonical": "fresh",
+      "max_abs_logit_diff": 3.337860107421875e-06,
+      "pytorch_index": 1,
+      "onnx_index": 1,
+      "pytorch_label": "fresh",
+      "onnx_label": "fresh",
+      "labels_agree": true
     },
     {
       "relative_path": "Highly Fresh/559.png",
-      "max_abs_logit_diff": 1.0251998901367188e-05
+      "source_class": "Highly Fresh",
+      "true_canonical": "fresh",
+      "max_abs_logit_diff": 1.0251998901367188e-05,
+      "pytorch_index": 0,
+      "onnx_index": 0,
+      "pytorch_label": "medium_fresh",
+      "onnx_label": "medium_fresh",
+      "labels_agree": true
     },
     {
-      "relative_path": "Highly Fresh/561.png",
-      "max_abs_logit_diff": 5.9604644775390625e-06
+      "relative_path": "Not Fresh/567.png",
+      "source_class": "Not Fresh",
+      "true_canonical": "spoiled",
+      "max_abs_logit_diff": 4.291534423828125e-06,
+      "pytorch_index": 2,
+      "onnx_index": 2,
+      "pytorch_label": "spoiled",
+      "onnx_label": "spoiled",
+      "labels_agree": true
     },
     {
-      "relative_path": "Highly Fresh/564.png",
-      "max_abs_logit_diff": 7.62939453125e-06
+      "relative_path": "Not Fresh/57.png",
+      "source_class": "Not Fresh",
+      "true_canonical": "spoiled",
+      "max_abs_logit_diff": 3.2186508178710938e-06,
+      "pytorch_index": 2,
+      "onnx_index": 2,
+      "pytorch_label": "spoiled",
+      "onnx_label": "spoiled",
+      "labels_agree": true
     },
     {
-      "relative_path": "Highly Fresh/567.png",
-      "max_abs_logit_diff": 2.956390380859375e-05
+      "relative_path": "Not Fresh/572.png",
+      "source_class": "Not Fresh",
+      "true_canonical": "spoiled",
+      "max_abs_logit_diff": 6.67572021484375e-06,
+      "pytorch_index": 2,
+      "onnx_index": 2,
+      "pytorch_label": "spoiled",
+      "onnx_label": "spoiled",
+      "labels_agree": true
     },
     {
-      "relative_path": "Highly Fresh/57.png",
-      "max_abs_logit_diff": 1.7642974853515625e-05
-    },
-    {
-      "relative_path": "Highly Fresh/572.png",
-      "max_abs_logit_diff": 1.52587890625e-05
-    },
-    {
-      "relative_path": "Highly Fresh/575.png",
-      "max_abs_logit_diff": 1.4016404747962952e-05
-    },
-    {
-      "relative_path": "Highly Fresh/578.png",
-      "max_abs_logit_diff": 7.152557373046875e-06
-    },
-    {
-      "relative_path": "Highly Fresh/580.png",
-      "max_abs_logit_diff": 9.5367431640625e-06
+      "relative_path": "Not Fresh/575.png",
+      "source_class": "Not Fresh",
+      "true_canonical": "spoiled",
+      "max_abs_logit_diff": 5.245208740234375e-06,
+      "pytorch_index": 0,
+      "onnx_index": 0,
+      "pytorch_label": "medium_fresh",
+      "onnx_label": "medium_fresh",
+      "labels_agree": true
     }
   ],
-  "note": "Logit comparison on deterministic eval-transform test images."
+  "note": "Class-balanced logit and label comparison on deterministic eval-transform test images."
 }
