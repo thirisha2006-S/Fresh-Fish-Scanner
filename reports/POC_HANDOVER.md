@@ -8,8 +8,8 @@ This is a **visual indicator prototype only**. It does not detect bacteria, toxi
 ## 2. Repository and Git State
 - Validated baseline: `82bf5b4` ("Fix canonical class mapping and API sharpness threshold; add full test-set API evaluation"), pushed to `origin/main`; backend tests success #53263548748.
 - Refresh commit: `048d423` (handover + near-duplicate review); backend tests success #53265790037. Mobile checks not triggered (path-filtered).
-- Backend tests workflow: success on `82bf5b4` (run #53263548748); 14 tests pass locally.
-- Mobile frontend checks: success on the last mobile-touching commit `a02e115` (run #53258897220). That workflow is path-filtered to `mobile/**`, so it does not run on backend-only commits. The current GitHub token cannot modify workflow files, so on-demand dispatch was not added; mobile checks can be re-run by pushing a `mobile/**` change or by an admin with workflow scope.
+- Backend tests workflow: success on `82bf5b4` (run #53263548748); 16 tests pass locally (12 backend + 4 ml).
+- Mobile frontend checks: success on the last mobile-touching commit `a02e115` (run #53258897220). That workflow is path-filtered to `mobile/**`, so it does not run on backend-only commits. The current token lacks workflow scope, so on-demand dispatch was not added. The mobile tree is unchanged since `a02e115`, and the workflow checks were reproduced locally on `HEAD` (`reports/mobile_ci_local.md`): npm audit 0 vulnerabilities, Expo install check clean, Expo Doctor 20/20, TypeScript clean.
 - Backup branches preserved: `backup-main-before-integration`, `dataset-lfs`, `model-push`, `integrated`.
 - This document is refreshed with the near-duplicate review, residual leakage analysis, and current CI status. The model is an experimental visual estimate, not a food-safety test.
 
@@ -35,10 +35,23 @@ The validated POC API runs on port 8001. Port 8000 is not used.
 - 139 near-duplicate pairs at dHash distance <= 6. All 139 are within the same train/val/test split; 10 are cross-class and involve the 20 excluded mixed-class images (10 pairs x 2). The other 129 are same-class, same-split pairs that need human review to confirm distinct images/specimens.
 - 10 mixed-class near-duplicate clusters contained more than one class; those 20 images were excluded from train/val/test.
 - No true specimen IDs exist. Near-duplicate groups were used as the specimen proxy for split integrity.
-- Residual leakage risk: 361 cross-split pairs at dHash distance 7-10 (77 at 7-8, 284 at 9-10), including 109 cross-class pairs. The canonical split uses threshold 6 grouping, so these 7-10 pairs are not grouped. A threshold-10 split was rejected earlier because it would exclude 955 images. The 87.32% offline test accuracy may therefore be slightly optimistic for unseen specimens.
-- `reports/dataset/near_duplicate_review.json` contains the full 139-pair review list and the 361-pair cross-split 7-10 list. `ml/analyze_leakage.py` regenerates it.
-- Remote manifest comparison: null. `ml/export_release_manifest.py` requires upstream SHA-256 digests, which the GitHub release assets do not provide; it refuses to emit an incomplete manifest. The local 3.7 GB dataset was not re-downloaded solely to hash it. Remote identity confirmation remains open.
-- Dataset sign-off is NOT complete: the automated verifier keeps `passed: false` because the 139 pairs require human review. The split itself has zero cross-split pairs at <= 6; the open items are human review of the 139 pairs and remote identity confirmation.
+- Residual leakage risk: 361 cross-split pairs at dHash distance 7-10 (77 at 7-8, 284 at 9-10), including 109 cross-split cross-class pairs. The canonical split uses threshold 6 grouping, so these 7-10 pairs are not grouped. A threshold-10 split was rejected earlier because it would exclude 955 images. The 87.32% offline test accuracy may therefore be slightly optimistic for unseen specimens.
+
+### Cross-class count reconciliation
+
+Verified from `reports/dataset/near_duplicate_review_queue.csv`:
+
+| Queue scope | Pairs | Cross-class | Cross-split |
+|---|---:|---:|---:|
+| Review <=6 (same split) | 139 | 10 | 0 |
+| Residual 7-10 (cross-split) | 361 | 109 | 361 |
+| All queued | 500 | 119 | 361 |
+
+The earlier 109 figure was the cross-split cross-class subset only. The current 119 is all cross-class pairs in the queue: 10 review-distance/same-split pairs + 109 cross-split residual pairs. Use 119 total / 109 cross-split; the counting scope changed, not the underlying pair data.
+
+- `reports/dataset/near_duplicate_review.json` contains the full 139-pair review list and the 361-pair cross-split 7-10 list. `ml/analyze_leakage.py` regenerates it. `ml/build_review_queue.py` builds the CSV queue; `reports/dataset/REVIEW_PROTOCOL.md` defines the human review steps.
+- Remote manifest comparison: null. `ml/export_release_manifest.py` requires upstream SHA-256 digests, which the GitHub release assets do not provide; it refuses to emit an incomplete manifest. `reports/dataset/manifest.json` contains local SHA-256/dHash values for all 4,800 images, but this is local identity only. The local 3.7 GB dataset was not re-downloaded solely to hash it. Remote identity confirmation remains open.
+- Dataset identity is NOT VERIFIED. Dataset sign-off is NOT complete: the automated verifier keeps `passed: false` because the 139 pairs require human review. Human review status is 0/139; the queue and protocol are ready, but no pair has a human decision. The split itself has zero cross-split pairs at <= 6; the open items are human review of the 139 pairs and remote identity confirmation.
 
 Evidence: `reports/dataset/manifest.json`, `reports/dataset/verification.json`, `reports/dataset/near_duplicate_review.json`, `reports/dataset/split_manifest.csv`, `reports/dataset/split_summary.json`, `ml/analyze_leakage.py`, `reports/leakage_scan.py`.
 
@@ -95,10 +108,10 @@ Evidence: `reports/evaluation/metrics.json`, `reports/evaluation/test_prediction
 - The API smoke test verified that the QR code decodes to the batch token.
 
 ### APK Build Status: Blocked
-- Android Studio is not installed and `adb` is not available.
+- Android Studio/SDK, `adb`, `sdkmanager`, `avdmanager`, `apktool`, and `java` are not installed/available; `ANDROID_HOME` and `ANDROID_SDK_ROOT` are unset.
 - `npx expo run:android` cannot run without the Android SDK.
 - EAS device login was not approved, so a cloud build was not completed.
-- To complete the APK: install Android Studio/SDK or approve EAS device login, then run `npx expo run:android` or `eas build --platform android`.
+- To complete the APK: install Android Studio/Command-line Tools or approve EAS device login, then run `npx expo run:android` or `eas build --platform android`. A real-device test with `adb` is still required after the build.
 
 ## 10. Limitations
 - Visual indicator only; not a food-safety test.
@@ -108,16 +121,16 @@ Evidence: `reports/evaluation/metrics.json`, `reports/evaluation/test_prediction
 - The model is not calibrated and is specific to this dataset.
 - The API rejects images with Laplacian sharpness below 10 as `retake_recommended`; 43/473 clean test images fall in that range.
 - Domain shift (lighting, camera, fish species) is not validated.
-- Dataset sign-off is open: 139 near-duplicate pairs await human review and the remote SHA-256 manifest comparison is blocked by missing upstream digests.
+- Dataset sign-off is open: 139/139 near-duplicate pairs await human review (0 completed), and dataset identity is NOT VERIFIED. Local `reports/dataset/manifest.json` has SHA-256/dHash values for 4,800 images, but remote release assets lack upstream SHA-256 digests and no remote manifest exists; the export script refuses an incomplete manifest.
 - The validated API runs on port 8001; port 8000 is not used.
 
 ## 11. Validation Status (read before sharing)
 - Backend tests: green on `82bf5b4` (#53263548748), `048d423` (#53265790037), `abd684b` (#53274752934), and `aab90c3` (#53274767489); 16 tests pass locally (12 backend + 4 ml), covering model-configured/no-model paths, canonical mapping, and the confidence threshold.
-- Mobile frontend checks: green on `a02e115` (#53258897220); path-filtered to `mobile/**`, so it did not run on `82bf5b4`, the handover-only refresh commits, or the threshold/review-queue commits. On-demand dispatch was not added (the token lacks workflow scope), so no mobile run exists for the latest commit.
+- Mobile frontend checks: green on `a02e115` (#53258897220); the mobile tree is unchanged since then, and the workflow checks were reproduced locally on `HEAD` (`reports/mobile_ci_local.md`): npm audit 0 vulnerabilities, Expo install check clean, Expo Doctor 20/20, TypeScript clean. The workflow is path-filtered to `mobile/**` and the token lacks workflow scope, so full cross-project CI is not a single run on `HEAD`; that is a CI trigger limitation, not a mobile failure.
 - Threshold: `FISHFRESH_CONFIDENCE_THRESHOLD` (default `0.60`) now applies to both the torch and ONNX paths. Below the threshold the label is `uncertain` while `top_class` retains the highest-scoring class; the backend README is updated. The torch path previously returned argmax unconditionally.
 - Client demo: 8/8 checks against the updated API on port 8001; `fresh` 1.0000, `medium_fresh` 0.9975, `spoiled` 0.9999, the blurry sample returns `retake_recommended`, and batch create/lookup/QR decode succeeds. Pack: `reports/client_api_demo.py`, `reports/client_demo/` (README, feedback sheet, samples, results).
-- Dataset: verification remains `passed: false` (human-review gate). 0 cross-split pairs at <= 6; 139 same-split review pairs (10 cross-class, all excluded images); 361 residual cross-split pairs at 7-10; 119 cross-class pairs total. `reports/dataset/near_duplicate_review_queue.csv` contains 139 pending review rows and 361 documented residual rows. Remote SHA-256 manifest comparison is blocked: release assets lack upstream digests and the export script refuses an incomplete manifest; no remote manifest exists.
-- API: 11/11 smoke checks; full test-set 430 usable, 376 correct, 87.44% on usable images, 79.49% across all 473. Client demo 8/8 against the updated API.
+- Dataset: verification remains `passed: false` (human-review gate). 0 cross-split pairs at <= 6; 139/139 review pairs pending human review (0 completed); 361 residual cross-split pairs at 7-10. Cross-class count: 119 total = 10 review-distance/same-split + 109 cross-split residual (see the reconciliation table in section 4). `reports/dataset/near_duplicate_review_queue.csv` has 139 pending and 361 documented residual rows; `reports/dataset/REVIEW_PROTOCOL.md` defines review steps. Dataset identity is NOT VERIFIED: `reports/dataset/manifest.json` has local SHA-256/dHash values for 4,800 images, but remote release assets lack upstream digests, the export script refuses an incomplete manifest, and no remote manifest exists.
+- API: 11/11 smoke checks; full test-set 430 usable, 376 correct, 87.44% on usable images, 79.49% across all 473. Client demo 8/8 on port 8001 with refreshed results; tester feedback has not been collected yet (the feedback sheet is ready). The demo is workflow evidence, not user validation.
 - ONNX: 12/12 label agreements, max logit diff 1.56e-5, class-balanced 4 per class with canonical labels.
 - No production-readiness claim. This is an experimental visual estimate, not a food-safety test. The client demo pack is evidence for review, not a production launch.
 
@@ -131,8 +144,10 @@ Evidence: `reports/evaluation/metrics.json`, `reports/evaluation/test_prediction
 
 ## 13. Evidence Files
 - `reports/dataset/verification.json`
+- `reports/dataset/manifest.json`
 - `reports/dataset/near_duplicate_review.json`
 - `reports/dataset/near_duplicate_review_queue.csv`
+- `reports/dataset/REVIEW_PROTOCOL.md`
 - `ml/build_review_queue.py`
 - `reports/dataset/split_manifest.csv`
 - `reports/dataset/split_summary.json`
@@ -147,5 +162,6 @@ Evidence: `reports/evaluation/metrics.json`, `reports/evaluation/test_prediction
 - `reports/client_demo/feedback_sheet.md`
 - `reports/client_demo/feedback_sheet.csv`
 - `reports/client_demo/samples/`
+- `reports/mobile_ci_local.md`
 - `ml/analyze_leakage.py`
 - `reports/leakage_scan.py`

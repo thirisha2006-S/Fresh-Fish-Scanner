@@ -30,7 +30,7 @@ This pack demonstrates the FishFresh API with three canonical classes, a blurry 
 - 4,800 images, 1,600/class; threshold-6 grouped split: 3,834 train / 473 val / 473 test (20 mixed-class excluded).
 - Final 4-epoch run: val accuracy 86.26%, test accuracy 87.32%, mean confidence 87.81%.
 - API eval: 430 usable / 376 correct = 87.44% on usable; across all 473, 79.49% correct; 43 rejected `retake_recommended` (not proof humans found them unclear).
-- Dataset sign-off is open: verification passed 4,800/4,800 usable, 0 corrupt, no exact duplicate groups, but 139 near-duplicate pairs at dHash `<=6` await human review; 361 residual cross-split pairs at 7-10 remain; remote SHA-256 identity is unverified.
+- Dataset sign-off is open: verification passed 4,800/4,800 usable, 0 corrupt, no exact duplicate groups, but 139/139 near-duplicate pairs at dHash `<=6` await human review (0 completed); 361 residual cross-split pairs at 7-10 remain. `reports/dataset/manifest.json` has local SHA-256/dHash values for 4,800 images; remote SHA-256 identity is NOT VERIFIED because release assets lack digests and no remote manifest exists.
 - The model is not calibrated and is specific to this dataset. The sharpness rule rejects 43/473 clean test images; these are API rejections, not proof that humans found those images unclear.
 
 ## Limitations
@@ -39,8 +39,8 @@ This pack demonstrates the FishFresh API with three canonical classes, a blurry 
 - No true specimen IDs; near-duplicate grouping is an exploratory proxy.
 - No retraining, no new mobile features, no production-readiness claim.
 - Android APK delivery blocked (SDK/Studio and `adb` unavailable; EAS device login not approved).
-- Full cross-project CI not verified on the final commit; the mobile workflow is path-filtered.
+- Mobile checks pass locally on `HEAD` and the mobile tree is unchanged since the green `a02e115` run (`reports/mobile_ci_local.md`); full cross-project CI is still not a single run on `HEAD` because the mobile workflow is path-filtered and dispatch scope is unavailable.
 
 ## Feedback
 
-Use `feedback_sheet.md` / `feedback_sheet.csv` for hands-on tests: device/camera, lighting, expected condition, prediction/confidence, correct?, quality/retake, batch/QR, comments, would-use. Review pairs and residual leakage before any client-facing launch.
+Use `feedback_sheet.md` / `feedback_sheet.csv` for hands-on tests: device/camera, lighting, expected condition, prediction/confidence, correct?, quality/retake, batch/QR, comments, would-use. The demo was run 8/8 on 2027-01-02 against port 8001 (see `api_demo_results.json`); no tester feedback has been received yet. Review pairs and residual leakage before any client-facing launch.
