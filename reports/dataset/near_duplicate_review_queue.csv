@@ -1,0 +1,501 @@
+tier,left,right,distance,split_left,split_right,class_left,class_right,review_status,reviewer,notes
+review_required,Highly Fresh/1388.png,Highly Fresh/1390.png,1,train,train,fresh,fresh,pending,,
+review_required,Not Fresh/852.png,Not Fresh/855.png,1,train,train,spoiled,spoiled,pending,,
+review_required,Fresh/1119.png,Fresh/1120.png,2,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/123.png,Fresh/125.png,2,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/719.png,Fresh/720.png,2,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/846.png,Fresh/850.png,2,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Highly Fresh/403.png,Highly Fresh/409.png,2,train,train,fresh,fresh,pending,,
+review_required,Fresh/1116.png,Fresh/1117.png,3,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Highly Fresh/1313.png,Highly Fresh/1314.png,3,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/862.png,Highly Fresh/876.png,3,train,train,fresh,fresh,pending,,
+review_required,Not Fresh/1022.png,Not Fresh/1024.png,3,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1036.png,Not Fresh/1038.png,3,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1116.png,Not Fresh/1120.png,3,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1209.png,Not Fresh/1210.png,3,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1391.png,Not Fresh/1392.png,3,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1441.png,Not Fresh/1445.png,3,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/394.png,Not Fresh/395.png,3,train,train,spoiled,spoiled,pending,,
+review_required,Fresh/1033.png,Fresh/1034.png,4,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1121.png,Fresh/1124.png,4,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1486.png,Not Fresh/1045.png,4,excluded,excluded,medium_fresh,spoiled,pending,,
+review_required,Fresh/215.png,Fresh/216.png,4,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/363.png,Fresh/364.png,4,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/373.png,Fresh/375.png,4,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/722.png,Fresh/723.png,4,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/846.png,Fresh/847.png,4,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Highly Fresh/1083.png,Highly Fresh/1187.png,4,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1166.png,Highly Fresh/1167.png,4,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1314.png,Highly Fresh/1316.png,4,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1526.png,Not Fresh/1153.png,4,excluded,excluded,fresh,spoiled,pending,,
+review_required,Highly Fresh/538.png,Fresh/69.png,4,excluded,excluded,fresh,medium_fresh,pending,,
+review_required,Highly Fresh/556.png,Highly Fresh/557.png,4,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/801.png,Highly Fresh/810.png,4,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/815.png,Highly Fresh/820.png,4,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/862.png,Highly Fresh/884.png,4,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/891.png,Highly Fresh/896.png,4,train,train,fresh,fresh,pending,,
+review_required,Not Fresh/1122.png,Not Fresh/1123.png,4,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1134.png,Not Fresh/1135.png,4,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1461.png,Not Fresh/1463.png,4,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1507.png,Not Fresh/1508.png,4,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/304.png,Not Fresh/308.png,4,train,train,spoiled,spoiled,pending,,
+review_required,Fresh/1016.png,Fresh/1018.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1097.png,Fresh/1098.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1111.png,Fresh/1114.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1113.png,Fresh/1115.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1126.png,Fresh/1131.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1194.png,Fresh/1195.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1474.png,Fresh/1475.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/257.png,Fresh/258.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/40.png,Not Fresh/565.png,5,excluded,excluded,medium_fresh,spoiled,pending,,
+review_required,Fresh/50.png,Fresh/51.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/743.png,Fresh/744.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/847.png,Fresh/848.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/849.png,Fresh/850.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/857.png,Fresh/858.png,5,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Highly Fresh/1131.png,Not Fresh/878.png,5,excluded,excluded,fresh,spoiled,pending,,
+review_required,Highly Fresh/1291.png,Highly Fresh/1294.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1291.png,Highly Fresh/1296.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1313.png,Highly Fresh/1316.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1317.png,Highly Fresh/928.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1328.png,Highly Fresh/1330.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1356.png,Highly Fresh/1360.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1371.png,Highly Fresh/1379.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1406.png,Highly Fresh/1407.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1458.png,Highly Fresh/1468.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/218.png,Highly Fresh/679.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/536.png,Highly Fresh/537.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/554.png,Highly Fresh/555.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/731.png,Highly Fresh/732.png,5,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/811.png,Highly Fresh/816.png,5,train,train,fresh,fresh,pending,,
+review_required,Not Fresh/1023.png,Not Fresh/1024.png,5,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1036.png,Not Fresh/1037.png,5,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/107.png,Not Fresh/169.png,5,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1181.png,Not Fresh/1184.png,5,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1446.png,Not Fresh/1449.png,5,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1491.png,Not Fresh/1492.png,5,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1509.png,Not Fresh/1563.png,5,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1529.png,Not Fresh/1530.png,5,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1584.png,Not Fresh/1585.png,5,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/903.png,Not Fresh/916.png,5,train,train,spoiled,spoiled,pending,,
+review_required,Fresh/1023.png,Fresh/1024.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1110.png,Fresh/1115.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1116.png,Fresh/1118.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1127.png,Fresh/1131.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1318.png,Fresh/1320.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1368.png,Fresh/1370.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1388.png,Fresh/1390.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1410.png,Fresh/1428.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1428.png,Fresh/1429.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1469.png,Fresh/1470.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1516.png,Fresh/1519.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1530.png,Not Fresh/1129.png,6,excluded,excluded,medium_fresh,spoiled,pending,,
+review_required,Fresh/1583.png,Fresh/1584.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/1596.png,Fresh/1598.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/238.png,Not Fresh/93.png,6,excluded,excluded,medium_fresh,spoiled,pending,,
+review_required,Fresh/364.png,Fresh/365.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/519.png,Fresh/520.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/607.png,Fresh/610.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/65.png,Fresh/66.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/697.png,Fresh/699.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/738.png,Fresh/739.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/741.png,Fresh/742.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/744.png,Fresh/745.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/821.png,Fresh/824.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/847.png,Fresh/850.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Fresh/939.png,Fresh/940.png,6,train,train,medium_fresh,medium_fresh,pending,,
+review_required,Highly Fresh/119.png,Highly Fresh/120.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1272.png,Highly Fresh/1274.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1272.png,Highly Fresh/1277.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1273.png,Highly Fresh/1278.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1274.png,Highly Fresh/1277.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1313.png,Highly Fresh/1315.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1393.png,Highly Fresh/1399.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1457.png,Highly Fresh/1466.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/1583.png,Highly Fresh/1584.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/171.png,Highly Fresh/268.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/256.png,Highly Fresh/257.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/411.png,Highly Fresh/415.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/432.png,Highly Fresh/433.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/433.png,Highly Fresh/434.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/498.png,Not Fresh/144.png,6,excluded,excluded,fresh,spoiled,pending,,
+review_required,Highly Fresh/55.png,Highly Fresh/60.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/690.png,Not Fresh/167.png,6,excluded,excluded,fresh,spoiled,pending,,
+review_required,Highly Fresh/789.png,Fresh/565.png,6,excluded,excluded,fresh,medium_fresh,pending,,
+review_required,Highly Fresh/803.png,Highly Fresh/807.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/806.png,Highly Fresh/816.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/814.png,Highly Fresh/819.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/896.png,Highly Fresh/900.png,6,train,train,fresh,fresh,pending,,
+review_required,Highly Fresh/921.png,Highly Fresh/924.png,6,train,train,fresh,fresh,pending,,
+review_required,Not Fresh/102.png,Not Fresh/82.png,6,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1022.png,Not Fresh/1023.png,6,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1037.png,Not Fresh/1038.png,6,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1372.png,Not Fresh/851.png,6,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1404.png,Not Fresh/1449.png,6,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/1446.png,Not Fresh/1447.png,6,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/169.png,Not Fresh/172.png,6,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/176.png,Not Fresh/180.png,6,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/205.png,Not Fresh/376.png,6,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/264.png,Not Fresh/333.png,6,train,train,spoiled,spoiled,pending,,
+review_required,Not Fresh/796.png,Not Fresh/800.png,6,train,train,spoiled,spoiled,pending,,
+residual_risk,Fresh/265.png,Fresh/596.png,7,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/556.png,Highly Fresh/788.png,7,train,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/711.png,Fresh/715.png,7,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/745.png,Fresh/557.png,7,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/754.png,Fresh/755.png,7,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/837.png,Fresh/836.png,7,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/884.png,Fresh/883.png,7,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/884.png,Fresh/890.png,7,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/145.png,Fresh/786.png,7,train,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1596.png,Fresh/1530.png,7,train,excluded,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/344.png,Fresh/796.png,7,train,val,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/541.png,Highly Fresh/566.png,7,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/547.png,Highly Fresh/546.png,7,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/584.png,Highly Fresh/585.png,7,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/684.png,Highly Fresh/685.png,7,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/753.png,Highly Fresh/751.png,7,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/787.png,Highly Fresh/774.png,7,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/891.png,Highly Fresh/996.png,7,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/900.png,Highly Fresh/930.png,7,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1257.png,Not Fresh/976.png,7,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1347.png,Not Fresh/980.png,7,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/150.png,Highly Fresh/688.png,7,train,test,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1506.png,Fresh/1530.png,7,train,excluded,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1506.png,Not Fresh/1129.png,7,train,excluded,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/272.png,Fresh/547.png,7,train,test,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/635.png,Not Fresh/634.png,7,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/947.png,Not Fresh/892.png,7,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/947.png,Not Fresh/946.png,7,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/111.png,Not Fresh/96.png,8,train,test,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1328.png,Highly Fresh/960.png,8,train,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1487.png,Fresh/1486.png,8,train,excluded,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1526.png,Fresh/1530.png,8,train,excluded,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/225.png,Fresh/786.png,8,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/226.png,Fresh/786.png,8,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/342.png,Not Fresh/585.png,8,train,val,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/709.png,Fresh/708.png,8,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/751.png,Highly Fresh/594.png,8,train,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/787.png,Fresh/73.png,8,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/79.png,Fresh/78.png,8,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/845.png,Fresh/844.png,8,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/849.png,Fresh/836.png,8,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/852.png,Fresh/1486.png,8,train,excluded,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/852.png,Fresh/854.png,8,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/89.png,Fresh/88.png,8,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/950.png,Fresh/949.png,8,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1002.png,Fresh/836.png,8,train,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1232.png,Highly Fresh/897.png,8,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1236.png,Fresh/982.png,8,train,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1271.png,Highly Fresh/927.png,8,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1551.png,Highly Fresh/749.png,8,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/435.png,Highly Fresh/76.png,8,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/499.png,Highly Fresh/498.png,8,train,excluded,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/510.png,Fresh/85.png,8,train,val,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/721.png,Highly Fresh/722.png,8,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/722.png,Highly Fresh/769.png,8,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/724.png,Highly Fresh/725.png,8,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/746.png,Highly Fresh/712.png,8,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/751.png,Highly Fresh/741.png,8,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/786.png,Highly Fresh/701.png,8,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/815.png,Highly Fresh/808.png,8,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/868.png,Highly Fresh/867.png,8,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/891.png,Highly Fresh/898.png,8,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/891.png,Highly Fresh/927.png,8,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/899.png,Highly Fresh/963.png,8,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/945.png,Highly Fresh/941.png,8,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/948.png,Highly Fresh/947.png,8,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/956.png,Fresh/941.png,8,train,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/992.png,Highly Fresh/927.png,8,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/992.png,Highly Fresh/993.png,8,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/114.png,Not Fresh/775.png,8,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/386.png,Not Fresh/783.png,8,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/644.png,Not Fresh/642.png,8,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/851.png,Not Fresh/850.png,8,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/901.png,Not Fresh/902.png,8,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/916.png,Not Fresh/905.png,8,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/934.png,Not Fresh/935.png,8,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/980.png,Not Fresh/965.png,8,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1069.png,Not Fresh/901.png,9,train,val,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1328.png,Highly Fresh/747.png,9,train,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1335.png,Highly Fresh/763.png,9,train,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1509.png,Fresh/882.png,9,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1578.png,Not Fresh/1045.png,9,train,excluded,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1589.png,Not Fresh/989.png,9,train,val,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/159.png,Fresh/599.png,9,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/204.png,Not Fresh/586.png,9,train,test,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/24.png,Highly Fresh/751.png,9,train,val,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/28.png,Fresh/600.png,9,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/49.png,Fresh/73.png,9,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/629.png,Fresh/628.png,9,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/637.png,Fresh/619.png,9,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/657.png,Fresh/9.png,9,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/661.png,Not Fresh/780.png,9,val,test,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/741.png,Highly Fresh/701.png,9,train,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/746.png,Fresh/566.png,9,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/787.png,Not Fresh/789.png,9,train,test,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/793.png,Fresh/794.png,9,val,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/826.png,Fresh/830.png,9,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/843.png,Fresh/841.png,9,val,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/845.png,Fresh/841.png,9,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/849.png,Fresh/844.png,9,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/898.png,Fresh/897.png,9,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/927.png,Fresh/955.png,9,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/928.png,Fresh/926.png,9,val,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/978.png,Fresh/982.png,9,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/981.png,Fresh/982.png,9,val,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1181.png,Not Fresh/951.png,9,train,test,fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1212.png,Highly Fresh/879.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1236.png,Fresh/981.png,9,train,val,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1240.png,Fresh/971.png,9,train,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1271.png,Highly Fresh/996.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1272.png,Highly Fresh/926.png,9,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/131.png,Fresh/71.png,9,train,val,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1311.png,Highly Fresh/894.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1314.png,Highly Fresh/923.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/264.png,Fresh/69.png,9,train,excluded,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/264.png,Highly Fresh/538.png,9,train,excluded,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/270.png,Fresh/786.png,9,train,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/502.png,Not Fresh/586.png,9,train,test,fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/509.png,Not Fresh/84.png,9,train,test,fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/544.png,Highly Fresh/545.png,9,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/563.png,Fresh/628.png,9,val,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/563.png,Highly Fresh/564.png,9,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/582.png,Highly Fresh/723.png,9,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/585.png,Fresh/653.png,9,val,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/655.png,Highly Fresh/654.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/689.png,Fresh/782.png,9,train,val,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/724.png,Highly Fresh/789.png,9,train,excluded,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/727.png,Highly Fresh/736.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/732.png,Highly Fresh/722.png,9,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/737.png,Highly Fresh/736.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/745.png,Highly Fresh/583.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/746.png,Highly Fresh/791.png,9,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/770.png,Highly Fresh/723.png,9,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/772.png,Highly Fresh/796.png,9,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/79.png,Highly Fresh/68.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/799.png,Highly Fresh/583.png,9,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/800.png,Not Fresh/661.png,9,val,test,fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/806.png,Highly Fresh/802.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/876.png,Highly Fresh/878.png,9,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/876.png,Highly Fresh/879.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/884.png,Highly Fresh/881.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/896.png,Highly Fresh/996.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/924.png,Fresh/896.png,9,train,val,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/959.png,Highly Fresh/958.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/962.png,Highly Fresh/894.png,9,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/964.png,Highly Fresh/898.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/97.png,Highly Fresh/98.png,9,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/998.png,Highly Fresh/923.png,9,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/114.png,Fresh/87.png,9,train,test,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/119.png,Highly Fresh/498.png,9,train,excluded,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1264.png,Not Fresh/892.png,9,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1354.png,Not Fresh/978.png,9,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/145.png,Fresh/70.png,9,train,test,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1530.png,Fresh/820.png,9,train,test,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1530.png,Highly Fresh/960.png,9,train,test,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/19.png,Not Fresh/935.png,9,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/190.png,Fresh/777.png,9,train,val,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/276.png,Fresh/558.png,9,train,test,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/279.png,Highly Fresh/747.png,9,train,test,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/283.png,Highly Fresh/746.png,9,train,val,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/307.png,Highly Fresh/927.png,9,train,test,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/357.png,Not Fresh/647.png,9,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/559.png,Not Fresh/788.png,9,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/643.png,Not Fresh/642.png,9,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/654.png,Not Fresh/655.png,9,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/662.png,Not Fresh/664.png,9,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/663.png,Fresh/897.png,9,val,test,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/674.png,Not Fresh/675.png,9,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/801.png,Fresh/851.png,9,train,test,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/825.png,Not Fresh/823.png,9,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/830.png,Not Fresh/829.png,9,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/844.png,Not Fresh/984.png,9,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/852.png,Not Fresh/867.png,9,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/880.png,Not Fresh/878.png,9,val,excluded,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/880.png,Not Fresh/879.png,9,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/893.png,Not Fresh/950.png,9,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/904.png,Not Fresh/964.png,9,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/94.png,Fresh/633.png,9,val,test,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/947.png,Not Fresh/995.png,9,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/978.png,Not Fresh/951.png,9,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/990.png,Not Fresh/989.png,9,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/993.png,Not Fresh/935.png,9,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/994.png,Not Fresh/935.png,9,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/102.png,Not Fresh/99.png,10,train,test,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1066.png,Highly Fresh/857.png,10,train,val,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1134.png,Highly Fresh/808.png,10,train,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/120.png,Highly Fresh/800.png,10,train,val,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1347.png,Not Fresh/910.png,10,train,val,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1473.png,Highly Fresh/89.png,10,train,val,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/149.png,Highly Fresh/651.png,10,train,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1509.png,Fresh/987.png,10,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1510.png,Fresh/987.png,10,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1516.png,Highly Fresh/747.png,10,train,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/1553.png,Fresh/957.png,10,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/21.png,Highly Fresh/771.png,10,train,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/218.png,Not Fresh/97.png,10,train,val,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/233.png,Not Fresh/94.png,10,train,val,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/234.png,Fresh/55.png,10,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/249.png,Highly Fresh/538.png,10,train,excluded,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/28.png,Not Fresh/77.png,10,train,test,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/342.png,Not Fresh/951.png,10,train,test,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/372.png,Not Fresh/854.png,10,train,val,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/39.png,Not Fresh/622.png,10,train,val,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/44.png,Fresh/641.png,10,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/49.png,Not Fresh/789.png,10,train,test,medium_fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/53.png,Fresh/778.png,10,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/551.png,Highly Fresh/752.png,10,val,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/553.png,Highly Fresh/800.png,10,train,val,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/570.png,Highly Fresh/784.png,10,train,val,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/629.png,Highly Fresh/563.png,10,train,val,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/68.png,Fresh/238.png,10,train,excluded,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/697.png,Fresh/696.png,10,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/712.png,Fresh/713.png,10,val,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/734.png,Fresh/733.png,10,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/746.png,Highly Fresh/768.png,10,train,val,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/755.png,Fresh/547.png,10,val,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/779.png,Highly Fresh/659.png,10,train,val,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/79.png,Fresh/77.png,10,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/808.png,Fresh/806.png,10,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/816.png,Highly Fresh/960.png,10,train,test,medium_fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/817.png,Fresh/818.png,10,val,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/819.png,Fresh/818.png,10,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/831.png,Fresh/832.png,10,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/837.png,Fresh/840.png,10,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/843.png,Fresh/844.png,10,val,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/845.png,Fresh/843.png,10,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/857.png,Fresh/860.png,10,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/86.png,Fresh/85.png,10,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/887.png,Fresh/885.png,10,train,val,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/890.png,Fresh/883.png,10,val,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/983.png,Fresh/985.png,10,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/991.png,Fresh/673.png,10,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Fresh/991.png,Fresh/839.png,10,train,test,medium_fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/100.png,Highly Fresh/99.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1112.png,Not Fresh/961.png,10,train,val,fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1181.png,Not Fresh/964.png,10,train,val,fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1183.png,Highly Fresh/962.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1211.png,Highly Fresh/864.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1272.png,Highly Fresh/923.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1274.png,Highly Fresh/894.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1274.png,Highly Fresh/923.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1277.png,Highly Fresh/923.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1279.png,Highly Fresh/999.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1312.png,Highly Fresh/926.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1312.png,Highly Fresh/993.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1313.png,Highly Fresh/923.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1314.png,Highly Fresh/998.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/150.png,Highly Fresh/690.png,10,train,excluded,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/150.png,Not Fresh/167.png,10,train,excluded,fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1533.png,Highly Fresh/993.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/1534.png,Highly Fresh/993.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/161.png,Highly Fresh/566.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/172.png,Fresh/75.png,10,train,val,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/211.png,Fresh/75.png,10,train,val,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/22.png,Highly Fresh/808.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/236.png,Highly Fresh/582.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/274.png,Fresh/73.png,10,train,val,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/333.png,Not Fresh/96.png,10,train,test,fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/346.png,Fresh/854.png,10,train,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/390.png,Fresh/780.png,10,train,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/399.png,Fresh/782.png,10,train,val,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/493.png,Fresh/591.png,10,train,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/493.png,Fresh/70.png,10,train,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/499.png,Not Fresh/144.png,10,train,excluded,fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/535.png,Fresh/73.png,10,train,val,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/565.png,Highly Fresh/564.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/585.png,Fresh/565.png,10,val,excluded,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/606.png,Highly Fresh/607.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/612.png,Highly Fresh/613.png,10,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/655.png,Highly Fresh/673.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/699.png,Fresh/761.png,10,val,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/702.png,Highly Fresh/621.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/719.png,Highly Fresh/704.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/721.png,Highly Fresh/769.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/727.png,Highly Fresh/726.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/761.png,Highly Fresh/762.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/770.png,Fresh/565.png,10,val,excluded,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/793.png,Highly Fresh/782.png,10,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/795.png,Not Fresh/661.png,10,train,test,fresh,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/798.png,Highly Fresh/800.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/820.png,Highly Fresh/808.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/859.png,Highly Fresh/802.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/861.png,Highly Fresh/866.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/862.png,Highly Fresh/878.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/882.png,Highly Fresh/822.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/884.png,Highly Fresh/864.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/886.png,Highly Fresh/890.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/891.png,Highly Fresh/926.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/891.png,Highly Fresh/992.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/896.png,Highly Fresh/926.png,10,train,val,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/896.png,Highly Fresh/927.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/897.png,Highly Fresh/894.png,10,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/897.png,Highly Fresh/95.png,10,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/924.png,Fresh/818.png,10,train,test,fresh,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/926.png,Highly Fresh/927.png,10,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/928.png,Highly Fresh/894.png,10,train,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/946.png,Highly Fresh/944.png,10,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Highly Fresh/992.png,Highly Fresh/898.png,10,val,test,fresh,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/100.png,Not Fresh/96.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1044.png,Fresh/1486.png,10,train,excluded,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1044.png,Not Fresh/1045.png,10,train,excluded,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1074.png,Not Fresh/961.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1151.png,Not Fresh/1153.png,10,train,excluded,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1151.png,Not Fresh/874.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1187.png,Fresh/1530.png,10,train,excluded,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1262.png,Not Fresh/979.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1312.png,Not Fresh/975.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1346.png,Not Fresh/980.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1348.png,Not Fresh/978.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1353.png,Not Fresh/994.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1369.png,Not Fresh/850.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1372.png,Not Fresh/850.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1378.png,Not Fresh/975.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1379.png,Not Fresh/975.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/146.png,Highly Fresh/688.png,10,train,test,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1471.png,Fresh/1530.png,10,train,excluded,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1529.png,Highly Fresh/960.png,10,train,test,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/153.png,Not Fresh/775.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1566.png,Fresh/896.png,10,train,val,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/1569.png,Highly Fresh/963.png,10,train,test,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/189.png,Not Fresh/84.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/189.png,Not Fresh/87.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/196.png,Not Fresh/94.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/203.png,Not Fresh/93.png,10,train,excluded,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/210.png,Fresh/782.png,10,train,val,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/259.png,Highly Fresh/651.png,10,train,test,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/277.png,Highly Fresh/744.png,10,train,test,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/283.png,Highly Fresh/791.png,10,train,test,spoiled,fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/304.png,Not Fresh/767.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/356.png,Not Fresh/647.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/383.png,Not Fresh/590.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/386.png,Fresh/701.png,10,train,val,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/504.png,Not Fresh/609.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/516.png,Not Fresh/664.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/528.png,Not Fresh/717.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/531.png,Fresh/589.png,10,train,test,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/558.png,Not Fresh/788.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/581.png,Not Fresh/782.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/649.png,Not Fresh/648.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/668.png,Not Fresh/717.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/692.png,Not Fresh/691.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/716.png,Not Fresh/736.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/730.png,Not Fresh/726.png,10,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/76.png,Fresh/600.png,10,train,val,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/768.png,Not Fresh/771.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/781.png,Fresh/782.png,10,train,val,spoiled,medium_fresh,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/79.png,Not Fresh/934.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/82.png,Not Fresh/87.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/841.png,Not Fresh/861.png,10,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/855.png,Not Fresh/867.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/869.png,Not Fresh/872.png,10,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/869.png,Not Fresh/875.png,10,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/903.png,Not Fresh/918.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/916.png,Not Fresh/946.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/916.png,Not Fresh/964.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/924.png,Not Fresh/864.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/947.png,Not Fresh/80.png,10,train,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/952.png,Not Fresh/986.png,10,train,val,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/964.png,Not Fresh/892.png,10,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/964.png,Not Fresh/946.png,10,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
+residual_risk,Not Fresh/991.png,Not Fresh/979.png,10,val,test,spoiled,spoiled,documented_residual,,Above the review distance; documented leakage risk.
