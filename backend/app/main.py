@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import logging
 import os
 import secrets
 import sqlite3
@@ -111,12 +112,18 @@ class FreshnessPredictor:
 
 freshness_predictor: FreshnessPredictor | None = None
 
+logger = logging.getLogger(__name__)
+
 
 @app.on_event("startup")
 def startup() -> None:
     global freshness_predictor
     init_db()
-    freshness_predictor = FreshnessPredictor(MODEL_PATH)
+    try:
+        freshness_predictor = FreshnessPredictor(MODEL_PATH)
+    except FileNotFoundError:
+        logger.warning("Freshness model not found at %s; running without model predictions.", MODEL_PATH)
+        freshness_predictor = None
 
 
 class BatchCreate(BaseModel):

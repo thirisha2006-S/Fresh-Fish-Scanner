@@ -13,12 +13,33 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app import main
+from app import freshness, main
+
+
+REAL_MODEL_PATH = BACKEND_DIR / "models" / "fish_freshness_mobilenet_v3.pt"
+
+
+def _usable_image() -> np.ndarray:
+    image = np.zeros((300, 300, 3), dtype=np.uint8)
+    cv2.circle(image, (150, 150), 120, (200, 200, 200), -1)
+    cv2.putText(image, "FISH", (30, 180), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 3)
+    return image
 
 
 @pytest.fixture()
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(main, "DB_PATH", tmp_path / "test.db")
+    monkeypatch.setattr(main, "MODEL_PATH", REAL_MODEL_PATH)
+    with TestClient(main.app) as test_client:
+        yield test_client
+
+
+@pytest.fixture()
+def client_no_model(tmp_path, monkeypatch):
+    monkeypatch.setattr(main, "DB_PATH", tmp_path / "test.db")
+    monkeypatch.setattr(main, "MODEL_PATH", tmp_path / "missing_model.pt")
+    monkeypatch.setattr(freshness, "MODEL_PATH", tmp_path / "missing_model.onnx")
+    monkeypatch.setattr(freshness, "_session", None)
     with TestClient(main.app) as test_client:
         yield test_client
 
@@ -65,10 +86,25 @@ def test_rejects_unsupported_image_type(client):
     assert response.status_code == 415
 
 
-def test_image_quality_endpoint_returns_no_freshness_prediction(client):
-    image = np.zeros((300, 300, 3), dtype=np.uint8)
-    cv2.line(image, (0, 0), (299, 299), (255, 255, 255), 5)
-    ok, encoded = cv2.imencode(".jpg", image)
+def test_scan_image_without_model_returns_no_freshness_prediction(client_no_model):
+    ok, encoded = cv2.imencode(".jpg", _usable_image())
+    assert ok
+
+    response = client_no_model.post(
+        "/api/scan/image",
+        files={"image": ("fish.jpg", io.BytesIO(encoded.tobytes()), "image/jpeg")},
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["model_status"] == "not_configured"
+    assert payload["freshness_prediction"] is None
+    assert payload["visual_assessment"] is None
+    assert "No visual model estimate" in payload["message"]
+    assert "food-safety" in payload["disclaimer"]
+
+
+def test_scan_image_with_configured_model_returns_prediction(client):
+    ok, encoded = cv2.imencode(".jpg", _usable_image())
     assert ok
 
     response = client.post(
@@ -77,9 +113,19 @@ def test_image_quality_endpoint_returns_no_freshness_prediction(client):
     )
     assert response.status_code == 200
     payload = response.json()
-    assert payload["model_status"] == "not_configured"
-    assert payload["visual_assessment"] is None
-    assert "food-safety" in payload["disclaimer"]
+    assert payload["model_status"] == "configured"
+    assert payload["image_quality"] == "usable"
+
+    prediction = payload["freshness_prediction"]
+    assert prediction is not None
+    assert prediction["label"] in {"Fresh", "Highly Fresh", "Not Fresh"}
+    assert 0 < prediction["confidence"] <= 1
+    assert set(prediction["probabilities"]) == {"Fresh", "Highly Fresh", "Not Fresh"}
+    assert sum(prediction["probabilities"].values()) == pytest.approx(1.0, abs=0.01)
+
+    assessment = payload["visual_assessment"]
+    assert assessment["label"] == prediction["label"]
+    assert assessment["confidence"] == prediction["confidence"]
 
 
 def test_rejects_invalid_landing_date(client):
