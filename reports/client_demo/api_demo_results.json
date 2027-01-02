@@ -1,6 +1,6 @@
 {
-  "base_url": "http://127.0.0.1:8002",
-  "generated_at": "2027-01-02T08:50:33.874513+00:00",
+  "base_url": "http://127.0.0.1:8001",
+  "generated_at": "2027-01-02T08:54:59.733623+00:00",
   "samples": [
     {
       "file": "fresh.png",
@@ -146,10 +146,10 @@
       "notes": "Client API demonstration"
     },
     "create_status": 201,
-    "token": "RHtIxIj464k7MoqhVljB1TD_w55NVkBy",
+    "token": "Le6_49YOpmAYqKSkcU1PYaPHgS84Veya",
     "lookup_status": 200,
     "qr_status": 200,
-    "qr_decoded": "RHtIxIj464k7MoqhVljB1TD_w55NVkBy",
+    "qr_decoded": "Le6_49YOpmAYqKSkcU1PYaPHgS84Veya",
     "passed": true
   },
   "checks": [
