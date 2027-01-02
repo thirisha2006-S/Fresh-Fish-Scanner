@@ -1,0 +1,63 @@
+{
+  "checkpoint": "backend\\models\\fish_freshness_mobilenet_v3.pt",
+  "onnx": "backend\\models\\fishfresh.onnx",
+  "opset": 17,
+  "input_name": "image",
+  "dynamic_batch": true,
+  "sample_count": 12,
+  "max_abs_logit_diff": 2.956390380859375e-05,
+  "mean_abs_logit_diff": 1.0883590827385584e-05,
+  "agreement_tolerance": 0.0001,
+  "pytorch_onnx_agree": true,
+  "comparisons": [
+    {
+      "relative_path": "Highly Fresh/546.png",
+      "max_abs_logit_diff": 5.125999450683594e-06
+    },
+    {
+      "relative_path": "Highly Fresh/549.png",
+      "max_abs_logit_diff": 5.125999450683594e-06
+    },
+    {
+      "relative_path": "Highly Fresh/552.png",
+      "max_abs_logit_diff": 3.337860107421875e-06
+    },
+    {
+      "relative_path": "Highly Fresh/559.png",
+      "max_abs_logit_diff": 1.0251998901367188e-05
+    },
+    {
+      "relative_path": "Highly Fresh/561.png",
+      "max_abs_logit_diff": 5.9604644775390625e-06
+    },
+    {
+      "relative_path": "Highly Fresh/564.png",
+      "max_abs_logit_diff": 7.62939453125e-06
+    },
+    {
+      "relative_path": "Highly Fresh/567.png",
+      "max_abs_logit_diff": 2.956390380859375e-05
+    },
+    {
+      "relative_path": "Highly Fresh/57.png",
+      "max_abs_logit_diff": 1.7642974853515625e-05
+    },
+    {
+      "relative_path": "Highly Fresh/572.png",
+      "max_abs_logit_diff": 1.52587890625e-05
+    },
+    {
+      "relative_path": "Highly Fresh/575.png",
+      "max_abs_logit_diff": 1.4016404747962952e-05
+    },
+    {
+      "relative_path": "Highly Fresh/578.png",
+      "max_abs_logit_diff": 7.152557373046875e-06
+    },
+    {
+      "relative_path": "Highly Fresh/580.png",
+      "max_abs_logit_diff": 9.5367431640625e-06
+    }
+  ],
+  "note": "Logit comparison on deterministic eval-transform test images."
+}

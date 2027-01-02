@@ -1,0 +1,111 @@
+{
+  "base_url": "http://192.168.1.83:8001",
+  "passed": 11,
+  "total": 11,
+  "results": [
+    {
+      "check": "health",
+      "passed": true,
+      "detail": "{\"status\":\"ok\",\"service\":\"FishFresh API\",\"database\":\"ok\"}"
+    },
+    {
+      "check": "scan_fresh",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "true_source_class": "Highly Fresh",
+        "predicted_label": "Highly Fresh",
+        "confidence": 0.9605,
+        "quality": "usable",
+        "issues": [],
+        "model_status": "configured"
+      }
+    },
+    {
+      "check": "scan_medium_fresh",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "true_source_class": "Fresh",
+        "predicted_label": "Fresh",
+        "confidence": 0.6739,
+        "quality": "usable",
+        "issues": [],
+        "model_status": "configured"
+      }
+    },
+    {
+      "check": "scan_spoiled",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "true_source_class": "Not Fresh",
+        "predicted_label": "Not Fresh",
+        "confidence": 0.9327,
+        "quality": "usable",
+        "issues": [],
+        "model_status": "configured"
+      }
+    },
+    {
+      "check": "scan_blurry_retake",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "quality": "retake_recommended",
+        "issues": [
+          "Image may be blurry; hold the camera steady and retake it."
+        ]
+      }
+    },
+    {
+      "check": "scan_invalid_type_415",
+      "passed": true,
+      "detail": {
+        "status_code": 415,
+        "detail": "{\"detail\":\"Upload a JPEG, PNG, or WebP image.\"}"
+      }
+    },
+    {
+      "check": "scan_empty_400",
+      "passed": true,
+      "detail": {
+        "status_code": 400,
+        "detail": "{\"detail\":\"The uploaded image is empty.\"}"
+      }
+    },
+    {
+      "check": "batch_create_201",
+      "passed": true,
+      "detail": {
+        "status_code": 201,
+        "body": "{\"token\":\"q2elgGC4nLLHMqBMaEyHFMlp3c5-5q2t\",\"status\":\"registered\",\"lookup_path\":\"/api/batches/q2elgGC4nLLHMqBMaEyHFMlp3c5-5q2t\",\"qr_path\":\"/api/batches/q2elgGC4nLLHMqBMaEyHFMlp3c5-5q2t/qr\"}"
+      }
+    },
+    {
+      "check": "batch_lookup_200",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "species": "Gilthead sea bream"
+      }
+    },
+    {
+      "check": "batch_qr_decode",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "content_type": "image/png",
+        "decoded_contains_token": true
+      }
+    },
+    {
+      "check": "batch_invalid_404",
+      "passed": true,
+      "detail": {
+        "status_code": 404,
+        "detail": "{\"detail\":\"Batch not found.\"}"
+      }
+    }
+  ]
+}

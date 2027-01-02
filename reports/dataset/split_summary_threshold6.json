@@ -1,0 +1,148 @@
+{
+  "seed": 42,
+  "val_fraction": 0.1,
+  "test_fraction": 0.1,
+  "mixed_cluster_handling": "exclude",
+  "image_count": 4800,
+  "split_counts": {
+    "train": 3834,
+    "val": 473,
+    "test": 473,
+    "excluded": 20
+  },
+  "class_counts": {
+    "fresh": 1600,
+    "medium_fresh": 1600,
+    "spoiled": 1600
+  },
+  "split_class_counts": {
+    "excluded/fresh": 6,
+    "excluded/medium_fresh": 6,
+    "excluded/spoiled": 8,
+    "test/fresh": 158,
+    "test/medium_fresh": 158,
+    "test/spoiled": 157,
+    "train/fresh": 1278,
+    "train/medium_fresh": 1278,
+    "train/spoiled": 1278,
+    "val/fresh": 158,
+    "val/medium_fresh": 158,
+    "val/spoiled": 157
+  },
+  "cluster_count": 4666,
+  "mixed_cluster_count": 10,
+  "mixed_clusters": [
+    {
+      "cluster_id": "g1087",
+      "classes": [
+        "fresh",
+        "medium_fresh"
+      ],
+      "members": [
+        "Fresh/565.png",
+        "Highly Fresh/789.png"
+      ]
+    },
+    {
+      "cluster_id": "g1223",
+      "classes": [
+        "fresh",
+        "medium_fresh"
+      ],
+      "members": [
+        "Fresh/69.png",
+        "Highly Fresh/538.png"
+      ]
+    },
+    {
+      "cluster_id": "g1701",
+      "classes": [
+        "fresh",
+        "spoiled"
+      ],
+      "members": [
+        "Highly Fresh/1131.png",
+        "Not Fresh/878.png"
+      ]
+    },
+    {
+      "cluster_id": "g2120",
+      "classes": [
+        "fresh",
+        "spoiled"
+      ],
+      "members": [
+        "Highly Fresh/1526.png",
+        "Not Fresh/1153.png"
+      ]
+    },
+    {
+      "cluster_id": "g2570",
+      "classes": [
+        "fresh",
+        "spoiled"
+      ],
+      "members": [
+        "Highly Fresh/498.png",
+        "Not Fresh/144.png"
+      ]
+    },
+    {
+      "cluster_id": "g2778",
+      "classes": [
+        "fresh",
+        "spoiled"
+      ],
+      "members": [
+        "Highly Fresh/690.png",
+        "Not Fresh/167.png"
+      ]
+    },
+    {
+      "cluster_id": "g0520",
+      "classes": [
+        "medium_fresh",
+        "spoiled"
+      ],
+      "members": [
+        "Fresh/1486.png",
+        "Not Fresh/1045.png"
+      ]
+    },
+    {
+      "cluster_id": "g0569",
+      "classes": [
+        "medium_fresh",
+        "spoiled"
+      ],
+      "members": [
+        "Fresh/1530.png",
+        "Not Fresh/1129.png"
+      ]
+    },
+    {
+      "cluster_id": "g0730",
+      "classes": [
+        "medium_fresh",
+        "spoiled"
+      ],
+      "members": [
+        "Fresh/238.png",
+        "Not Fresh/93.png"
+      ]
+    },
+    {
+      "cluster_id": "g0906",
+      "classes": [
+        "medium_fresh",
+        "spoiled"
+      ],
+      "members": [
+        "Fresh/40.png",
+        "Not Fresh/565.png"
+      ]
+    }
+  ],
+  "leakage_control": "Near-duplicate pairs (dHash distance <= 6) are unioned into groups; all images in a group share one split. True specimen IDs are absent from the source, so groups are the specimen proxy.",
+  "note": "This manifest is a split artifact, not a claim that every specimen has a unique ID."
+}

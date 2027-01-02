@@ -1,0 +1,474 @@
+relative_path,specimen_id,true_class,predicted_class,confidence,correct
+Highly Fresh/546.png,g2622,Highly Fresh,Highly Fresh,0.914164,True
+Highly Fresh/549.png,g2625,Highly Fresh,Highly Fresh,0.978857,True
+Highly Fresh/552.png,g2629,Highly Fresh,Highly Fresh,0.960495,True
+Highly Fresh/559.png,g2634,Highly Fresh,Fresh,0.829597,False
+Highly Fresh/561.png,g2637,Highly Fresh,Highly Fresh,0.4934,True
+Highly Fresh/564.png,g2640,Highly Fresh,Highly Fresh,0.553104,True
+Highly Fresh/567.png,g2643,Highly Fresh,Highly Fresh,0.942668,True
+Highly Fresh/57.png,g2646,Highly Fresh,Highly Fresh,0.999443,True
+Highly Fresh/572.png,g2649,Highly Fresh,Fresh,0.820581,False
+Highly Fresh/575.png,g2652,Highly Fresh,Fresh,0.921878,False
+Highly Fresh/578.png,g2655,Highly Fresh,Fresh,0.834811,False
+Highly Fresh/580.png,g2658,Highly Fresh,Highly Fresh,0.626796,True
+Highly Fresh/583.png,g2661,Highly Fresh,Fresh,0.669006,False
+Highly Fresh/586.png,g2664,Highly Fresh,Highly Fresh,0.876641,True
+Highly Fresh/589.png,g2667,Highly Fresh,Fresh,0.928482,False
+Highly Fresh/591.png,g2670,Highly Fresh,Fresh,0.617087,False
+Highly Fresh/594.png,g2673,Highly Fresh,Highly Fresh,0.784655,True
+Highly Fresh/597.png,g2676,Highly Fresh,Highly Fresh,0.910345,True
+Highly Fresh/6.png,g2679,Highly Fresh,Highly Fresh,0.989135,True
+Highly Fresh/602.png,g2682,Highly Fresh,Highly Fresh,0.80606,True
+Highly Fresh/605.png,g2685,Highly Fresh,Highly Fresh,0.611706,True
+Highly Fresh/608.png,g2688,Highly Fresh,Fresh,0.813741,False
+Highly Fresh/610.png,g2691,Highly Fresh,Highly Fresh,0.638984,True
+Highly Fresh/613.png,g2694,Highly Fresh,Fresh,0.818106,False
+Highly Fresh/616.png,g2697,Highly Fresh,Highly Fresh,0.764081,True
+Highly Fresh/619.png,g2700,Highly Fresh,Highly Fresh,0.692637,True
+Highly Fresh/621.png,g2703,Highly Fresh,Fresh,0.662209,False
+Highly Fresh/624.png,g2706,Highly Fresh,Highly Fresh,0.979617,True
+Highly Fresh/627.png,g2709,Highly Fresh,Highly Fresh,0.764687,True
+Highly Fresh/63.png,g2712,Highly Fresh,Highly Fresh,0.996587,True
+Highly Fresh/632.png,g2715,Highly Fresh,Highly Fresh,0.768368,True
+Highly Fresh/635.png,g2718,Highly Fresh,Fresh,0.622302,False
+Highly Fresh/638.png,g2721,Highly Fresh,Highly Fresh,0.93387,True
+Highly Fresh/640.png,g2724,Highly Fresh,Highly Fresh,0.95725,True
+Highly Fresh/643.png,g2727,Highly Fresh,Highly Fresh,0.583891,True
+Highly Fresh/646.png,g2730,Highly Fresh,Fresh,0.534707,False
+Highly Fresh/649.png,g2733,Highly Fresh,Highly Fresh,0.917463,True
+Highly Fresh/651.png,g2736,Highly Fresh,Highly Fresh,0.648547,True
+Highly Fresh/654.png,g2739,Highly Fresh,Fresh,0.72842,False
+Highly Fresh/657.png,g2742,Highly Fresh,Highly Fresh,0.731597,True
+Highly Fresh/66.png,g2745,Highly Fresh,Highly Fresh,0.995255,True
+Highly Fresh/662.png,g2748,Highly Fresh,Fresh,0.769503,False
+Highly Fresh/665.png,g2751,Highly Fresh,Highly Fresh,0.901053,True
+Highly Fresh/668.png,g2754,Highly Fresh,Fresh,0.522016,False
+Highly Fresh/670.png,g2757,Highly Fresh,Fresh,0.843728,False
+Highly Fresh/673.png,g2760,Highly Fresh,Highly Fresh,0.841455,True
+Highly Fresh/676.png,g2763,Highly Fresh,Fresh,0.84299,False
+Highly Fresh/68.png,g2766,Highly Fresh,Highly Fresh,0.936573,True
+Highly Fresh/682.png,g2769,Highly Fresh,Highly Fresh,0.932373,True
+Highly Fresh/685.png,g2772,Highly Fresh,Highly Fresh,0.999415,True
+Highly Fresh/688.png,g2775,Highly Fresh,Highly Fresh,0.926189,True
+Highly Fresh/691.png,g2779,Highly Fresh,Highly Fresh,0.997249,True
+Highly Fresh/694.png,g2782,Highly Fresh,Highly Fresh,0.994833,True
+Highly Fresh/697.png,g2785,Highly Fresh,Highly Fresh,0.901983,True
+Highly Fresh/7.png,g2788,Highly Fresh,Highly Fresh,0.854188,True
+Highly Fresh/701.png,g2791,Highly Fresh,Highly Fresh,0.995072,True
+Highly Fresh/704.png,g2794,Highly Fresh,Highly Fresh,0.940212,True
+Highly Fresh/707.png,g2797,Highly Fresh,Highly Fresh,0.838643,True
+Highly Fresh/71.png,g2800,Highly Fresh,Highly Fresh,0.997729,True
+Highly Fresh/712.png,g2803,Highly Fresh,Highly Fresh,0.892379,True
+Highly Fresh/715.png,g2806,Highly Fresh,Highly Fresh,0.99438,True
+Highly Fresh/718.png,g2809,Highly Fresh,Highly Fresh,0.970763,True
+Highly Fresh/720.png,g2812,Highly Fresh,Highly Fresh,0.836592,True
+Highly Fresh/723.png,g2815,Highly Fresh,Highly Fresh,0.696365,True
+Highly Fresh/726.png,g2818,Highly Fresh,Highly Fresh,0.967991,True
+Highly Fresh/729.png,g2821,Highly Fresh,Highly Fresh,0.959103,True
+Highly Fresh/733.png,g2825,Highly Fresh,Highly Fresh,0.974418,True
+Highly Fresh/736.png,g2828,Highly Fresh,Highly Fresh,0.875519,True
+Highly Fresh/739.png,g2831,Highly Fresh,Highly Fresh,0.957576,True
+Highly Fresh/741.png,g2834,Highly Fresh,Highly Fresh,0.660784,True
+Highly Fresh/744.png,g2837,Highly Fresh,Highly Fresh,0.561913,True
+Highly Fresh/747.png,g2840,Highly Fresh,Highly Fresh,0.908317,True
+Highly Fresh/75.png,g2843,Highly Fresh,Highly Fresh,0.997941,True
+Highly Fresh/752.png,g2846,Highly Fresh,Highly Fresh,0.627058,True
+Highly Fresh/755.png,g2849,Highly Fresh,Fresh,0.767106,False
+Highly Fresh/758.png,g2852,Highly Fresh,Highly Fresh,0.837374,True
+Highly Fresh/760.png,g2855,Highly Fresh,Highly Fresh,0.836518,True
+Highly Fresh/763.png,g2858,Highly Fresh,Highly Fresh,0.86273,True
+Highly Fresh/766.png,g2861,Highly Fresh,Fresh,0.645803,False
+Highly Fresh/769.png,g2864,Highly Fresh,Highly Fresh,0.678815,True
+Highly Fresh/771.png,g2867,Highly Fresh,Highly Fresh,0.717505,True
+Highly Fresh/774.png,g2870,Highly Fresh,Highly Fresh,0.797625,True
+Highly Fresh/777.png,g2873,Highly Fresh,Highly Fresh,0.686105,True
+Highly Fresh/78.png,g2876,Highly Fresh,Highly Fresh,0.993492,True
+Highly Fresh/782.png,g2879,Highly Fresh,Fresh,0.611418,False
+Highly Fresh/785.png,g2882,Highly Fresh,Highly Fresh,0.662595,True
+Highly Fresh/788.png,g2885,Highly Fresh,Highly Fresh,0.868953,True
+Highly Fresh/791.png,g2888,Highly Fresh,Highly Fresh,0.699686,True
+Highly Fresh/794.png,g2891,Highly Fresh,Highly Fresh,0.848863,True
+Highly Fresh/797.png,g2894,Highly Fresh,Highly Fresh,0.6587,True
+Highly Fresh/8.png,g2897,Highly Fresh,Highly Fresh,0.841761,True
+Highly Fresh/802.png,g2901,Highly Fresh,Highly Fresh,0.999749,True
+Highly Fresh/808.png,g2906,Highly Fresh,Highly Fresh,0.999957,True
+Highly Fresh/812.png,g2909,Highly Fresh,Highly Fresh,0.999953,True
+Highly Fresh/818.png,g2914,Highly Fresh,Highly Fresh,0.999896,True
+Highly Fresh/822.png,g2917,Highly Fresh,Highly Fresh,0.999891,True
+Highly Fresh/825.png,g2920,Highly Fresh,Highly Fresh,0.96079,True
+Highly Fresh/828.png,g2923,Highly Fresh,Highly Fresh,0.835115,True
+Highly Fresh/830.png,g2926,Highly Fresh,Highly Fresh,0.99617,True
+Highly Fresh/833.png,g2929,Highly Fresh,Fresh,0.911291,False
+Highly Fresh/836.png,g2932,Highly Fresh,Highly Fresh,0.999344,True
+Highly Fresh/839.png,g2935,Highly Fresh,Highly Fresh,0.992455,True
+Highly Fresh/841.png,g2938,Highly Fresh,Highly Fresh,0.990274,True
+Highly Fresh/844.png,g2941,Highly Fresh,Highly Fresh,0.968225,True
+Highly Fresh/847.png,g2944,Highly Fresh,Highly Fresh,0.905506,True
+Highly Fresh/85.png,g2947,Highly Fresh,Highly Fresh,0.999253,True
+Highly Fresh/852.png,g2950,Highly Fresh,Highly Fresh,0.805587,True
+Highly Fresh/855.png,g2953,Highly Fresh,Highly Fresh,0.94344,True
+Highly Fresh/858.png,g2956,Highly Fresh,Highly Fresh,0.984608,True
+Highly Fresh/860.png,g2959,Highly Fresh,Highly Fresh,0.93793,True
+Highly Fresh/864.png,g2963,Highly Fresh,Highly Fresh,0.999756,True
+Highly Fresh/867.png,g2966,Highly Fresh,Highly Fresh,0.999879,True
+Highly Fresh/87.png,g2969,Highly Fresh,Highly Fresh,0.998693,True
+Highly Fresh/872.png,g2972,Highly Fresh,Highly Fresh,0.997191,True
+Highly Fresh/875.png,g2975,Highly Fresh,Highly Fresh,0.999436,True
+Highly Fresh/879.png,g2978,Highly Fresh,Highly Fresh,0.999843,True
+Highly Fresh/881.png,g2981,Highly Fresh,Highly Fresh,0.9999,True
+Highly Fresh/885.png,g2984,Highly Fresh,Highly Fresh,0.999942,True
+Highly Fresh/888.png,g2987,Highly Fresh,Highly Fresh,0.985852,True
+Highly Fresh/890.png,g2990,Highly Fresh,Highly Fresh,0.999057,True
+Highly Fresh/894.png,g2994,Highly Fresh,Highly Fresh,0.998709,True
+Highly Fresh/898.png,g2997,Highly Fresh,Highly Fresh,0.999869,True
+Highly Fresh/90.png,g3000,Highly Fresh,Highly Fresh,0.996127,True
+Highly Fresh/903.png,g3003,Highly Fresh,Highly Fresh,0.99544,True
+Highly Fresh/906.png,g3006,Highly Fresh,Highly Fresh,0.992215,True
+Highly Fresh/909.png,g3009,Highly Fresh,Highly Fresh,0.996685,True
+Highly Fresh/911.png,g3012,Highly Fresh,Highly Fresh,0.993517,True
+Highly Fresh/914.png,g3015,Highly Fresh,Highly Fresh,0.975496,True
+Highly Fresh/917.png,g3018,Highly Fresh,Highly Fresh,0.994713,True
+Highly Fresh/92.png,g3021,Highly Fresh,Highly Fresh,0.999912,True
+Highly Fresh/923.png,g3025,Highly Fresh,Highly Fresh,0.999809,True
+Highly Fresh/927.png,g3028,Highly Fresh,Highly Fresh,0.9954,True
+Highly Fresh/930.png,g3031,Highly Fresh,Highly Fresh,0.99991,True
+Highly Fresh/933.png,g3034,Highly Fresh,Highly Fresh,0.999864,True
+Highly Fresh/936.png,g3037,Highly Fresh,Highly Fresh,0.993499,True
+Highly Fresh/939.png,g3040,Highly Fresh,Highly Fresh,0.949499,True
+Highly Fresh/941.png,g3043,Highly Fresh,Highly Fresh,0.996381,True
+Highly Fresh/944.png,g3046,Highly Fresh,Highly Fresh,0.997539,True
+Highly Fresh/947.png,g3049,Highly Fresh,Highly Fresh,0.962571,True
+Highly Fresh/95.png,g3052,Highly Fresh,Highly Fresh,0.999365,True
+Highly Fresh/952.png,g3055,Highly Fresh,Highly Fresh,0.520274,True
+Highly Fresh/955.png,g3058,Highly Fresh,Highly Fresh,0.991621,True
+Highly Fresh/958.png,g3061,Highly Fresh,Highly Fresh,0.994027,True
+Highly Fresh/960.png,g3064,Highly Fresh,Highly Fresh,0.999499,True
+Highly Fresh/963.png,g3067,Highly Fresh,Highly Fresh,0.999944,True
+Highly Fresh/966.png,g3070,Highly Fresh,Highly Fresh,0.999768,True
+Highly Fresh/969.png,g3073,Highly Fresh,Highly Fresh,0.999533,True
+Highly Fresh/971.png,g3076,Highly Fresh,Highly Fresh,0.999982,True
+Highly Fresh/974.png,g3079,Highly Fresh,Highly Fresh,0.999972,True
+Highly Fresh/977.png,g3082,Highly Fresh,Highly Fresh,0.98291,True
+Highly Fresh/98.png,g3085,Highly Fresh,Highly Fresh,0.99768,True
+Highly Fresh/982.png,g3088,Highly Fresh,Highly Fresh,0.999789,True
+Highly Fresh/985.png,g3091,Highly Fresh,Highly Fresh,0.999831,True
+Highly Fresh/988.png,g3094,Highly Fresh,Highly Fresh,0.996899,True
+Highly Fresh/990.png,g3097,Highly Fresh,Highly Fresh,0.999953,True
+Highly Fresh/993.png,g3100,Highly Fresh,Highly Fresh,0.999947,True
+Highly Fresh/996.png,g3103,Highly Fresh,Highly Fresh,0.999958,True
+Highly Fresh/999.png,g3106,Highly Fresh,Highly Fresh,0.99959,True
+Fresh/547.png,g1067,Fresh,Fresh,0.891307,True
+Fresh/55.png,g1070,Fresh,Fresh,0.622521,True
+Fresh/552.png,g1073,Fresh,Fresh,0.673928,True
+Fresh/555.png,g1076,Fresh,Fresh,0.905581,True
+Fresh/558.png,g1079,Fresh,Not Fresh,0.549528,False
+Fresh/560.png,g1082,Fresh,Fresh,0.629713,True
+Fresh/563.png,g1085,Fresh,Fresh,0.940834,True
+Fresh/567.png,g1089,Fresh,Fresh,0.830451,True
+Fresh/57.png,g1092,Fresh,Fresh,0.99136,True
+Fresh/572.png,g1095,Fresh,Fresh,0.755397,True
+Fresh/575.png,g1098,Fresh,Fresh,0.977881,True
+Fresh/578.png,g1101,Fresh,Fresh,0.80413,True
+Fresh/580.png,g1104,Fresh,Fresh,0.947035,True
+Fresh/583.png,g1107,Fresh,Fresh,0.795168,True
+Fresh/586.png,g1110,Fresh,Fresh,0.941409,True
+Fresh/589.png,g1113,Fresh,Fresh,0.86336,True
+Fresh/591.png,g1116,Fresh,Highly Fresh,0.525631,False
+Fresh/594.png,g1119,Fresh,Fresh,0.620127,True
+Fresh/597.png,g1122,Fresh,Fresh,0.904884,True
+Fresh/6.png,g1125,Fresh,Highly Fresh,0.727035,False
+Fresh/601.png,g1128,Fresh,Fresh,0.793261,True
+Fresh/604.png,g1131,Fresh,Highly Fresh,0.676423,False
+Fresh/608.png,g1135,Fresh,Fresh,0.991744,True
+Fresh/611.png,g1138,Fresh,Fresh,0.987443,True
+Fresh/614.png,g1141,Fresh,Fresh,0.714658,True
+Fresh/617.png,g1144,Fresh,Fresh,0.551024,True
+Fresh/62.png,g1147,Fresh,Fresh,0.989406,True
+Fresh/622.png,g1150,Fresh,Highly Fresh,0.890501,False
+Fresh/625.png,g1153,Fresh,Fresh,0.923728,True
+Fresh/628.png,g1156,Fresh,Highly Fresh,0.49939,False
+Fresh/630.png,g1159,Fresh,Highly Fresh,0.728475,False
+Fresh/633.png,g1162,Fresh,Fresh,0.373003,True
+Fresh/636.png,g1165,Fresh,Not Fresh,0.396773,False
+Fresh/639.png,g1168,Fresh,Highly Fresh,0.534362,False
+Fresh/641.png,g1171,Fresh,Fresh,0.979795,True
+Fresh/644.png,g1174,Fresh,Fresh,0.526909,True
+Fresh/647.png,g1177,Fresh,Not Fresh,0.97298,False
+Fresh/650.png,g1181,Fresh,Fresh,0.669065,True
+Fresh/653.png,g1184,Fresh,Fresh,0.986203,True
+Fresh/656.png,g1187,Fresh,Fresh,0.981104,True
+Fresh/659.png,g1190,Fresh,Fresh,0.966542,True
+Fresh/662.png,g1193,Fresh,Fresh,0.786069,True
+Fresh/665.png,g1196,Fresh,Highly Fresh,0.76539,False
+Fresh/668.png,g1199,Fresh,Fresh,0.73304,True
+Fresh/670.png,g1202,Fresh,Highly Fresh,0.552022,False
+Fresh/673.png,g1205,Fresh,Fresh,0.94429,True
+Fresh/676.png,g1208,Fresh,Fresh,0.715937,True
+Fresh/679.png,g1211,Fresh,Fresh,0.990686,True
+Fresh/681.png,g1214,Fresh,Fresh,0.610444,True
+Fresh/684.png,g1217,Fresh,Not Fresh,0.678356,False
+Fresh/687.png,g1220,Fresh,Fresh,0.874563,True
+Fresh/690.png,g1224,Fresh,Not Fresh,0.887361,False
+Fresh/693.png,g1227,Fresh,Fresh,0.724837,True
+Fresh/696.png,g1230,Fresh,Fresh,0.991415,True
+Fresh/70.png,g1234,Fresh,Highly Fresh,0.740383,False
+Fresh/702.png,g1237,Fresh,Fresh,0.6398,True
+Fresh/705.png,g1240,Fresh,Not Fresh,0.812472,False
+Fresh/708.png,g1243,Fresh,Fresh,0.997501,True
+Fresh/710.png,g1246,Fresh,Fresh,0.612146,True
+Fresh/713.png,g1249,Fresh,Fresh,0.90168,True
+Fresh/716.png,g1252,Fresh,Fresh,0.913415,True
+Fresh/72.png,g1256,Fresh,Fresh,0.950065,True
+Fresh/725.png,g1260,Fresh,Fresh,0.856177,True
+Fresh/728.png,g1263,Fresh,Fresh,0.984864,True
+Fresh/730.png,g1266,Fresh,Fresh,0.952358,True
+Fresh/733.png,g1269,Fresh,Highly Fresh,0.906772,False
+Fresh/736.png,g1272,Fresh,Fresh,0.977309,True
+Fresh/740.png,g1276,Fresh,Fresh,0.924981,True
+Fresh/748.png,g1281,Fresh,Highly Fresh,0.807258,False
+Fresh/750.png,g1284,Fresh,Fresh,0.700118,True
+Fresh/753.png,g1287,Fresh,Highly Fresh,0.696241,False
+Fresh/756.png,g1290,Fresh,Fresh,0.972508,True
+Fresh/759.png,g1293,Fresh,Fresh,0.928784,True
+Fresh/761.png,g1296,Fresh,Fresh,0.97638,True
+Fresh/764.png,g1299,Fresh,Fresh,0.975956,True
+Fresh/767.png,g1302,Fresh,Fresh,0.626605,True
+Fresh/77.png,g1305,Fresh,Fresh,0.845207,True
+Fresh/772.png,g1308,Fresh,Fresh,0.682215,True
+Fresh/775.png,g1311,Fresh,Fresh,0.662474,True
+Fresh/778.png,g1314,Fresh,Fresh,0.651682,True
+Fresh/780.png,g1317,Fresh,Fresh,0.834339,True
+Fresh/783.png,g1320,Fresh,Fresh,0.864539,True
+Fresh/786.png,g1323,Fresh,Fresh,0.987273,True
+Fresh/789.png,g1326,Fresh,Fresh,0.984751,True
+Fresh/791.png,g1329,Fresh,Highly Fresh,0.667295,False
+Fresh/794.png,g1332,Fresh,Fresh,0.534964,True
+Fresh/797.png,g1335,Fresh,Fresh,0.73633,True
+Fresh/8.png,g1338,Fresh,Fresh,0.949903,True
+Fresh/801.png,g1341,Fresh,Fresh,0.982284,True
+Fresh/804.png,g1344,Fresh,Fresh,0.981093,True
+Fresh/807.png,g1347,Fresh,Fresh,0.962338,True
+Fresh/81.png,g1350,Fresh,Fresh,0.652914,True
+Fresh/812.png,g1353,Fresh,Fresh,0.897757,True
+Fresh/815.png,g1356,Fresh,Fresh,0.918486,True
+Fresh/818.png,g1359,Fresh,Fresh,0.950173,True
+Fresh/820.png,g1362,Fresh,Fresh,0.876283,True
+Fresh/825.png,g1366,Fresh,Fresh,0.658121,True
+Fresh/828.png,g1369,Fresh,Fresh,0.900062,True
+Fresh/830.png,g1372,Fresh,Highly Fresh,0.599477,False
+Fresh/833.png,g1375,Fresh,Fresh,0.816943,True
+Fresh/836.png,g1378,Fresh,Highly Fresh,0.565373,False
+Fresh/839.png,g1381,Fresh,Fresh,0.901057,True
+Fresh/841.png,g1384,Fresh,Fresh,0.989102,True
+Fresh/844.png,g1387,Fresh,Fresh,0.988661,True
+Fresh/851.png,g1391,Fresh,Fresh,0.743832,True
+Fresh/854.png,g1394,Fresh,Fresh,0.895543,True
+Fresh/859.png,g1398,Fresh,Fresh,0.996125,True
+Fresh/861.png,g1401,Fresh,Fresh,0.99128,True
+Fresh/864.png,g1404,Fresh,Fresh,0.556887,True
+Fresh/867.png,g1407,Fresh,Fresh,0.994423,True
+Fresh/87.png,g1410,Fresh,Highly Fresh,0.740714,False
+Fresh/872.png,g1413,Fresh,Fresh,0.960471,True
+Fresh/875.png,g1416,Fresh,Fresh,0.985778,True
+Fresh/878.png,g1419,Fresh,Fresh,0.983529,True
+Fresh/880.png,g1422,Fresh,Fresh,0.978963,True
+Fresh/883.png,g1425,Fresh,Fresh,0.403032,True
+Fresh/886.png,g1428,Fresh,Fresh,0.536298,True
+Fresh/889.png,g1431,Fresh,Highly Fresh,0.644953,False
+Fresh/891.png,g1434,Fresh,Not Fresh,0.445775,False
+Fresh/894.png,g1437,Fresh,Fresh,0.569865,True
+Fresh/897.png,g1440,Fresh,Not Fresh,0.401667,False
+Fresh/9.png,g1443,Fresh,Fresh,0.880341,True
+Fresh/901.png,g1446,Fresh,Highly Fresh,0.661742,False
+Fresh/904.png,g1449,Fresh,Not Fresh,0.407747,False
+Fresh/907.png,g1452,Fresh,Not Fresh,0.876191,False
+Fresh/91.png,g1455,Fresh,Fresh,0.566122,True
+Fresh/912.png,g1458,Fresh,Fresh,0.710687,True
+Fresh/915.png,g1461,Fresh,Fresh,0.809384,True
+Fresh/918.png,g1464,Fresh,Fresh,0.867037,True
+Fresh/920.png,g1467,Fresh,Fresh,0.970679,True
+Fresh/923.png,g1470,Fresh,Fresh,0.963117,True
+Fresh/926.png,g1473,Fresh,Fresh,0.862956,True
+Fresh/929.png,g1476,Fresh,Fresh,0.936266,True
+Fresh/931.png,g1479,Fresh,Fresh,0.937012,True
+Fresh/934.png,g1482,Fresh,Fresh,0.623461,True
+Fresh/937.png,g1485,Fresh,Highly Fresh,0.717091,False
+Fresh/941.png,g1489,Fresh,Fresh,0.988962,True
+Fresh/944.png,g1492,Fresh,Fresh,0.787407,True
+Fresh/947.png,g1495,Fresh,Fresh,0.597952,True
+Fresh/95.png,g1498,Fresh,Fresh,0.969638,True
+Fresh/952.png,g1501,Fresh,Fresh,0.928758,True
+Fresh/955.png,g1504,Fresh,Fresh,0.992802,True
+Fresh/958.png,g1507,Fresh,Fresh,0.995144,True
+Fresh/960.png,g1510,Fresh,Fresh,0.744302,True
+Fresh/963.png,g1513,Fresh,Fresh,0.992297,True
+Fresh/966.png,g1516,Fresh,Fresh,0.985169,True
+Fresh/969.png,g1519,Fresh,Fresh,0.97441,True
+Fresh/971.png,g1522,Fresh,Not Fresh,0.953399,False
+Fresh/974.png,g1525,Fresh,Fresh,0.619171,True
+Fresh/977.png,g1528,Fresh,Fresh,0.838836,True
+Fresh/98.png,g1531,Fresh,Fresh,0.883177,True
+Fresh/982.png,g1534,Fresh,Fresh,0.803217,True
+Fresh/985.png,g1537,Fresh,Fresh,0.970723,True
+Fresh/988.png,g1540,Fresh,Fresh,0.979813,True
+Fresh/990.png,g1543,Fresh,Fresh,0.569044,True
+Fresh/993.png,g1546,Fresh,Highly Fresh,0.70985,False
+Fresh/996.png,g1549,Fresh,Fresh,0.93133,True
+Fresh/999.png,g1552,Fresh,Fresh,0.904696,True
+Not Fresh/567.png,g4194,Not Fresh,Not Fresh,0.932665,True
+Not Fresh/57.png,g4197,Not Fresh,Not Fresh,0.97437,True
+Not Fresh/572.png,g4200,Not Fresh,Not Fresh,0.995428,True
+Not Fresh/575.png,g4203,Not Fresh,Fresh,0.537832,False
+Not Fresh/578.png,g4206,Not Fresh,Not Fresh,0.982143,True
+Not Fresh/580.png,g4209,Not Fresh,Not Fresh,0.993708,True
+Not Fresh/583.png,g4212,Not Fresh,Not Fresh,0.998255,True
+Not Fresh/586.png,g4215,Not Fresh,Not Fresh,0.988172,True
+Not Fresh/589.png,g4218,Not Fresh,Not Fresh,0.954309,True
+Not Fresh/591.png,g4221,Not Fresh,Not Fresh,0.999841,True
+Not Fresh/594.png,g4224,Not Fresh,Not Fresh,0.999902,True
+Not Fresh/597.png,g4227,Not Fresh,Not Fresh,0.990464,True
+Not Fresh/6.png,g4230,Not Fresh,Not Fresh,0.990633,True
+Not Fresh/601.png,g4233,Not Fresh,Not Fresh,0.989142,True
+Not Fresh/604.png,g4236,Not Fresh,Not Fresh,0.942926,True
+Not Fresh/607.png,g4239,Not Fresh,Not Fresh,0.991482,True
+Not Fresh/61.png,g4242,Not Fresh,Not Fresh,0.863372,True
+Not Fresh/612.png,g4245,Not Fresh,Fresh,0.596785,False
+Not Fresh/615.png,g4248,Not Fresh,Not Fresh,0.636188,True
+Not Fresh/618.png,g4251,Not Fresh,Not Fresh,0.999358,True
+Not Fresh/620.png,g4254,Not Fresh,Not Fresh,0.69811,True
+Not Fresh/623.png,g4257,Not Fresh,Not Fresh,0.98239,True
+Not Fresh/626.png,g4260,Not Fresh,Not Fresh,0.846682,True
+Not Fresh/629.png,g4263,Not Fresh,Not Fresh,0.668236,True
+Not Fresh/631.png,g4266,Not Fresh,Not Fresh,0.993516,True
+Not Fresh/634.png,g4269,Not Fresh,Not Fresh,0.991256,True
+Not Fresh/637.png,g4272,Not Fresh,Not Fresh,0.979738,True
+Not Fresh/64.png,g4275,Not Fresh,Not Fresh,0.956308,True
+Not Fresh/642.png,g4278,Not Fresh,Not Fresh,0.996247,True
+Not Fresh/645.png,g4281,Not Fresh,Not Fresh,0.943333,True
+Not Fresh/648.png,g4284,Not Fresh,Not Fresh,0.996741,True
+Not Fresh/650.png,g4287,Not Fresh,Not Fresh,0.999326,True
+Not Fresh/653.png,g4290,Not Fresh,Not Fresh,0.999849,True
+Not Fresh/656.png,g4293,Not Fresh,Not Fresh,0.918055,True
+Not Fresh/659.png,g4296,Not Fresh,Not Fresh,0.941804,True
+Not Fresh/661.png,g4299,Not Fresh,Not Fresh,0.980863,True
+Not Fresh/664.png,g4302,Not Fresh,Not Fresh,0.986623,True
+Not Fresh/667.png,g4305,Not Fresh,Not Fresh,0.954146,True
+Not Fresh/67.png,g4308,Not Fresh,Not Fresh,0.994325,True
+Not Fresh/672.png,g4311,Not Fresh,Not Fresh,0.998329,True
+Not Fresh/675.png,g4314,Not Fresh,Not Fresh,0.961338,True
+Not Fresh/678.png,g4317,Not Fresh,Not Fresh,0.999472,True
+Not Fresh/680.png,g4320,Not Fresh,Fresh,0.686365,False
+Not Fresh/683.png,g4323,Not Fresh,Not Fresh,0.997974,True
+Not Fresh/686.png,g4326,Not Fresh,Not Fresh,0.533056,True
+Not Fresh/689.png,g4329,Not Fresh,Not Fresh,0.955967,True
+Not Fresh/691.png,g4332,Not Fresh,Not Fresh,0.991868,True
+Not Fresh/694.png,g4335,Not Fresh,Not Fresh,0.976828,True
+Not Fresh/697.png,g4338,Not Fresh,Not Fresh,0.971991,True
+Not Fresh/7.png,g4341,Not Fresh,Not Fresh,0.993051,True
+Not Fresh/701.png,g4344,Not Fresh,Not Fresh,0.85064,True
+Not Fresh/704.png,g4347,Not Fresh,Not Fresh,0.864481,True
+Not Fresh/707.png,g4350,Not Fresh,Not Fresh,0.877107,True
+Not Fresh/71.png,g4353,Not Fresh,Not Fresh,0.99587,True
+Not Fresh/712.png,g4356,Not Fresh,Not Fresh,0.998873,True
+Not Fresh/715.png,g4359,Not Fresh,Not Fresh,0.978837,True
+Not Fresh/718.png,g4362,Not Fresh,Not Fresh,0.990347,True
+Not Fresh/720.png,g4365,Not Fresh,Not Fresh,0.993219,True
+Not Fresh/723.png,g4368,Not Fresh,Not Fresh,0.991302,True
+Not Fresh/726.png,g4371,Not Fresh,Fresh,0.809029,False
+Not Fresh/729.png,g4374,Not Fresh,Not Fresh,0.585778,True
+Not Fresh/731.png,g4377,Not Fresh,Not Fresh,0.997371,True
+Not Fresh/734.png,g4380,Not Fresh,Not Fresh,0.996659,True
+Not Fresh/737.png,g4383,Not Fresh,Not Fresh,0.989702,True
+Not Fresh/74.png,g4386,Not Fresh,Not Fresh,0.998418,True
+Not Fresh/742.png,g4389,Not Fresh,Not Fresh,0.998999,True
+Not Fresh/745.png,g4392,Not Fresh,Not Fresh,0.99917,True
+Not Fresh/748.png,g4395,Not Fresh,Not Fresh,0.998705,True
+Not Fresh/750.png,g4398,Not Fresh,Not Fresh,0.998784,True
+Not Fresh/753.png,g4401,Not Fresh,Not Fresh,0.998239,True
+Not Fresh/756.png,g4404,Not Fresh,Not Fresh,0.989903,True
+Not Fresh/759.png,g4407,Not Fresh,Not Fresh,0.986967,True
+Not Fresh/761.png,g4410,Not Fresh,Not Fresh,0.997935,True
+Not Fresh/764.png,g4413,Not Fresh,Not Fresh,0.984531,True
+Not Fresh/767.png,g4416,Not Fresh,Not Fresh,0.975091,True
+Not Fresh/77.png,g4419,Not Fresh,Not Fresh,0.987665,True
+Not Fresh/772.png,g4422,Not Fresh,Not Fresh,0.993607,True
+Not Fresh/775.png,g4425,Not Fresh,Not Fresh,0.975931,True
+Not Fresh/778.png,g4428,Not Fresh,Not Fresh,0.997485,True
+Not Fresh/780.png,g4431,Not Fresh,Not Fresh,0.997095,True
+Not Fresh/783.png,g4434,Not Fresh,Not Fresh,0.979998,True
+Not Fresh/786.png,g4437,Not Fresh,Not Fresh,0.960783,True
+Not Fresh/789.png,g4440,Not Fresh,Not Fresh,0.981009,True
+Not Fresh/791.png,g4443,Not Fresh,Not Fresh,0.880712,True
+Not Fresh/794.png,g4446,Not Fresh,Not Fresh,0.995136,True
+Not Fresh/798.png,g4450,Not Fresh,Not Fresh,0.907705,True
+Not Fresh/80.png,g4453,Not Fresh,Not Fresh,0.972513,True
+Not Fresh/803.png,g4456,Not Fresh,Not Fresh,0.994878,True
+Not Fresh/806.png,g4459,Not Fresh,Not Fresh,0.976937,True
+Not Fresh/809.png,g4462,Not Fresh,Not Fresh,0.996366,True
+Not Fresh/811.png,g4465,Not Fresh,Not Fresh,0.952198,True
+Not Fresh/814.png,g4468,Not Fresh,Not Fresh,0.986986,True
+Not Fresh/817.png,g4471,Not Fresh,Not Fresh,0.98799,True
+Not Fresh/820.png,g4474,Not Fresh,Not Fresh,0.995829,True
+Not Fresh/823.png,g4477,Not Fresh,Not Fresh,0.976324,True
+Not Fresh/826.png,g4480,Not Fresh,Not Fresh,0.988361,True
+Not Fresh/829.png,g4483,Not Fresh,Not Fresh,0.997211,True
+Not Fresh/831.png,g4486,Not Fresh,Not Fresh,0.998869,True
+Not Fresh/834.png,g4489,Not Fresh,Not Fresh,0.999829,True
+Not Fresh/837.png,g4492,Not Fresh,Not Fresh,0.885551,True
+Not Fresh/84.png,g4495,Not Fresh,Not Fresh,0.997789,True
+Not Fresh/842.png,g4498,Not Fresh,Not Fresh,0.962944,True
+Not Fresh/845.png,g4501,Not Fresh,Not Fresh,0.867476,True
+Not Fresh/848.png,g4504,Not Fresh,Not Fresh,0.937625,True
+Not Fresh/850.png,g4507,Not Fresh,Not Fresh,0.994256,True
+Not Fresh/856.png,g4511,Not Fresh,Not Fresh,0.981606,True
+Not Fresh/859.png,g4514,Not Fresh,Not Fresh,0.935576,True
+Not Fresh/861.png,g4517,Not Fresh,Not Fresh,0.978173,True
+Not Fresh/864.png,g4520,Not Fresh,Not Fresh,0.995346,True
+Not Fresh/867.png,g4523,Not Fresh,Not Fresh,0.998486,True
+Not Fresh/87.png,g4526,Not Fresh,Not Fresh,0.998128,True
+Not Fresh/872.png,g4529,Not Fresh,Not Fresh,0.991273,True
+Not Fresh/875.png,g4532,Not Fresh,Not Fresh,0.781542,True
+Not Fresh/879.png,g4535,Not Fresh,Not Fresh,0.672854,True
+Not Fresh/881.png,g4538,Not Fresh,Not Fresh,0.997138,True
+Not Fresh/884.png,g4541,Not Fresh,Not Fresh,0.747076,True
+Not Fresh/887.png,g4544,Not Fresh,Not Fresh,0.862723,True
+Not Fresh/89.png,g4547,Not Fresh,Not Fresh,0.977392,True
+Not Fresh/892.png,g4550,Not Fresh,Not Fresh,0.998041,True
+Not Fresh/895.png,g4553,Not Fresh,Highly Fresh,0.504773,False
+Not Fresh/898.png,g4556,Not Fresh,Not Fresh,0.868921,True
+Not Fresh/90.png,g4559,Not Fresh,Not Fresh,0.997096,True
+Not Fresh/902.png,g4562,Not Fresh,Not Fresh,0.997351,True
+Not Fresh/906.png,g4566,Not Fresh,Not Fresh,0.98763,True
+Not Fresh/909.png,g4569,Not Fresh,Not Fresh,0.810421,True
+Not Fresh/911.png,g4572,Not Fresh,Not Fresh,0.867089,True
+Not Fresh/914.png,g4575,Not Fresh,Not Fresh,0.977309,True
+Not Fresh/918.png,g4578,Not Fresh,Not Fresh,0.999347,True
+Not Fresh/920.png,g4581,Not Fresh,Not Fresh,0.999386,True
+Not Fresh/923.png,g4584,Not Fresh,Not Fresh,0.981706,True
+Not Fresh/926.png,g4587,Not Fresh,Not Fresh,0.998538,True
+Not Fresh/929.png,g4590,Not Fresh,Not Fresh,0.992849,True
+Not Fresh/932.png,g4593,Not Fresh,Not Fresh,0.991405,True
+Not Fresh/935.png,g4596,Not Fresh,Not Fresh,0.9859,True
+Not Fresh/938.png,g4599,Not Fresh,Not Fresh,0.991202,True
+Not Fresh/940.png,g4602,Not Fresh,Not Fresh,0.962502,True
+Not Fresh/943.png,g4605,Not Fresh,Not Fresh,0.770233,True
+Not Fresh/946.png,g4608,Not Fresh,Not Fresh,0.99191,True
+Not Fresh/949.png,g4611,Not Fresh,Not Fresh,0.998417,True
+Not Fresh/951.png,g4614,Not Fresh,Not Fresh,0.982687,True
+Not Fresh/954.png,g4617,Not Fresh,Not Fresh,0.952529,True
+Not Fresh/957.png,g4620,Not Fresh,Not Fresh,0.989832,True
+Not Fresh/96.png,g4623,Not Fresh,Not Fresh,0.982304,True
+Not Fresh/962.png,g4626,Not Fresh,Not Fresh,0.996187,True
+Not Fresh/965.png,g4629,Not Fresh,Not Fresh,0.973343,True
+Not Fresh/968.png,g4632,Not Fresh,Not Fresh,0.978994,True
+Not Fresh/970.png,g4635,Not Fresh,Not Fresh,0.979119,True
+Not Fresh/973.png,g4638,Not Fresh,Not Fresh,0.949473,True
+Not Fresh/976.png,g4641,Not Fresh,Not Fresh,0.713529,True
+Not Fresh/979.png,g4644,Not Fresh,Not Fresh,0.971333,True
+Not Fresh/981.png,g4647,Not Fresh,Fresh,0.694132,False
+Not Fresh/984.png,g4650,Not Fresh,Not Fresh,0.718024,True
+Not Fresh/987.png,g4653,Not Fresh,Not Fresh,0.946727,True
+Not Fresh/99.png,g4656,Not Fresh,Fresh,0.753653,False
+Not Fresh/992.png,g4659,Not Fresh,Not Fresh,0.982101,True
+Not Fresh/995.png,g4662,Not Fresh,Not Fresh,0.994849,True
+Not Fresh/998.png,g4665,Not Fresh,Not Fresh,0.970053,True

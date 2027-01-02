@@ -1,0 +1,97 @@
+{
+  "checkpoint": "backend\\models_run8b\\fish_freshness_mobilenet_v3.pt",
+  "checkpoint_class_names": [
+    "Fresh",
+    "Highly Fresh",
+    "Not Fresh"
+  ],
+  "checkpoint_best_validation_accuracy": 0.8625792811839323,
+  "split_manifest": "reports\\dataset\\split_manifest.csv",
+  "clean_evaluation": true,
+  "note": "Val/test use the deterministic eval transform (no augmentation). Metrics apply only to this dataset and grouped split.",
+  "val": {
+    "image_count": 473,
+    "accuracy": 0.8625792811839323,
+    "per_class": {
+      "Fresh": {
+        "precision": 0.8051948051948052,
+        "recall": 0.7848101265822784,
+        "f1": 0.7948717948717948,
+        "support": 158.0
+      },
+      "Highly Fresh": {
+        "precision": 0.8544303797468354,
+        "recall": 0.8544303797468354,
+        "f1": 0.8544303797468354,
+        "support": 158.0
+      },
+      "Not Fresh": {
+        "precision": 0.9254658385093167,
+        "recall": 0.9490445859872612,
+        "f1": 0.9371069182389937,
+        "support": 157.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        124,
+        22,
+        12
+      ],
+      [
+        23,
+        135,
+        0
+      ],
+      [
+        7,
+        1,
+        149
+      ]
+    ],
+    "mean_confidence": 0.8686882496258169
+  },
+  "test": {
+    "image_count": 473,
+    "accuracy": 0.8731501057082452,
+    "per_class": {
+      "Fresh": {
+        "precision": 0.8235294117647058,
+        "recall": 0.7974683544303798,
+        "f1": 0.8102893890675241,
+        "support": 158.0
+      },
+      "Highly Fresh": {
+        "precision": 0.8616352201257862,
+        "recall": 0.8670886075949367,
+        "f1": 0.8643533123028391,
+        "support": 158.0
+      },
+      "Not Fresh": {
+        "precision": 0.9316770186335404,
+        "recall": 0.9554140127388535,
+        "f1": 0.9433962264150944,
+        "support": 157.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        126,
+        21,
+        11
+      ],
+      [
+        21,
+        137,
+        0
+      ],
+      [
+        6,
+        1,
+        150
+      ]
+    ],
+    "mean_confidence": 0.8780965387947212
+  },
+  "test_prediction_count": 473
+}

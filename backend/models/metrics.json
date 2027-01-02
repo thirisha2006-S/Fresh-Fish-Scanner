@@ -1,0 +1,75 @@
+{
+  "class_names": [
+    "Fresh",
+    "Highly Fresh",
+    "Not Fresh"
+  ],
+  "canonical_classes": [
+    "fresh",
+    "medium_fresh",
+    "spoiled"
+  ],
+  "image_size": 224,
+  "seed": 42,
+  "epochs": 4,
+  "best_validation_loss": 0.3125626853732176,
+  "best_validation_accuracy": 0.8625792811839323,
+  "split_counts": {
+    "train": 3834,
+    "val": 473,
+    "test": 473,
+    "excluded": 20
+  },
+  "test_image_count": 473,
+  "test_classification_report": {
+    "Fresh": {
+      "precision": 0.8235294117647058,
+      "recall": 0.7974683544303798,
+      "f1-score": 0.8102893890675241,
+      "support": 158.0
+    },
+    "Highly Fresh": {
+      "precision": 0.8616352201257862,
+      "recall": 0.8670886075949367,
+      "f1-score": 0.8643533123028391,
+      "support": 158.0
+    },
+    "Not Fresh": {
+      "precision": 0.9316770186335404,
+      "recall": 0.9554140127388535,
+      "f1-score": 0.9433962264150944,
+      "support": 157.0
+    },
+    "accuracy": 0.8731501057082452,
+    "macro avg": {
+      "precision": 0.8722805501746774,
+      "recall": 0.8733236582547234,
+      "f1-score": 0.8726796425951525,
+      "support": 473.0
+    },
+    "weighted avg": {
+      "precision": 0.872154976245589,
+      "recall": 0.8731501057082452,
+      "f1-score": 0.8725301360754486,
+      "support": 473.0
+    }
+  },
+  "test_confusion_matrix": [
+    [
+      126,
+      21,
+      11
+    ],
+    [
+      21,
+      137,
+      0
+    ],
+    [
+      6,
+      1,
+      150
+    ]
+  ],
+  "warning": "Image-only visual estimates are not food-safety results. Metrics are valid only for this dataset and grouped split."
+}

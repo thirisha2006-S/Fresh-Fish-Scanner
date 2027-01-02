@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import random
 from collections import Counter
 from pathlib import Path
@@ -180,6 +181,7 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--num-workers", type=int, default=0, help="DataLoader worker processes.")
     parser.add_argument("--dry-run", action="store_true", help="Validate inputs and exit without training.")
     args = parser.parse_args()
 
@@ -201,39 +203,62 @@ def main() -> None:
         return
 
     seed_everything(args.seed)
+    torch.set_num_threads(max(1, os.cpu_count() or 1))
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     full_dataset, eval_dataset = build_datasets(args.data)
     index_by_path = {
-        Path(path).relative_to(args.data).as_posix(): index for path, index in full_dataset.samples
+        Path(path).relative_to(args.data).as_posix(): index
+        for index, (path, _) in enumerate(full_dataset.samples)
     }
     eval_index_by_path = {
-        Path(path).relative_to(args.data).as_posix(): index for path, index in eval_dataset.samples
+        Path(path).relative_to(args.data).as_posix(): index
+        for index, (path, _) in enumerate(eval_dataset.samples)
     }
 
     splits = ("train", "val", "test")
-    subsets: dict[str, Subset] = {}
     loaders: dict[str, DataLoader] = {}
+    split_indices: dict[str, list[int]] = {}
     for split in splits:
+        if split == "train":
+            dataset = full_dataset
+            index_map = index_by_path
+        else:
+            dataset = eval_dataset
+            index_map = eval_index_by_path
         indices = [
-            index_by_path[Path(row["relative_path"]).as_posix()]
-            for row in entries
-            if row["split"] == split
-        ]
-        eval_indices = [
-            eval_index_by_path[Path(row["relative_path"]).as_posix()]
+            index_map[Path(row["relative_path"]).as_posix()]
             for row in entries
             if row["split"] == split
         ]
         if not indices:
             raise ValueError(f"Split '{split}' has no images.")
-        subsets[split] = Subset(eval_dataset, eval_indices)
+        split_indices[split] = indices
         loaders[split] = DataLoader(
-            Subset(full_dataset, indices),
+            Subset(dataset, indices),
             batch_size=args.batch_size,
             shuffle=split == "train",
-            num_workers=0,
+            num_workers=args.num_workers,
             pin_memory=torch.cuda.is_available(),
         )
+
+    if index_by_path != eval_index_by_path:
+        raise ValueError("Train and eval dataset orderings differ; cannot build safe splits.")
+    used_indices = [index for split in splits for index in split_indices[split]]
+    if len(set(used_indices)) != len(used_indices):
+        raise ValueError("Split indices overlap or contain duplicates.")
+    expected_used = len(entries) - sum(1 for row in entries if row["split"] == "excluded")
+    if len(used_indices) != expected_used:
+        raise ValueError(f"Split covers {len(used_indices)} images, expected {expected_used}.")
+    for row in entries:
+        if row["split"] == "excluded":
+            continue
+        path = Path(row["relative_path"]).as_posix()
+        expected_class = CLASS_FOLDER_NAMES.index(row["source_class"])
+        actual_class = full_dataset.targets[index_by_path[path]]
+        if actual_class != expected_class:
+            raise ValueError(
+                f"Class mapping mismatch for {path}: manifest={expected_class} dataset={actual_class}"
+            )
 
     counts = np.bincount(
         [full_dataset.targets[index_by_path[Path(row["relative_path"]).as_posix()]] for row in entries if row["split"] == "train"],
@@ -273,8 +298,8 @@ def main() -> None:
                 correct += (logits.argmax(1) == labels).sum().item()
                 total += labels.size(0)
 
-        train_loss /= len(subsets["train"])
-        val_loss /= len(subsets["val"])
+        train_loss /= len(loaders["train"].dataset)
+        val_loss /= len(loaders["val"].dataset)
         val_accuracy = correct / max(total, 1)
         print(
             f"Epoch {epoch:02d}/{args.epochs} "

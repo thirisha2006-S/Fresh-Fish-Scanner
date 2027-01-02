@@ -1,0 +1,31 @@
+{
+  "checkpoint": "backend\\models\\fish_freshness_mobilenet_v3.pt",
+  "onnx": "backend\\models\\fishfresh_legacy.onnx",
+  "opset": 17,
+  "input_name": "image",
+  "dynamic_batch": true,
+  "sample_count": 4,
+  "max_abs_logit_diff": 2.3365020751953125e-05,
+  "mean_abs_logit_diff": 1.4901161193847656e-05,
+  "agreement_tolerance": 0.0001,
+  "pytorch_onnx_agree": true,
+  "comparisons": [
+    {
+      "relative_path": "Highly Fresh/546.png",
+      "max_abs_logit_diff": 7.62939453125e-06
+    },
+    {
+      "relative_path": "Highly Fresh/549.png",
+      "max_abs_logit_diff": 1.239776611328125e-05
+    },
+    {
+      "relative_path": "Highly Fresh/552.png",
+      "max_abs_logit_diff": 1.621246337890625e-05
+    },
+    {
+      "relative_path": "Highly Fresh/559.png",
+      "max_abs_logit_diff": 2.3365020751953125e-05
+    }
+  ],
+  "note": "Logit comparison on deterministic eval-transform test images."
+}

@@ -4,9 +4,19 @@
     "Highly Fresh",
     "Not Fresh"
   ],
-  "class_to_index": {
+  "class_to_idx": {
     "Fresh": 0,
     "Highly Fresh": 1,
     "Not Fresh": 2
+  },
+  "canonical_classes": [
+    "fresh",
+    "medium_fresh",
+    "spoiled"
+  ],
+  "canonical_to_index": {
+    "fresh": 0,
+    "medium_fresh": 1,
+    "spoiled": 2
   }
 }

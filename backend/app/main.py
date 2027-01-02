@@ -169,7 +169,7 @@ def health() -> dict[str, str]:
 
 @app.post("/api/scan/image")
 async def scan_image(image: UploadFile = File(...)) -> dict[str, Any]:
-    """Check technical image quality; this endpoint does not classify fish freshness."""
+    """Check image quality and return a freshness estimate when the model is loaded."""
     if image.content_type not in ALLOWED_TYPES:
         raise HTTPException(415, "Upload a JPEG, PNG, or WebP image.")
 
