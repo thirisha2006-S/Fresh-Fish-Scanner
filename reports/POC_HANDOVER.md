@@ -113,7 +113,7 @@ Evidence: `reports/evaluation/metrics.json`, `reports/evaluation/test_prediction
 
 ## 11. Validation Status (read before sharing)
 - Backend tests: green on `82bf5b4` (#53263548748); 14 tests pass locally, covering both model-configured and model-disabled scenarios.
-- Mobile frontend checks: green on `a02e115` (#53258897220); path-filtered to `mobile/**`, so it did not run on `82bf5b4`. This refresh adds on-demand dispatch and re-runs it.
+- Mobile frontend checks: green on `a02e115` (#53258897220); path-filtered to `mobile/**`, so it did not run on `82bf5b4` or on the handover-only refresh commits. On-demand dispatch was not added (the token lacks workflow scope), so no mobile run exists for the latest commit.
 - Dataset: verification remains `passed: false` (human-review gate). 0 cross-split pairs at <= 6; 139 same-split review pairs (10 cross-class, all excluded images); 361 residual cross-split pairs at 7-10. Remote SHA-256 manifest comparison is blocked by missing upstream digests.
 - API: 11/11 smoke checks; full test-set 430 usable, 376 correct, 87.44% on usable images, 79.49% across all 473.
 - ONNX: 12/12 label agreements, max logit diff 1.56e-5.

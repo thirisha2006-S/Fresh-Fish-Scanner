@@ -1,0 +1,249 @@
+{
+  "base_url": "http://127.0.0.1:8001",
+  "generated_at": "2027-01-02T08:47:11.671405+00:00",
+  "samples": [
+    {
+      "file": "fresh.png",
+      "expected_label": "fresh",
+      "status_code": 200,
+      "payload": {
+        "image_quality": "usable",
+        "width": 500,
+        "height": 500,
+        "sharpness_score": 106.01,
+        "mean_brightness": 85.62,
+        "issues": [],
+        "model_status": "configured",
+        "visual_assessment": {
+          "label": "fresh",
+          "top_class": "fresh",
+          "confidence": 1.0,
+          "class_probabilities": {
+            "medium_fresh": 0.0,
+            "fresh": 1.0,
+            "spoiled": 0.0
+          },
+          "interpretation": "Experimental visual indicator estimate."
+        },
+        "freshness_prediction": {
+          "label": "fresh",
+          "top_class": "fresh",
+          "confidence": 1.0,
+          "probabilities": {
+            "medium_fresh": 0.0,
+            "fresh": 1.0,
+            "spoiled": 0.0
+          }
+        },
+        "message": "Image quality checks passed. A visual freshness estimate was generated.",
+        "disclaimer": "Image quality checks are not a food-safety test. This prototype does not detect bacteria, toxins, or prove that fish is safe to eat."
+      },
+      "passed": true
+    },
+    {
+      "file": "medium_fresh.png",
+      "expected_label": "medium_fresh",
+      "status_code": 200,
+      "payload": {
+        "image_quality": "usable",
+        "width": 1000,
+        "height": 1000,
+        "sharpness_score": 26.47,
+        "mean_brightness": 98.18,
+        "issues": [],
+        "model_status": "configured",
+        "visual_assessment": {
+          "label": "medium_fresh",
+          "top_class": "medium_fresh",
+          "confidence": 0.9975,
+          "class_probabilities": {
+            "medium_fresh": 0.9975,
+            "fresh": 0.001,
+            "spoiled": 0.0015
+          },
+          "interpretation": "Experimental visual indicator estimate."
+        },
+        "freshness_prediction": {
+          "label": "medium_fresh",
+          "top_class": "medium_fresh",
+          "confidence": 0.9975,
+          "probabilities": {
+            "medium_fresh": 0.9975,
+            "fresh": 0.001,
+            "spoiled": 0.0015
+          }
+        },
+        "message": "Image quality checks passed. A visual freshness estimate was generated.",
+        "disclaimer": "Image quality checks are not a food-safety test. This prototype does not detect bacteria, toxins, or prove that fish is safe to eat."
+      },
+      "passed": true
+    },
+    {
+      "file": "spoiled.png",
+      "expected_label": "spoiled",
+      "status_code": 200,
+      "payload": {
+        "image_quality": "usable",
+        "width": 1000,
+        "height": 1000,
+        "sharpness_score": 47.78,
+        "mean_brightness": 138.53,
+        "issues": [],
+        "model_status": "configured",
+        "visual_assessment": {
+          "label": "spoiled",
+          "top_class": "spoiled",
+          "confidence": 0.9999,
+          "class_probabilities": {
+            "medium_fresh": 0.0001,
+            "fresh": 0.0,
+            "spoiled": 0.9999
+          },
+          "interpretation": "Experimental visual indicator estimate."
+        },
+        "freshness_prediction": {
+          "label": "spoiled",
+          "top_class": "spoiled",
+          "confidence": 0.9999,
+          "probabilities": {
+            "medium_fresh": 0.0001,
+            "fresh": 0.0,
+            "spoiled": 0.9999
+          }
+        },
+        "message": "Image quality checks passed. A visual freshness estimate was generated.",
+        "disclaimer": "Image quality checks are not a food-safety test. This prototype does not detect bacteria, toxins, or prove that fish is safe to eat."
+      },
+      "passed": true
+    }
+  ],
+  "blurry": {
+    "file": "blurry.png",
+    "status_code": 200,
+    "payload": {
+      "image_quality": "retake_recommended",
+      "width": 1000,
+      "height": 1000,
+      "sharpness_score": 0.94,
+      "mean_brightness": 106.95,
+      "issues": [
+        "Image may be blurry; hold the camera steady and retake it."
+      ],
+      "model_status": "configured",
+      "visual_assessment": null,
+      "freshness_prediction": null,
+      "message": "Please retake the image. No visual model estimate was made.",
+      "disclaimer": "Image quality checks are not a food-safety test. This prototype does not detect bacteria, toxins, or prove that fish is safe to eat."
+    },
+    "passed": true
+  },
+  "batch": {
+    "request": {
+      "species": "Client Demo Fish",
+      "supplier": "Client POC Supplier",
+      "landing_date": "2027-01-02",
+      "source_location": "Client dock",
+      "notes": "Client API demonstration"
+    },
+    "create_status": 201,
+    "token": "-L3k4nQO5cZb0y9obTA2RGvbhZRJqN3Y",
+    "lookup_status": 200,
+    "qr_status": 200,
+    "qr_decoded": "-L3k4nQO5cZb0y9obTA2RGvbhZRJqN3Y",
+    "passed": true
+  },
+  "checks": [
+    {
+      "check": "health",
+      "passed": true,
+      "detail": "{\"status\":\"ok\",\"service\":\"FishFresh API\",\"database\":\"ok\"}"
+    },
+    {
+      "check": "sample_fresh",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "expected_label": "fresh",
+        "predicted_label": "fresh",
+        "confidence": 1.0,
+        "quality": "usable",
+        "model_status": "configured"
+      }
+    },
+    {
+      "check": "sample_medium_fresh",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "expected_label": "medium_fresh",
+        "predicted_label": "medium_fresh",
+        "confidence": 0.9975,
+        "quality": "usable",
+        "model_status": "configured"
+      }
+    },
+    {
+      "check": "sample_spoiled",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "expected_label": "spoiled",
+        "predicted_label": "spoiled",
+        "confidence": 0.9999,
+        "quality": "usable",
+        "model_status": "configured"
+      }
+    },
+    {
+      "check": "blurry_rejection",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "quality": "retake_recommended",
+        "issues": [
+          "Image may be blurry; hold the camera steady and retake it."
+        ],
+        "prediction_present": false
+      }
+    },
+    {
+      "check": "batch_create",
+      "passed": true,
+      "detail": {
+        "status_code": 201,
+        "token_received": true
+      }
+    },
+    {
+      "check": "batch_lookup",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "species_match": true
+      }
+    },
+    {
+      "check": "batch_qr",
+      "passed": true,
+      "detail": {
+        "status_code": 200,
+        "content_type": "image/png",
+        "decoded_contains_token": true
+      }
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "total": 8
+  },
+  "limitations": [
+    "Experimental visual estimate only; not a food-safety test.",
+    "No true specimen IDs; near-duplicate grouping is an exploratory proxy.",
+    "Dataset sign-off is open: 139 near-duplicate pairs await human review and remote SHA-256 identity is unverified.",
+    "361 residual cross-split near-duplicate pairs at dHash 7-10 remain; threshold-6 grouping was retained.",
+    "The model is not calibrated and is specific to this dataset.",
+    "43/473 clean test images are rejected by the API sharpness rule.",
+    "Real-world/domain-shift validation and Android APK delivery remain open."
+  ],
+  "note": "Visual-estimate demonstration, not a food-safety test or production validation."
+}
