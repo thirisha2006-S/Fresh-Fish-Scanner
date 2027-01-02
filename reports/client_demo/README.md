@@ -23,6 +23,7 @@ This pack demonstrates the FishFresh API with three canonical classes, a blurry 
 
 - 8/8 checks: health; `fresh`, `medium_fresh`, and `spoiled` samples classified correctly with canonical probabilities; blurry sample returns `retake_recommended` with no prediction; batch create (201), lookup (200), and QR PNG decode containing the batch token.
 - Last-run sample results: `fresh` 1.0000, `medium_fresh` 0.9975, `spoiled` 0.9999. These are high-confidence clean examples, not a general accuracy claim.
+- The API applies `FISHFRESH_CONFIDENCE_THRESHOLD` (default `0.60`) to both torch and ONNX paths; below it the label is `uncertain` while `top_class` keeps the highest-scoring class. The demo samples are high-confidence, so the uncertain path is covered by backend tests rather than a demo image.
 
 ## Accuracy and dataset context
 
